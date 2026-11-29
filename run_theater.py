@@ -39,7 +39,6 @@ BACKENDS = {
     'morton_3d': ('morton', (3,)),
     'morton_plus': ('morton', (2,)),
     'morton_plus_3d': ('morton', (3,)),
-    'morton_simd': ('morton_simd', (2,)),
     'boost_linear': ('boost', (2,3)),
     'boost_quadratic': ('boost', (2,3)),
     'boost_rstar': ('boost', (2,3)),

@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-29",
+  "retired_families": [
+    "MortonSIMD (all versions, including 3D)",
+    "MortonBlocksSIMD"
+  ],
+  "retained_families": [
+    "Morton (including the promoted MortonAutoSIMD profile)",
+    "MortonPlus (all dimensions)",
+    "SPRK SIMD and no-SIMD profiles"
+  ],
+  "policy": "Remove retired observations and dedicated artifacts, preserve other algorithms in mixed captures, and filter future exports. Git object history is not rewritten.",
+  "preservation_evidence": "docs/evidence/mortonsimd-removal-20261129.json",
+  "archie": {
+    "source_and_result_cleanup": "complete",
+    "result_archives_and_staging_exports": "filtered",
+    "benchmark_overlap_recheck": {
+      "status": "queued after active timeout-repeat campaign; same single-core lock",
+      "service": "drr-mortonsimd-cleanup-recheck-20261129.service",
+      "exclusions": "results/_mortonsimd-removal-20261129/measurement-exclusions.json",
+      "keys": [
+        [
+          "ESA_high_dimensional",
+          "cgal_kd",
+          "glo_r1.04",
+          1
+        ],
+        [
+          "ESA_uniform_points",
+          "indexicon_kdtree_adaptive",
+          "dist_uniform_d32_n3162280_r1.003",
+          1
+        ],
+        [
+          "ESA_graph_embeddings",
+          "esa_orthtree",
+          "embedding_result_8763@610_dim-12",
+          2
+        ]
+      ]
+    }
+  }
+}

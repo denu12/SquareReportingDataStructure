@@ -1,5 +1,7 @@
 # Square and cube measurements captured on 22 November 2026
 
+Retained after the 29 November family removal: **44 files in 18 bundles**. The updated index and verification describe these filtered contents; capture-time totals below are historical.
+
 Updated on 27 November after campaign-scoped cleanup: **44 retained files
 in 18 bundles (2.13 MB compressed)**. Recorded job rows: 60,827; successful final repetitions: 44,435. The historical capture description below records the original capture.
 Superseded observations were removed only for exact campaign/algorithm/case

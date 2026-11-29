@@ -8,8 +8,6 @@
 #include "morton/3d/morton3D.cc"
 #include "morton/2d/mortonplus.hpp"
 #include "morton/3d/mortonplus3d.hpp"
-#elif defined(SQ_MORTON_SIMD)
-#include "morton/2d/mortonSIMD.cc"
 #elif defined(SQ_BOOST)
 #include <boost/geometry.hpp>
 #include <boost/geometry/index/rtree.hpp>
@@ -27,7 +25,7 @@ namespace square {
 template<unsigned D>
 int run(const Case<D>& data, const std::string& name, bool verify) {
     const auto start=Clock::now();
-#if defined(SQ_MORTON) || defined(SQ_MORTON_SIMD)
+#if defined(SQ_MORTON)
     if constexpr(D==2) {
         auto morton=[&]<class T>(){
             using P=typename T::PointType;
@@ -38,11 +36,7 @@ int run(const Case<D>& data, const std::string& name, bool verify) {
                 tree.query(typename T::QueryType(b.lo[0],b.lo[1],b.hi[0],b.hi[1]),std::back_inserter(out));
             },[](auto& p){return Point<D>{p.x,p.y};});
         };
-#if defined(SQ_MORTON)
         if(name=="morton") return morton.template operator()<diskreport::morton_Morton::Morton>();
-#else
-        if(name=="morton_simd") return morton.template operator()<diskreport::morton_MortonSIMD::MortonSIMD>();
-#endif
     }
 #if defined(SQ_MORTON)
     auto plus=[&]<class Tree,class Results>(){

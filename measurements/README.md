@@ -28,3 +28,8 @@ node tools/verify_measurements.cjs measurements/YYYY-MM-DD
 ```
 
 Export is read only and captures files over an interval. Active campaigns are partial snapshots; later measurements require another dated export.
+
+MortonSIMD and its 2D/3D and blocks+SIMD variants were removed from all published
+observations on 29 November 2026. Morton and MortonPlus remain. The exporter
+filters this retired family from future captures. Earlier aggregate capture
+counts are historical; use the updated index and verification for retained data.

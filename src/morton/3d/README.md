@@ -11,5 +11,4 @@ cells and bulk-copy cells contained in the cube. Clear reused output buffers
 between queries.
 
 The [root CMake build](../../../README.md) enables these backends with C++20
-and BMI2. [mortonSIMD3D.hpp](mortonSIMD3D.hpp) retains the original AVX-512
-ball reporter for reference; it is not a cube backend. [Morton license](../LICENSE).
+and BMI2. [Morton license](../LICENSE).

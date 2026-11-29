@@ -46,8 +46,7 @@ and an exhaustive scan control. `--list` shows dimensions and built backends.
 PAM, ParGeo and PKD are also available for 2D squares, with captured dependency
 headers included under `src/third_party/rectangle`.
 Indexicon uses all nine applicable 2D variants and all six applicable 3D
-variants. `-DSQUARE_SIMD=ON` additionally builds the inherited 2D AVX-512
-Morton variant; run that executable only on a host that supports AVX-512.
+variants.
 
 - **Native box:** Morton and MortonPlus search their Morton intervals against
   the square or cube. The rectangle-capable competitors use their own box API.
@@ -98,3 +97,6 @@ New runs skip remaining repetitions after a timeout or backend error and continu
 other algorithms. Incorrect answers remain flagged and can still be timed.
 See the [repository audit](docs/REPOSITORY-AUDIT-2026-11-22.md) for the repair record
 and validation scope.
+
+MortonSIMD and its variants were removed from source, campaign rosters and stored
+results on 29 November 2026. Morton and MortonPlus remain available.

@@ -4,42 +4,42 @@
   "bundles": [
     {
       "path": "current/_metadata.jsonl.gz",
-      "sha256": "5a1d8bbc79098ac24c30d9ce41fe21f939efd534791c53efb353a8f88bdfac0c",
+      "sha256": "c3bc900db3d48a0a613e33f8941acdab4d74572460ec8c0531e22243fb9e37c6",
       "files": 6,
       "source_bytes": 50493,
-      "compressed_bytes": 7962,
+      "compressed_bytes": 7881,
       "unreadable": []
     },
     {
       "path": "current/square-full-2d-3d-20261106/2D_ESA_geographical.jsonl.gz",
-      "sha256": "be4366411752e19d047bde8981599d8cdcf570ec7839e64ba23236700a8331ac",
+      "sha256": "9c4c8281e03421e9845a5334eda914ba30a99271fb0cd69f80957ff6c811fc02",
       "files": 2,
       "source_bytes": 1447945,
-      "compressed_bytes": 113849,
+      "compressed_bytes": 109929,
       "unreadable": []
     },
     {
       "path": "current/square-full-2d-3d-20261106/2D_ESA_graph_embeddings.jsonl.gz",
-      "sha256": "a6934fc14887726c63e1e9332fa57c2381f81ec2b2caf112607eb2642c678dd9",
+      "sha256": "26882209f0c4a1d0a8b3695d52b10472e86afe87b3b11a391134657d9c00cf70",
       "files": 2,
       "source_bytes": 802996,
-      "compressed_bytes": 61050,
+      "compressed_bytes": 59107,
       "unreadable": []
     },
     {
       "path": "current/square-full-2d-3d-20261106/2D_ESA_uniform_points.jsonl.gz",
-      "sha256": "09d433f09cfbfe52daad9cb179aa45f7406ecc9ca17331cae2acfc7e6d8e1cdb",
+      "sha256": "ec10e4e8c6212d3d53b0f3ea0de0b67f8194f38e64266f35bf47eed18fdcf26c",
       "files": 2,
       "source_bytes": 377030,
-      "compressed_bytes": 28648,
+      "compressed_bytes": 27702,
       "unreadable": []
     },
     {
       "path": "current/square-full-2d-3d-20261106/GeographyLarge.jsonl.gz",
-      "sha256": "f7552121fe74cff49a63a54f191f1423a030f8022b24bf3876b717f380ddd794",
+      "sha256": "e1c025792c133536e25224a36a9ad1da721c5ea9d62cb00da07b2610fad80ec1",
       "files": 2,
       "source_bytes": 5207331,
-      "compressed_bytes": 425662,
+      "compressed_bytes": 410744,
       "unreadable": []
     },
     {
@@ -52,10 +52,10 @@
     },
     {
       "path": "current/square-full-2d-3d-20261106/input_scaling.jsonl.gz",
-      "sha256": "0c6951075a93dd98eb00d3aca4ae29b3fe381af5953b6e5946c567fe1fd76899",
+      "sha256": "30ee01185aa9f0d137affe7e1cb44ec48065ca49c42162bfbeadf0b3cf28ee0b",
       "files": 2,
       "source_bytes": 3164848,
-      "compressed_bytes": 254549,
+      "compressed_bytes": 245481,
       "unreadable": []
     },
     {
@@ -68,10 +68,10 @@
     },
     {
       "path": "current/square-full-2d-3d-20261106/radius_scaling.jsonl.gz",
-      "sha256": "808748586409b2f76c8d4971ab0c2900b112d64a887d65a61a14b3a3ea06f419",
+      "sha256": "3324bc4ef71bfa17534f1f1a466f1d261a3d732d58111a6a4778ef40e1fbec0e",
       "files": 2,
       "source_bytes": 1907606,
-      "compressed_bytes": 142288,
+      "compressed_bytes": 137330,
       "unreadable": []
     },
     {
@@ -84,10 +84,10 @@
     },
     {
       "path": "current/square-full-2d-3d-20261106/static.jsonl.gz",
-      "sha256": "d7d17b9185c49ac02a696574732cc93ce8ae624f84b4a02431e40a6f6142c8fa",
+      "sha256": "bba6c45a5994355dc04a2957d11ae0a47427f66746de3d4a1d553d6bf7ea0841",
       "files": 2,
       "source_bytes": 5152884,
-      "compressed_bytes": 420671,
+      "compressed_bytes": 406028,
       "unreadable": []
     },
     {
@@ -244,7 +244,9 @@
     "Local home paths, host/user names and private IP addresses are redacted.",
     "Targeted incremental capture: result logs and manifests only. No inputs, builds, source backups or retired plan versions were copied. Running timeout-repeat queue is partial.",
     "disk-followup contains only geometry=square rows from shared disk controllers. capture-filter.json records unfiltered-source and filtered-row hashes; pgm_multidimensional is the historical identifier for square pgm.",
-    "Superseded disk measurements removed at user request. Edited records have content_sha256 and superseded_rows_deleted; original_sha256 remains the pre-redaction, pre-pruning source identity."
+    "Superseded disk measurements removed at user request. Edited records have content_sha256 and superseded_rows_deleted; original_sha256 remains the pre-redaction, pre-pruning source identity.",
+    "MortonSIMD family observations removed at user request on 2026-11-29. Edited records retain original source identities and carry content_sha256 for the filtered content. Aggregate run counters may describe the original capture.",
+    "MortonSIMD family observations removed at user request on 2026-11-29. Edited records retain original source identities and carry content_sha256 for the filtered content. Aggregate run counters may describe the original capture."
   ],
   "snapshot_finished_utc": "2026-11-27T09:02:28.348497+00:00",
   "total_files": 44,

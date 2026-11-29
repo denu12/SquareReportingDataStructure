@@ -1,7 +1,6 @@
 cc_library(
     name = "static",
     srcs = [
-        "morton_simd_adapter.cc",
         "esa2026.cc",
         "SPRKoriginal.cc",
         "stann_fr.cc",

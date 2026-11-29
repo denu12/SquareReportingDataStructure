@@ -13,6 +13,7 @@ import json
 import os
 from pathlib import Path
 import re
+from retire_algorithm_data import content as filter_retired
 
 ALLOWED={'.json','.jsonl','.log','.txt','.csv'}
 SKIP={'workspace','data','inputs','prepared','fixtures','bin','build','deps','toolchains',
@@ -57,12 +58,16 @@ def main():
                     rel=str(p.relative_to(base))
                     try:data=p.read_bytes();text=data.decode('utf-8-sig')
                     except (OSError,UnicodeError) as e:unreadable.append({'path':rel,'error':type(e).__name__});continue
-                    content=clean(text)
+                    content=filter_retired(clean(text),rel)
+                    if content is None:continue
                     record={'path':rel,'original_sha256':hashlib.sha256(data).hexdigest(),'original_bytes':len(data),'content':content}
+                    if content!=clean(text):
+                        record['retired_algorithm_data_removed']=True
+                        record['content_sha256']=hashlib.sha256(content.encode()).hexdigest()
                     stream.write((json.dumps(record,separators=(',',':'),ensure_ascii=False)+'\n').encode())
                     count+=1;rawbytes+=len(data)
                     if p.name=='state.json':
-                        try:s=json.loads(text)
+                        try:s=json.loads(content)
                         except ValueError:continue
                         rows=s.get('results',[]) if isinstance(s,dict) else []
                         if isinstance(rows,list) and rows:

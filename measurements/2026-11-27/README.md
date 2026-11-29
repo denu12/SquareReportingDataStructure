@@ -1,5 +1,7 @@
 # Square/cube results captured on 27 November 2026
 
+Retained after the 29 November family removal: **44 files in 29 bundles**. The updated index and verification describe these filtered contents; capture-time totals below are historical.
+
 This snapshot contains **44 result/metadata files in 29 bundles**
 (2.29 MB compressed), with **65,950 recorded job rows** and
 **48,260 successful final repetitions**. Row counts include correctness,

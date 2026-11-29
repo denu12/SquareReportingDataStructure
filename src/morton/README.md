@@ -6,7 +6,7 @@ occurrence inside inclusive integer bounds.
 
 | Dimension | Active box queries |
 | --- | --- |
-| [2D](2d/README.md) | Morton, MortonPlus, optional AVX-512 MortonSIMD |
+| [2D](2d/README.md) | Morton and MortonPlus |
 | [3D](3d/README.md) | Morton and MortonPlus |
 | [Generic dimensions](d_dim/README.md) | Inherited disk implementations only |
 | [Dynamic](dynamic/README.md) | No dynamic Morton in the square runner |

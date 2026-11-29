@@ -6,6 +6,7 @@ import signal
 from pathlib import Path
 import struct
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parent
 
@@ -125,4 +126,7 @@ def main():
 
 
 if __name__=='__main__':
+    if any(flag in sys.argv for flag in ('--campaign','--startup-check','--input')):
+        from run_benchmark import main as paper_main
+        raise SystemExit(paper_main())
     raise SystemExit(main())

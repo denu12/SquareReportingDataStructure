@@ -1,3 +1,18 @@
+# Paper hierarchy and central runner
+
+Use [campaigns/](../campaigns/README.md) to navigate campaigns, suites, parameter configurations, input instances and their recorded runs. A run builds one implementation and answers the original query list; final timing uses three repetitions. The new hierarchy retains original instance IDs, data checksums, native output formats and archived timings.
+
+```sh
+python run_benchmark.py --campaign static --suite normal-normal --configuration k100 --instance seed-1
+python run_benchmark.py --campaign static --suite normal-normal --configuration k100 --instance seed-1 --run fresh-label --execute
+python run_benchmark.py --startup-check --dimension 2 --report build/startup-2d.json
+python run_benchmark.py --startup-check --dimension 3 --report build/startup-3d.json
+```
+
+The first command previews. Execution reads existing `data/<campaign>/campaign.json` inputs and verifies their hashes; it never regenerates instances implicitly. Production uses one worker, one pinned CPU, three-minute limits and native systemd memory limits. `--backend process` is for local validation. Startup checks use tiny inputs and are not paper measurements. New native result JSON is saved byte-for-byte under `results/by-instance/<campaign>/suites/.../input-instances/.../runs/<label>/<algorithm>/`. Failures and timeouts remain explicit; subsequent algorithms continue. Older entry points remain available.
+
+Prepare the original campaign inputs with `python tools/prepare_campaigns.py --disk-root /path/to/DiskReportingDataStructure`. This uses the recorded equal-volume conversion and verifies each available published input hash. `make_case.py` is for independent examples, not regeneration of the paper campaigns.
+
 # Square workload tools
 
 [make_case.py](make_case.py) writes a deterministic `SQUARE1` workload. Select
@@ -19,3 +34,5 @@ See the [root README](../README.md) for build, correctness and timing commands.
 qualifies the legacy prefix-scan call through Parlay's public compatibility API.
 The captured dependency headers remain unchanged. It does not change the tree's
 partitioning, search predicates or reporting traversal.
+
+The paper-facing timing entry point preserves native final-run output. It does not turn successful process exit into a correctness certificate: its run metadata says `not_checked_by_this_timing_entrypoint`. Keep the original correctness/screening controllers and recorded admission flags when reproducing the full validation protocol.

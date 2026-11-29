@@ -1,0 +1,38 @@
+{
+  "parameters": {
+    "d": 3,
+    "n": 4000000,
+    "m": 1000,
+    "point_distribution": "skew",
+    "query_distribution": "uniform",
+    "target_answers": 1,
+    "radius_policy": "unchanged per-instance pilot calibration; see prepared manifest"
+  },
+  "input_instances": [
+    {
+      "id": "seed-1",
+      "case": "selectivity/skew-n4000000-k1-uniform-s1",
+      "path": "input-instances/seed-1/instance.json"
+    },
+    {
+      "id": "seed-2",
+      "case": "selectivity/skew-n4000000-k1-uniform-s2",
+      "path": "input-instances/seed-2/instance.json"
+    },
+    {
+      "id": "seed-3",
+      "case": "selectivity/skew-n4000000-k1-uniform-s3",
+      "path": "input-instances/seed-3/instance.json"
+    },
+    {
+      "id": "seed-4",
+      "case": "selectivity/skew-n4000000-k1-uniform-s4",
+      "path": "input-instances/seed-4/instance.json"
+    },
+    {
+      "id": "seed-5",
+      "case": "selectivity/skew-n4000000-k1-uniform-s5",
+      "path": "input-instances/seed-5/instance.json"
+    }
+  ]
+}

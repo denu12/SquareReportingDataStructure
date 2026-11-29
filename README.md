@@ -1,7 +1,7 @@
 # Square Reporting Data Structure
 
 A square range reporting benchmark derived from
-[DiskReportingDataStructure](https://github.com/denu12/DiskReportingDataStructure).
+[DiskReportingDataStructure](docs/COMPANION.md).
 Given a static set of integer points and a closed, axis-aligned square, report
 every point in the square. The same runner supports closed cubes in 3D.
 
@@ -10,6 +10,19 @@ counts, including duplicates. Native box reporters receive the query bounds and
 write their usual output; they do no distance filtering or timed conversion
 between points and IDs. Correctness mode checks the entire returned ID set or
 point multiset against an exhaustive scan outside the query timer.
+
+## Campaigns and experimental setup
+
+The experiment hierarchy follows the paper: **campaign → suite → parameter configuration → input instance → run**. Browse [campaigns/](campaigns/README.md), including the original instance IDs and retained run timings. Native search code, prepared input identities and raw measurement files are unchanged.
+
+```sh
+python run_benchmark.py --campaign static
+python run_benchmark.py --campaign static --suite normal-normal --configuration k100 --instance seed-1
+python run_benchmark.py --campaign static --suite normal-normal --configuration k100 --instance seed-1 --run paper-check --execute
+python run_benchmark.py --startup-check --dimension 2 --report build/startup-2d.json
+```
+
+The first two commands preview the selection. Execution requires the original prepared inputs and built backends. `--startup-check` uses a tiny local fixture and never produces paper measurements. The same campaign options are available through `run_theater.py`; its older CLI remains compatible.
 
 ## Build and run
 
@@ -85,7 +98,7 @@ Submodule pins and bundled license files identify the other source versions.
 See the [source map](src/README.md), [square benchmark internals](src/square/README.md),
 and [workload tools](tools/README.md) for details.
 
-Recorded observations from Archie are published in [dated measurement snapshots](measurements/README.md),
+Recorded observations from benchmark-host are published in [dated measurement snapshots](measurements/README.md),
 including the [27 November 2026 capture](measurements/2026-11-27/README.md) with
 the corrected square/cube follow-ups from shared controllers.
 They retain correctness checks, unsuccessful runs, timeouts and reporting contracts.
@@ -100,3 +113,7 @@ and validation scope.
 
 MortonSIMD and its variants were removed from source, campaign rosters and stored
 results on 29 November 2026. Morton and MortonPlus remain available.
+
+## Anonymous review
+
+Use the clean-history `anonymous-review` branch when preparing a blind review link. See [review snapshot and audit scope](docs/ANONYMOUS-REVIEW.md).

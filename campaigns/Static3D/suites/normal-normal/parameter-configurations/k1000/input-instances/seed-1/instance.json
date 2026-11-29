@@ -1,0 +1,27 @@
+{
+  "campaign": "Static3D",
+  "case": "distributions/normal-n4000000-k1000-matched-s1",
+  "n": 4000000,
+  "queries": 1000,
+  "dimension": 3,
+  "operations": null,
+  "update_ratio": null,
+  "nominal_n": null,
+  "upstream_metadata": null,
+  "source_query_policy": null,
+  "suite": "normal-normal",
+  "parameter_configuration": "k1000",
+  "input_instance": "seed-1",
+  "path": "campaigns/Static3D/suites/normal-normal/parameter-configurations/k1000/input-instances/seed-1",
+  "parameters": {
+    "d": 3,
+    "n": 4000000,
+    "m": 1000,
+    "point_distribution": "normal",
+    "query_distribution": "normal",
+    "target_answers": 1000,
+    "radius_policy": "unchanged per-instance pilot calibration; see prepared manifest"
+  },
+  "supplementary": false,
+  "input_sha256": "8c493a03c0302cf2a7db91306337b63b38c0a9fecde2be2619e393406d41d794"
+}

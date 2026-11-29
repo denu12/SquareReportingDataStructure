@@ -2,7 +2,7 @@
 
 Audited the published square baseline `72975eb`, its November 22 results and an
 existing uncommitted rectangle integration in the original local working copy.
-That integration and active Archie jobs were not modified by this audit.
+That integration and active benchmark-host jobs were not modified by this audit.
 
 ## Source-integration follow-up
 
@@ -31,7 +31,7 @@ The baseline findings below are retained as audit history, not current missing-s
 - All 197 captured rectangle dependency files have recorded hashes and retained
   notices. The Pargeo build compatibility copy leaves them unchanged.
 - AVX-512 was not enabled in this local build. Historical measurement bundles
-  and active Archie experiments were not changed.
+  and active benchmark-host experiments were not changed.
 
 ## Findings at the audited baseline
 
@@ -58,7 +58,7 @@ records should remain unchanged.
 The [runner](../run_theater.py) catches a timeout inside its repetition loop
 and then starts the next repetition. A local synthetic reporter that always
 times out produced **three timeout attempts** with `--repetitions 3`.
-This differs from the newer skip-after-timeout behavior requested for Archie.
+This differs from the newer skip-after-timeout behavior requested for benchmark-host.
 
 The runner also leaves malformed successful-process JSON uncaught, so one such
 backend can abort execution before the remaining algorithms. Failure isolation

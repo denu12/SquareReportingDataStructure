@@ -11,7 +11,11 @@ const secret=/(?:gh[pousr]_[A-Za-z0-9]{25,}|github_pat_[A-Za-z0-9_]{25,}|sk-[A-Z
 const password=/["'](?:password|passwd|access_token|refresh_token|client_secret)["']\s*:\s*["'](?!<REDACTED>|["'])[^"']+["']/i;
 for (const bundle of index.bundles) {
   const file=path.join(base,bundle.path);
-  const raw=fs.readFileSync(file);
+  const raw=bundle.parts ? Buffer.concat(bundle.parts.map(part => {
+    const bytes=fs.readFileSync(path.join(base,part.path));
+    if (sha(bytes)!==part.sha256) failures.push({path:part.path,reason:'bundle part hash mismatch'});
+    return bytes;
+  })) : fs.readFileSync(file);
   if (sha(raw)!==bundle.sha256) failures.push({path:bundle.path,reason:'bundle hash mismatch'});
   const lines=zlib.gunzipSync(raw).toString('utf8').split('\n').filter(Boolean);
   if (lines.length!==bundle.files) failures.push({path:bundle.path,reason:'record count mismatch'});

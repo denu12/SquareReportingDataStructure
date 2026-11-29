@@ -1,0 +1,27 @@
+{
+  "campaign": "static",
+  "case": "selectivity/normal-n4000000-k100-uniform-s3",
+  "n": 4000000,
+  "queries": 1000,
+  "dimension": 2,
+  "operations": null,
+  "update_ratio": null,
+  "nominal_n": null,
+  "upstream_metadata": null,
+  "source_query_policy": null,
+  "suite": "normal-uniform",
+  "parameter_configuration": "k100",
+  "input_instance": "seed-3",
+  "path": "campaigns/static/suites/normal-uniform/parameter-configurations/k100/input-instances/seed-3",
+  "parameters": {
+    "d": 2,
+    "n": 4000000,
+    "m": 1000,
+    "point_distribution": "normal",
+    "query_distribution": "uniform",
+    "target_answers": 100,
+    "radius_policy": "unchanged per-instance pilot calibration; see prepared manifest"
+  },
+  "supplementary": false,
+  "input_sha256": "c17e79134bd78fcdcaed2c3cf3d214a0312d605b91b8bb89ad5d2d6a5aa7cd8b"
+}

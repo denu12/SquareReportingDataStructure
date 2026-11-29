@@ -1,7 +1,7 @@
 # Captured rectangle follow-up dependencies
 
 These header trees were captured from the dependency directories referenced by
-Archie's PAM, ParGeo and PKD square follow-up build.
+benchmark-host's PAM, ParGeo and PKD square follow-up build.
 They include the **pre-existing local dependency patches** from the disk
 integration. They are not presented as pristine upstream releases.
 

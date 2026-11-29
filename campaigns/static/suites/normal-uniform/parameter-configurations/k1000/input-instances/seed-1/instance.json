@@ -1,0 +1,27 @@
+{
+  "campaign": "static",
+  "case": "distributions/normal-n4000000-k1000-uniform-s1",
+  "n": 4000000,
+  "queries": 1000,
+  "dimension": 2,
+  "operations": null,
+  "update_ratio": null,
+  "nominal_n": null,
+  "upstream_metadata": null,
+  "source_query_policy": null,
+  "suite": "normal-uniform",
+  "parameter_configuration": "k1000",
+  "input_instance": "seed-1",
+  "path": "campaigns/static/suites/normal-uniform/parameter-configurations/k1000/input-instances/seed-1",
+  "parameters": {
+    "d": 2,
+    "n": 4000000,
+    "m": 1000,
+    "point_distribution": "normal",
+    "query_distribution": "uniform",
+    "target_answers": 1000,
+    "radius_policy": "unchanged per-instance pilot calibration; see prepared manifest"
+  },
+  "supplementary": false,
+  "input_sha256": "c0b965536efbd3e6ca5b5e068a5a71422ad7c43f8d67907253d3043eeada6000"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "static",
+  "definition": "campaign.json",
+  "supplementary": false,
+  "instances": 100,
+  "suites": [
+    {
+      "id": "normal-normal",
+      "path": "suites/normal-normal/suite.json"
+    },
+    {
+      "id": "normal-uniform",
+      "path": "suites/normal-uniform/suite.json"
+    },
+    {
+      "id": "skewed-skewed",
+      "path": "suites/skewed-skewed/suite.json"
+    },
+    {
+      "id": "skewed-uniform",
+      "path": "suites/skewed-uniform/suite.json"
+    },
+    {
+      "id": "uniform-uniform",
+      "path": "suites/uniform-uniform/suite.json"
+    }
+  ]
+}

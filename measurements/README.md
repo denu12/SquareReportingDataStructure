@@ -2,7 +2,7 @@
 
 - [27 November 2026](2026-11-27/README.md): refreshed complete square/cube data, including corrected 2D PGM/ParGeo and 3D PGM/PSI measurements from shared controllers. Superseded observations have been removed by exact campaign identity.
 
-- [22 November 2026](2026-11-22/README.md): the full 2D/3D square/cube campaign and the additional 2D rectangle-reporting campaign captured from Archie.
+- [22 November 2026](2026-11-22/README.md): the full 2D/3D square/cube campaign and the additional 2D rectangle-reporting campaign captured from benchmark-host.
 
 Snapshots preserve successful timings, failures, timeouts, correctness admissions and queue status. Input datasets and generated executables are excluded. Local home paths, host/user fields and private IP addresses are redacted.
 
@@ -33,3 +33,7 @@ MortonSIMD and its 2D/3D and blocks+SIMD variants were removed from all publishe
 observations on 29 November 2026. Morton and MortonPlus remain. The exporter
 filters this retired family from future captures. Earlier aggregate capture
 counts are historical; use the updated index and verification for retained data.
+
+## Multipart review bundles
+
+An index entry may list `parts` when a historical bundle exceeds the review service file-size limit. Concatenate the listed gzip members in order and decompress the result; the reconstructed JSONL stream is byte-for-byte identical to the unsplit stream. Individual members can end inside a JSON record. Each part and the combined compressed stream have SHA-256 checksums. Use `tools.measurement_bundles.read_bundle(snapshot_directory, bundle_entry)` or the measurement verifier to read either form. This repackaging changes no run records or measurements.

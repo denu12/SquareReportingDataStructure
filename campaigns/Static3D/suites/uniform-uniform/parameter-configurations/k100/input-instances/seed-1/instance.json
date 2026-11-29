@@ -1,0 +1,27 @@
+{
+  "campaign": "Static3D",
+  "case": "selectivity/uniform-n4000000-k100-uniform-s1",
+  "n": 4000000,
+  "queries": 1000,
+  "dimension": 3,
+  "operations": null,
+  "update_ratio": null,
+  "nominal_n": null,
+  "upstream_metadata": null,
+  "source_query_policy": null,
+  "suite": "uniform-uniform",
+  "parameter_configuration": "k100",
+  "input_instance": "seed-1",
+  "path": "campaigns/Static3D/suites/uniform-uniform/parameter-configurations/k100/input-instances/seed-1",
+  "parameters": {
+    "d": 3,
+    "n": 4000000,
+    "m": 1000,
+    "point_distribution": "uniform",
+    "query_distribution": "uniform",
+    "target_answers": 100,
+    "radius_policy": "unchanged per-instance pilot calibration; see prepared manifest"
+  },
+  "supplementary": false,
+  "input_sha256": "8c1381c44e7c0881189674999385ed4359479e2a6ceb8d2af112900b856630d9"
+}

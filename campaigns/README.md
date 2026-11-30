@@ -45,3 +45,5 @@ Prepared manifests belong in `data/<campaign>/campaign.json`. See the
 [root instructions](../README.md) and [workload tools](../tools/README.md).
 
 Refresh the derived run view after importing archives with `python tools/rebuild_run_index.py`; raw result files remain unchanged.
+
+The [30 November capture](../measurements/2026-11-30/README.md) updates the run views. Where present, `current_profiles` selects only the declared implementation and labels incomplete or unsupported cases explicitly. Captures of the same repetition are not additional runs.

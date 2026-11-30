@@ -117,3 +117,5 @@ results on 29 November 2026. Morton and MortonPlus remain available.
 ## Anonymous review
 
 Use the clean-history `anonymous-review` branch when preparing a blind review link. See [review snapshot and audit scope](docs/ANONYMOUS-REVIEW.md).
+
+Latest recorded results: [30 November 2026](measurements/2026-11-30/README.md).

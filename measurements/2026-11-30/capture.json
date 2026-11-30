@@ -1,0 +1,84 @@
+{
+  "started_utc": "2026-11-30T11:50:41.763350+00:00",
+  "cpu": 0,
+  "nice": 19,
+  "io_priority": "idle",
+  "input_files_read": false,
+  "trimmed_partial_tails": [],
+  "finished_utc": "2026-11-30T11:50:42.163207+00:00",
+  "queues": {
+    "square-full-2d-3d-20261106": {
+      "files": 34,
+      "bytes": 25586051,
+      "job_rows": 60402,
+      "status": {
+        "status": "complete",
+        "cpu": 1,
+        "workers": 1,
+        "started_unix": 1793957638.575907,
+        "updated_unix": 1794495353.7636132,
+        "completed": [
+          "input_scaling",
+          "radius_scaling",
+          "static",
+          "GeographyLarge",
+          "input_scaling_3d",
+          "radius_scaling_3d",
+          "Static3D",
+          "2D_ESA_graph_embeddings",
+          "2D_ESA_uniform_points",
+          "2D_ESA_geographical"
+        ],
+        "counts": {
+          "correctness": 289,
+          "correctness_success": 286,
+          "screen": 15375,
+          "screen_success": 14811,
+          "screen_timeout": 564,
+          "final": 46125,
+          "final_success": 45155,
+          "final_timeout": 955,
+          "final_oom": 15,
+          "correctness_timeout": 3
+        },
+        "dimensions": [
+          2,
+          3
+        ],
+        "revision": "9cd049a84f63cd4d3ee36eeb08a8adedce7eaff5"
+      }
+    },
+    "square-rectangle-followup-2d-20261113": {
+      "files": 9,
+      "bytes": 1718912,
+      "job_rows": 4161,
+      "status": {
+        "status": "complete",
+        "dimensions": [
+          2
+        ],
+        "cpu": 1,
+        "workers": 1,
+        "started_unix": 1794569908.443455,
+        "updated_unix": 1794591129.4853075,
+        "completed": [
+          "input_scaling",
+          "radius_scaling",
+          "static",
+          "GeographyLarge",
+          "2D_ESA_graph_embeddings",
+          "2D_ESA_uniform_points",
+          "2D_ESA_geographical"
+        ],
+        "counts": {
+          "correctness": 21,
+          "correctness_success": 21,
+          "screen": 1035,
+          "screen_success": 1035,
+          "final": 3105,
+          "final_success": 3105
+        }
+      }
+    }
+  }
+}

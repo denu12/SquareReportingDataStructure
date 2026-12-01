@@ -1,5 +1,6 @@
 # Recorded measurements
 
+- [1 December 2026](2026-12-01/README.md): refreshed source snapshot; all 44,370 retained native final records unchanged.
 - [30 November 2026](2026-11-30/README.md): refreshed square/cube source logs with the existing superseded-version pruning preserved.
 
 - [27 November 2026](2026-11-27/README.md): refreshed complete square/cube data, including corrected 2D PGM/ParGeo and 3D PGM/PSI measurements from shared controllers. Superseded observations have been removed by exact campaign identity.

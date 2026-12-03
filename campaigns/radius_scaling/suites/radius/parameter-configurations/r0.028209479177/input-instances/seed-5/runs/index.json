@@ -1765,6 +1765,160 @@
         }
       }
     ],
+    "pargeo": [
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pargeo",
+          "phase": "final",
+          "case": "radius_scaling/uniform-n4000000-r0.028209479177-uniform-s5",
+          "repetition": 0,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 4000000,
+          "queries": 1000,
+          "m": 9995726,
+          "build_seconds": 0.486165,
+          "query_seconds": 0.110375,
+          "output": "points",
+          "query_path": "native_box",
+          "verified": false,
+          "wall_seconds": 0.6679204639513046
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/radius_scaling.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/radius_scaling/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pargeo",
+          "phase": "final",
+          "case": "radius_scaling/uniform-n4000000-r0.028209479177-uniform-s5",
+          "repetition": 1,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 4000000,
+          "queries": 1000,
+          "m": 9995726,
+          "build_seconds": 0.489611,
+          "query_seconds": 0.109996,
+          "output": "points",
+          "query_path": "native_box",
+          "verified": false,
+          "wall_seconds": 0.6701984661631286
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/radius_scaling.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/radius_scaling/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pargeo",
+          "phase": "final",
+          "case": "radius_scaling/uniform-n4000000-r0.028209479177-uniform-s5",
+          "repetition": 2,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 4000000,
+          "queries": 1000,
+          "m": 9995726,
+          "build_seconds": 0.487022,
+          "query_seconds": 0.110113,
+          "output": "points",
+          "query_path": "native_box",
+          "verified": false,
+          "wall_seconds": 0.6675891219638288
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/radius_scaling.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/radius_scaling/jobs.jsonl"
+        }
+      }
+    ],
+    "pgm": [
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "phase": "final",
+          "case": "radius_scaling/uniform-n4000000-r0.028209479177-uniform-s5",
+          "repetition": 0,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 4000000,
+          "queries": 1000,
+          "m": 9995726,
+          "build_seconds": 0.449273,
+          "query_seconds": 0.0315535,
+          "output": "ids",
+          "query_path": "coarse_box_then_exact_box_filter",
+          "verified": false,
+          "wall_seconds": 0.5505630800034851
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/radius_scaling.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/radius_scaling/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "phase": "final",
+          "case": "radius_scaling/uniform-n4000000-r0.028209479177-uniform-s5",
+          "repetition": 1,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 4000000,
+          "queries": 1000,
+          "m": 9995726,
+          "build_seconds": 0.450711,
+          "query_seconds": 0.0314363,
+          "output": "ids",
+          "query_path": "coarse_box_then_exact_box_filter",
+          "verified": false,
+          "wall_seconds": 0.5512973458971828
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/radius_scaling.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/radius_scaling/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "phase": "final",
+          "case": "radius_scaling/uniform-n4000000-r0.028209479177-uniform-s5",
+          "repetition": 2,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 4000000,
+          "queries": 1000,
+          "m": 9995726,
+          "build_seconds": 0.447207,
+          "query_seconds": 0.0314835,
+          "output": "ids",
+          "query_path": "coarse_box_then_exact_box_filter",
+          "verified": false,
+          "wall_seconds": 0.5477480008266866
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/radius_scaling.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/radius_scaling/jobs.jsonl"
+        }
+      }
+    ],
     "phtree": [
       {
         "source_run": "square-full-2d-3d-20261106",

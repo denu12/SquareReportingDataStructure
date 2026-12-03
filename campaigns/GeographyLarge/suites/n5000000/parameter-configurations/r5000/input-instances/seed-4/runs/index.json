@@ -1765,6 +1765,160 @@
         }
       }
     ],
+    "pargeo": [
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pargeo",
+          "phase": "final",
+          "case": "geography-large/pooled-n5000000-r5000-s4",
+          "repetition": 0,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 5000000,
+          "queries": 1000,
+          "m": 865720,
+          "build_seconds": 0.666879,
+          "query_seconds": 0.0128687,
+          "output": "points",
+          "query_path": "native_box",
+          "verified": false,
+          "wall_seconds": 0.766994115896523
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/GeographyLarge.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/GeographyLarge/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pargeo",
+          "phase": "final",
+          "case": "geography-large/pooled-n5000000-r5000-s4",
+          "repetition": 1,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 5000000,
+          "queries": 1000,
+          "m": 865720,
+          "build_seconds": 0.669008,
+          "query_seconds": 0.0128412,
+          "output": "points",
+          "query_path": "native_box",
+          "verified": false,
+          "wall_seconds": 0.7693227520212531
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/GeographyLarge.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/GeographyLarge/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pargeo",
+          "phase": "final",
+          "case": "geography-large/pooled-n5000000-r5000-s4",
+          "repetition": 2,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 5000000,
+          "queries": 1000,
+          "m": 865720,
+          "build_seconds": 0.669555,
+          "query_seconds": 0.0129509,
+          "output": "points",
+          "query_path": "native_box",
+          "verified": false,
+          "wall_seconds": 0.7699092719703913
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/GeographyLarge.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/GeographyLarge/jobs.jsonl"
+        }
+      }
+    ],
+    "pgm": [
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "phase": "final",
+          "case": "geography-large/pooled-n5000000-r5000-s4",
+          "repetition": 0,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 5000000,
+          "queries": 1000,
+          "m": 865720,
+          "build_seconds": 0.628062,
+          "query_seconds": 0.00411626,
+          "output": "ids",
+          "query_path": "coarse_box_then_exact_box_filter",
+          "verified": false,
+          "wall_seconds": 0.7179090119898319
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/GeographyLarge.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/GeographyLarge/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "phase": "final",
+          "case": "geography-large/pooled-n5000000-r5000-s4",
+          "repetition": 1,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 5000000,
+          "queries": 1000,
+          "m": 865720,
+          "build_seconds": 0.62868,
+          "query_seconds": 0.00411357,
+          "output": "ids",
+          "query_path": "coarse_box_then_exact_box_filter",
+          "verified": false,
+          "wall_seconds": 0.7184101920574903
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/GeographyLarge.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/GeographyLarge/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "phase": "final",
+          "case": "geography-large/pooled-n5000000-r5000-s4",
+          "repetition": 2,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 5000000,
+          "queries": 1000,
+          "m": 865720,
+          "build_seconds": 0.62841,
+          "query_seconds": 0.00414103,
+          "output": "ids",
+          "query_path": "coarse_box_then_exact_box_filter",
+          "verified": false,
+          "wall_seconds": 0.7185464769136161
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/GeographyLarge.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/GeographyLarge/jobs.jsonl"
+        }
+      }
+    ],
     "phtree": [
       {
         "source_run": "square-full-2d-3d-20261106",

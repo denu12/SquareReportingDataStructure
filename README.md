@@ -5,6 +5,26 @@ A square range reporting benchmark derived from
 Given a static set of integer points and a closed, axis-aligned square, report
 every point in the square. The same runner supports closed cubes in 3D.
 
+## Reproduce the paper
+
+Start with [the reproduction guide](docs/REPRODUCING.md). Use sibling checkouts
+named `disk` and `square`, obtained from the two submission artifact links.
+From the **disk** root, the common entry points are:
+
+```sh
+audit_dir="$PWD/reproduction-$(date -u +%Y%m%dT%H%M%SZ)"
+mkdir -p "$audit_dir"
+python3 tools/paper_results.py --output "$audit_dir/paper" --companion ../square
+python3 reproduce.py build --square ../square --report-dir "$audit_dir/build"
+python3 reproduce.py startup --square ../square --data-root "$PWD/data" --square-data-root "$PWD/../square/data" --report-dir "$audit_dir/startup" --cpu 1
+```
+
+These are separate offline analysis, build and partial real-input startup
+operations. Provision dependencies first; inspect failures and missing input
+scope. They do not launch the long production run. That explicit command is
+`python3 reproduce.py run --square ../square --run "paper-$(date -u +%Y%m%dT%H%M%SZ)" --cpu 1 --execute`;
+read the guide's systemd, input-location and runtime requirements first.
+
 An answer can be a coordinate tuple or the original input ID. Each input record
 counts, including duplicates. Native box reporters receive the query bounds and
 write their usual output; they do no distance filtering or timed conversion
@@ -16,10 +36,10 @@ point multiset against an exhaustive scan outside the query timer.
 The experiment hierarchy follows the paper: **campaign → suite → parameter configuration → input instance → run**. Browse [campaigns/](campaigns/README.md), including the original instance IDs and retained run timings. Native search code, prepared input identities and raw measurement files are unchanged.
 
 ```sh
-python run_benchmark.py --campaign static
-python run_benchmark.py --campaign static --suite normal-normal --configuration k100 --instance seed-1
-python run_benchmark.py --campaign static --suite normal-normal --configuration k100 --instance seed-1 --run paper-check --execute
-python run_benchmark.py --startup-check --dimension 2 --report build/startup-2d.json
+python3 run_benchmark.py --campaign static
+python3 run_benchmark.py --campaign static --suite normal-normal --configuration k100 --instance seed-1
+python3 run_benchmark.py --campaign static --suite normal-normal --configuration k100 --instance seed-1 --run paper-check --execute
+python3 run_benchmark.py --startup-check --dimension 2 --report build/startup-2d.json
 ```
 
 The first two commands preview the selection. Execution requires the original prepared inputs and built backends. `--startup-check` uses a tiny local fixture and never produces paper measurements. The same campaign options are available through `run_theater.py`; its older CLI remains compatible.
@@ -32,7 +52,11 @@ respective backends. On Debian/Ubuntu these are `libboost-dev`, `libcgal-dev`, a
 `libspatialindex-dev`.
 
 ```sh
-git submodule update --init --recursive
+if test -e .git; then
+  git submodule update --init --recursive
+else
+  python3 tools/bootstrap_archive_dependencies.py
+fi
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
 cmake --build build -j2
 ctest --test-dir build --output-on-failure

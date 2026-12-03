@@ -1365,6 +1365,86 @@
         }
       }
     ],
+    "pgm": [
+      {
+        "source_run": "_queue-ph-psi-2d-3d-20261115",
+        "record": {
+          "status": "success",
+          "algorithm": "pgm_multidimensional",
+          "dimension": 3,
+          "n": 4000000,
+          "queries": 1000,
+          "m": 99731,
+          "build_seconds": 0.459109,
+          "query_seconds": 0.00382729,
+          "output": "ids",
+          "query_path": "coarse_box_then_exact_box_filter",
+          "verified": false,
+          "answers": 99731,
+          "phase": "final",
+          "wall_seconds": 0.5687086130492389,
+          "case": "radius_scaling/uniform-n4000000-r0.018139158393-uniform-s1",
+          "geometry": "square",
+          "repetition": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-ph-psi-2d-3d-20261115/radius_scaling_3d.jsonl.gz",
+          "path": "_queue-ph-psi-2d-3d-20261115/radius_scaling_3d/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-ph-psi-2d-3d-20261115",
+        "record": {
+          "status": "success",
+          "algorithm": "pgm_multidimensional",
+          "dimension": 3,
+          "n": 4000000,
+          "queries": 1000,
+          "m": 99731,
+          "build_seconds": 0.460049,
+          "query_seconds": 0.00378831,
+          "output": "ids",
+          "query_path": "coarse_box_then_exact_box_filter",
+          "verified": false,
+          "answers": 99731,
+          "phase": "final",
+          "wall_seconds": 0.5697080660611391,
+          "case": "radius_scaling/uniform-n4000000-r0.018139158393-uniform-s1",
+          "geometry": "square",
+          "repetition": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-ph-psi-2d-3d-20261115/radius_scaling_3d.jsonl.gz",
+          "path": "_queue-ph-psi-2d-3d-20261115/radius_scaling_3d/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-ph-psi-2d-3d-20261115",
+        "record": {
+          "status": "success",
+          "algorithm": "pgm_multidimensional",
+          "dimension": 3,
+          "n": 4000000,
+          "queries": 1000,
+          "m": 99731,
+          "build_seconds": 0.460198,
+          "query_seconds": 0.00381758,
+          "output": "ids",
+          "query_path": "coarse_box_then_exact_box_filter",
+          "verified": false,
+          "answers": 99731,
+          "phase": "final",
+          "wall_seconds": 0.570145376957953,
+          "case": "radius_scaling/uniform-n4000000-r0.018139158393-uniform-s1",
+          "geometry": "square",
+          "repetition": 2
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-ph-psi-2d-3d-20261115/radius_scaling_3d.jsonl.gz",
+          "path": "_queue-ph-psi-2d-3d-20261115/radius_scaling_3d/jobs.jsonl"
+        }
+      }
+    ],
     "phtree": [
       {
         "source_run": "square-full-2d-3d-20261106",
@@ -1602,6 +1682,136 @@
         "source": {
           "bundle": "measurements/2026-12-01/current/square-full-2d-3d-20261106/radius_scaling_3d.jsonl.gz",
           "path": "square-full-2d-3d-20261106/radius_scaling_3d/jobs.jsonl"
+        }
+      }
+    ],
+    "psi_spac_h": [
+      {
+        "source_run": "_queue-ph-psi-2d-3d-20261115",
+        "record": {
+          "status": "success",
+          "dimension": 3,
+          "queries": 1000,
+          "answers": 99731,
+          "build_seconds": 0.816187,
+          "query_seconds": 15.8119,
+          "algorithm": "psi_spac_h",
+          "phase": "final",
+          "wall_seconds": 16.655185740906745,
+          "case": "radius_scaling/uniform-n4000000-r0.018139158393-uniform-s1",
+          "geometry": "square",
+          "repetition": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-ph-psi-2d-3d-20261115/radius_scaling_3d.jsonl.gz",
+          "path": "_queue-ph-psi-2d-3d-20261115/radius_scaling_3d/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-ph-psi-2d-3d-20261115",
+        "record": {
+          "status": "success",
+          "dimension": 3,
+          "queries": 1000,
+          "answers": 99731,
+          "build_seconds": 0.81627,
+          "query_seconds": 15.8855,
+          "algorithm": "psi_spac_h",
+          "phase": "final",
+          "wall_seconds": 16.729315164033324,
+          "case": "radius_scaling/uniform-n4000000-r0.018139158393-uniform-s1",
+          "geometry": "square",
+          "repetition": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-ph-psi-2d-3d-20261115/radius_scaling_3d.jsonl.gz",
+          "path": "_queue-ph-psi-2d-3d-20261115/radius_scaling_3d/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-ph-psi-2d-3d-20261115",
+        "record": {
+          "status": "success",
+          "dimension": 3,
+          "queries": 1000,
+          "answers": 99731,
+          "build_seconds": 0.815241,
+          "query_seconds": 15.773,
+          "algorithm": "psi_spac_h",
+          "phase": "final",
+          "wall_seconds": 16.615241076098755,
+          "case": "radius_scaling/uniform-n4000000-r0.018139158393-uniform-s1",
+          "geometry": "square",
+          "repetition": 2
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-ph-psi-2d-3d-20261115/radius_scaling_3d.jsonl.gz",
+          "path": "_queue-ph-psi-2d-3d-20261115/radius_scaling_3d/jobs.jsonl"
+        }
+      }
+    ],
+    "psi_spac_z": [
+      {
+        "source_run": "_queue-ph-psi-2d-3d-20261115",
+        "record": {
+          "status": "success",
+          "dimension": 3,
+          "queries": 1000,
+          "answers": 99731,
+          "build_seconds": 0.505541,
+          "query_seconds": 15.8972,
+          "algorithm": "psi_spac_z",
+          "phase": "final",
+          "wall_seconds": 16.430684403982013,
+          "case": "radius_scaling/uniform-n4000000-r0.018139158393-uniform-s1",
+          "geometry": "square",
+          "repetition": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-ph-psi-2d-3d-20261115/radius_scaling_3d.jsonl.gz",
+          "path": "_queue-ph-psi-2d-3d-20261115/radius_scaling_3d/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-ph-psi-2d-3d-20261115",
+        "record": {
+          "status": "success",
+          "dimension": 3,
+          "queries": 1000,
+          "answers": 99731,
+          "build_seconds": 0.503266,
+          "query_seconds": 15.8054,
+          "algorithm": "psi_spac_z",
+          "phase": "final",
+          "wall_seconds": 16.337178531102836,
+          "case": "radius_scaling/uniform-n4000000-r0.018139158393-uniform-s1",
+          "geometry": "square",
+          "repetition": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-ph-psi-2d-3d-20261115/radius_scaling_3d.jsonl.gz",
+          "path": "_queue-ph-psi-2d-3d-20261115/radius_scaling_3d/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-ph-psi-2d-3d-20261115",
+        "record": {
+          "status": "success",
+          "dimension": 3,
+          "queries": 1000,
+          "answers": 99731,
+          "build_seconds": 0.512817,
+          "query_seconds": 15.8966,
+          "algorithm": "psi_spac_z",
+          "phase": "final",
+          "wall_seconds": 16.438071876065806,
+          "case": "radius_scaling/uniform-n4000000-r0.018139158393-uniform-s1",
+          "geometry": "square",
+          "repetition": 2
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-ph-psi-2d-3d-20261115/radius_scaling_3d.jsonl.gz",
+          "path": "_queue-ph-psi-2d-3d-20261115/radius_scaling_3d/jobs.jsonl"
         }
       }
     ],

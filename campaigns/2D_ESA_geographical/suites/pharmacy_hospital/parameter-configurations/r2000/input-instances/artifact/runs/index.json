@@ -1765,6 +1765,160 @@
         }
       }
     ],
+    "pargeo": [
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pargeo",
+          "phase": "final",
+          "case": "pharmacy_hospital_r2000",
+          "repetition": 0,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 17285,
+          "queries": 2395,
+          "m": 17379,
+          "build_seconds": 0.00423735,
+          "query_seconds": 0.00064039,
+          "output": "points",
+          "query_path": "native_box",
+          "verified": false,
+          "wall_seconds": 0.007580464007332921
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/2D_ESA_geographical.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/2D_ESA_geographical/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pargeo",
+          "phase": "final",
+          "case": "pharmacy_hospital_r2000",
+          "repetition": 1,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 17285,
+          "queries": 2395,
+          "m": 17379,
+          "build_seconds": 0.00403955,
+          "query_seconds": 0.000655499,
+          "output": "points",
+          "query_path": "native_box",
+          "verified": false,
+          "wall_seconds": 0.007377533009275794
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/2D_ESA_geographical.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/2D_ESA_geographical/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pargeo",
+          "phase": "final",
+          "case": "pharmacy_hospital_r2000",
+          "repetition": 2,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 17285,
+          "queries": 2395,
+          "m": 17379,
+          "build_seconds": 0.00449944,
+          "query_seconds": 0.000636925,
+          "output": "points",
+          "query_path": "native_box",
+          "verified": false,
+          "wall_seconds": 0.008308258140459657
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/2D_ESA_geographical.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/2D_ESA_geographical/jobs.jsonl"
+        }
+      }
+    ],
+    "pgm": [
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "phase": "final",
+          "case": "pharmacy_hospital_r2000",
+          "repetition": 0,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 17285,
+          "queries": 2395,
+          "m": 17379,
+          "build_seconds": 0.0017499,
+          "query_seconds": 0.000295504,
+          "output": "ids",
+          "query_path": "coarse_box_then_exact_box_filter",
+          "verified": false,
+          "wall_seconds": 0.0043175858445465565
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/2D_ESA_geographical.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/2D_ESA_geographical/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "phase": "final",
+          "case": "pharmacy_hospital_r2000",
+          "repetition": 1,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 17285,
+          "queries": 2395,
+          "m": 17379,
+          "build_seconds": 0.00176716,
+          "query_seconds": 0.000297588,
+          "output": "ids",
+          "query_path": "coarse_box_then_exact_box_filter",
+          "verified": false,
+          "wall_seconds": 0.004798396956175566
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/2D_ESA_geographical.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/2D_ESA_geographical/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "phase": "final",
+          "case": "pharmacy_hospital_r2000",
+          "repetition": 2,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 17285,
+          "queries": 2395,
+          "m": 17379,
+          "build_seconds": 0.00172987,
+          "query_seconds": 0.000295124,
+          "output": "ids",
+          "query_path": "coarse_box_then_exact_box_filter",
+          "verified": false,
+          "wall_seconds": 0.004530003061518073
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/2D_ESA_geographical.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/2D_ESA_geographical/jobs.jsonl"
+        }
+      }
+    ],
     "phtree": [
       {
         "source_run": "square-full-2d-3d-20261106",

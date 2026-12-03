@@ -24,7 +24,7 @@
 namespace square {
 template<unsigned D>
 int run(const Case<D>& data, const std::string& name, bool verify) {
-    const auto start=Clock::now();
+    const auto start=drr_audit::now<Clock>();
 #if defined(SQ_MORTON)
     if constexpr(D==2) {
         auto morton=[&]<class T>(){
@@ -102,6 +102,7 @@ int main(int argc,char** argv) {
         if(argc!=3 && argc!=4)throw std::runtime_error("Usage: EXECUTABLE CASE ALGORITHM [--bench]");
         const bool verify=argc==3;
         if(!verify && std::string(argv[3])!="--bench") throw std::runtime_error("Unknown mode");
+        drr_audit::bind(argv[1],argv[2]);
         std::ifstream in(argv[1],std::ios::binary);
         if(square::read<std::array<char,8>>(in)!=std::array<char,8>{'S','Q','U','A','R','E','1','\0'})
             throw std::runtime_error("Not a SQUARE1 input");

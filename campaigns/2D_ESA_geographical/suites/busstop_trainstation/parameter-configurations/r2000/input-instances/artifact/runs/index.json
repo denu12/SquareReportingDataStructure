@@ -1765,6 +1765,160 @@
         }
       }
     ],
+    "pargeo": [
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pargeo",
+          "phase": "final",
+          "case": "busstop_trainstation_r2000",
+          "repetition": 0,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 760926,
+          "queries": 9136,
+          "m": 1092060,
+          "build_seconds": 0.0577502,
+          "query_seconds": 0.0137084,
+          "output": "points",
+          "query_path": "native_box",
+          "verified": false,
+          "wall_seconds": 0.08798466110602021
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/2D_ESA_geographical.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/2D_ESA_geographical/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pargeo",
+          "phase": "final",
+          "case": "busstop_trainstation_r2000",
+          "repetition": 1,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 760926,
+          "queries": 9136,
+          "m": 1092060,
+          "build_seconds": 0.0592623,
+          "query_seconds": 0.0128335,
+          "output": "points",
+          "query_path": "native_box",
+          "verified": false,
+          "wall_seconds": 0.08873979584313929
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/2D_ESA_geographical.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/2D_ESA_geographical/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pargeo",
+          "phase": "final",
+          "case": "busstop_trainstation_r2000",
+          "repetition": 2,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 760926,
+          "queries": 9136,
+          "m": 1092060,
+          "build_seconds": 0.0587954,
+          "query_seconds": 0.0130829,
+          "output": "points",
+          "query_path": "native_box",
+          "verified": false,
+          "wall_seconds": 0.08801622898317873
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/2D_ESA_geographical.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/2D_ESA_geographical/jobs.jsonl"
+        }
+      }
+    ],
+    "pgm": [
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "phase": "final",
+          "case": "busstop_trainstation_r2000",
+          "repetition": 0,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 760926,
+          "queries": 9136,
+          "m": 1092060,
+          "build_seconds": 0.0743552,
+          "query_seconds": 0.00739144,
+          "output": "ids",
+          "query_path": "coarse_box_then_exact_box_filter",
+          "verified": false,
+          "wall_seconds": 0.09751314599998295
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/2D_ESA_geographical.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/2D_ESA_geographical/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "phase": "final",
+          "case": "busstop_trainstation_r2000",
+          "repetition": 1,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 760926,
+          "queries": 9136,
+          "m": 1092060,
+          "build_seconds": 0.0747068,
+          "query_seconds": 0.00735396,
+          "output": "ids",
+          "query_path": "coarse_box_then_exact_box_filter",
+          "verified": false,
+          "wall_seconds": 0.09800675115548074
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/2D_ESA_geographical.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/2D_ESA_geographical/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-adapters-parity-20261115",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "phase": "final",
+          "case": "busstop_trainstation_r2000",
+          "repetition": 2,
+          "geometry": "square",
+          "status": "success",
+          "dimension": 2,
+          "n": 760926,
+          "queries": 9136,
+          "m": 1092060,
+          "build_seconds": 0.0745084,
+          "query_seconds": 0.00737557,
+          "output": "ids",
+          "query_path": "coarse_box_then_exact_box_filter",
+          "verified": false,
+          "wall_seconds": 0.09816101100295782
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/disk-followup/_queue-disk-adapters-parity-20261115/2D_ESA_geographical.jsonl.gz",
+          "path": "_queue-disk-adapters-parity-20261115/2D_ESA_geographical/jobs.jsonl"
+        }
+      }
+    ],
     "phtree": [
       {
         "source_run": "square-full-2d-3d-20261106",

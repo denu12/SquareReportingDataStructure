@@ -100,7 +100,7 @@ def main():
     if magic!=b'SQUARE1\0' or d not in (2,3):p.error('Expected a 2D or 3D SQUARE1 case')
     if a.cpu is not None:
         os.sched_setaffinity(0,{a.cpu})
-    names=a.algorithms or [n for n,(_,dims) in BACKENDS.items() if d in dims and executable(a.build,n).is_file()]
+    names=a.algorithms or [n for n,(_,dims) in BACKENDS.items() if d in dims]
     if not names:p.error('No matching built backends')
     failed=False
     for key in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','RAYON_NUM_THREADS','PARLAY_NUM_THREADS'):

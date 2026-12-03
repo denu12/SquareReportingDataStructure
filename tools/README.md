@@ -11,7 +11,7 @@ python run_benchmark.py --startup-check --dimension 3 --report build/startup-3d.
 
 The first command previews. Execution reads existing `data/<campaign>/campaign.json` inputs and verifies their hashes; it never regenerates instances implicitly. Production uses one worker, one pinned CPU, three-minute limits and native systemd memory limits. `--backend process` is for local validation. Startup checks use tiny inputs and are not paper measurements. New native result JSON is saved byte-for-byte under `results/by-instance/<campaign>/suites/.../input-instances/.../runs/<label>/<algorithm>/`. Failures and timeouts remain explicit; subsequent algorithms continue. Older entry points remain available.
 
-Prepare the original campaign inputs with `python tools/prepare_campaigns.py --disk-root /path/to/DiskReportingDataStructure`. This uses the recorded equal-volume conversion and verifies each available published input hash. `make_case.py` is for independent examples, not regeneration of the paper campaigns.
+Prepare the original campaign inputs with `python3 tools/prepare_campaigns.py --disk-root /path/to/disk`. For external prepared roots use `python3 tools/prepare_campaigns.py --disk-data-root /absolute/path/to/DISK_INPUTS --data-root /absolute/path/to/SQUARE_INPUTS`. This uses the recorded equal-volume conversion and verifies each available published input hash. Keep complete source manifests; a missing campaign is an error, not a skipped successful conversion. `make_case.py` is for independent examples, not regeneration of the paper campaigns. See [the reproduction guide](../docs/REPRODUCING.md).
 
 # Square workload tools
 

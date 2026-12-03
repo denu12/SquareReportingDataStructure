@@ -1,4 +1,5 @@
 #pragma once
+#include "startup_audit.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -35,8 +36,10 @@ template<unsigned D> struct Case {
 };
 template<unsigned D> Case<D> load(std::istream& in) {
     static_assert(std::endian::native==std::endian::little);
-    const auto n=read<std::uint64_t>(in), q=read<std::uint64_t>(in);
+    auto n=read<std::uint64_t>(in), q=read<std::uint64_t>(in);
+    if(drr_audit::enabled()){if(D!=drr_audit::dimension || n!=drr_audit::declared_n || q!=drr_audit::declared_q)throw std::runtime_error("Startup header mismatch");n=1;q=0;}
     Case<D> data;
+    if(drr_audit::enabled()){Point<D> p;std::copy(drr_audit::first_point.begin(),drr_audit::first_point.end(),p.begin());data.points.push_back(p);return data;}
     if (n>data.points.max_size() || q>data.boxes.max_size()) throw std::runtime_error("Case too large");
     data.points.resize(n); data.boxes.resize(q);
     auto point=[&](auto& p){for (auto& x:p) x=read<U32>(in);};
@@ -47,23 +50,28 @@ template<unsigned D> Case<D> load(std::istream& in) {
             if (b.lo[a]>b.hi[a] || b.hi[a]-b.lo[a]!=b.hi[0]-b.lo[0])
                 throw std::runtime_error("Query must be a closed square or cube");
     }
-    if (in.peek()!=EOF) throw std::runtime_error("Trailing square case bytes");
+    if (!drr_audit::enabled() && in.peek()!=EOF) throw std::runtime_error("Trailing square case bytes");
     return data;
 }
 
 using Clock = std::chrono::steady_clock;
-inline double seconds(Clock::time_point t) {return std::chrono::duration<double>(Clock::now()-t).count();}
+inline double seconds(Clock::time_point t) {return std::chrono::duration<double>(drr_audit::now<Clock>()-t).count();}
 
 // Read the returned sequence only after the timed query. Verify IDs as IDs,
 // and coordinate results as a multiset, so coincident input records count.
 template<bool IDs,unsigned D,class Search,class Convert>
 int measure_native(const Case<D>& data, std::string name, bool verify, double build,
                    Search search, Convert convert, const char* path="native_box") {
+    if(drr_audit::enabled()){
+        asm volatile("" :: "r"(&search) : "memory");
+        if(name=="scan"){if(!drr_audit::declared_q)throw std::runtime_error("Scan startup requires a real query");Box<D> b;std::copy(drr_audit::query_low.begin(),drr_audit::query_low.end(),b.lo.begin());std::copy(drr_audit::query_high.begin(),drr_audit::query_high.end(),b.hi.begin());volatile bool hit=b.contains(data.points.at(0));(void)hit;}
+        drr_audit::checkpoint(name=="scan"?"square::Box::contains(first_real_point,first_real_query)":"square::selected_native_constructor(first_real_point)");
+    }
     double time=0;
     std::uint64_t m=0;
-    auto batch=Clock::now();
+    auto batch=drr_audit::now<Clock>();
     for (Id j=0;j<data.boxes.size();++j) {
-        auto t=verify?Clock::now():batch;
+        auto t=verify?drr_audit::now<Clock>():batch;
         const auto hits=search(data.boxes[j]);
         asm volatile("" :: "r"(hits.data()), "r"(hits.size()) : "memory");
         if (verify) time+=seconds(t);

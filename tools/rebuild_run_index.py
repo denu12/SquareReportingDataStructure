@@ -1,15 +1,45 @@
 """Refresh the paper-facing run view; never edit native results or run experiments."""
 from collections import defaultdict
 import gzip
+import hashlib
 import json
 import re
 import time
 from pathlib import Path
+from measurement_bundles import read_bundle
+from retire_algorithm_data import retired
 
 ROOT=Path(__file__).resolve().parents[1]
 
 
 def read(path):return json.loads(path.read_text())
+
+
+def reviewed_final_selections(root):
+    """The published higher-D selections do not embed an original queue label.
+
+    Name the selection artifact itself as the source; never invent that label.
+    Its rows remain unmodified, and current case profiles can supersede them.
+    """
+    directory=root/'measurements/selections/2026-11-23'
+    if not (directory/'index.json').exists():return
+    index=read(directory/'index.json')
+    for name in ('higherdim-indexicon.jsonl.gz','higherdim-snn.jsonl.gz'):
+        if name not in index:continue
+        packed=(directory/name).read_bytes();entry=index[name]
+        if hashlib.sha256(packed).hexdigest()!=entry['sha256']:raise ValueError('Reviewed selection hash mismatch: '+name)
+        content=gzip.decompress(packed)
+        if hashlib.sha256(content).hexdigest()!=entry['uncompressed_sha256']:raise ValueError('Reviewed selection content hash mismatch: '+name)
+        seen=set()
+        for line in content.decode('utf-8').splitlines():
+            row=json.loads(line)
+            if row.get('phase')!='final' or retired(row.get('algorithm','')):continue
+            if row.get('geometry') not in (None,'disk') or row.get('dimension',3)<3:
+                raise ValueError('Wrong geometry/dimension in reviewed higher-dimensional selection: '+name)
+            key=row['campaign'],row['case'],row['algorithm'],row['repetition']
+            if key in seen:raise ValueError('Duplicate final in reviewed selection: '+str(key))
+            seen.add(key)
+            yield directory/name,'published-selection:2026-11-23:'+name,row
 
 
 def write_json(path,value):
@@ -41,10 +71,12 @@ def observations(root,campaigns,geometry):
         instance=instance_paths.get(identity)
         if instance is None:return
         label,algorithm=parts[split+1:split+3];rep=int(parts[-1][len('repetition-'):-len('.json')])
+        if retired(algorithm):return
         key=instance['campaign'],instance['case'],algorithm,label,rep
         records[key]=dict(source_run=label,repetition=rep,record=value,source=source)
-    def ingest_bundle(bundle):
-        with gzip.open(bundle,'rt',encoding='utf-8') as stream:
+    def ingest_bundle(directory, entry):
+        bundle=directory/entry['path']
+        with __import__('io').StringIO(read_bundle(directory,entry).decode('utf-8')) as stream:
             for line in stream:
                 wrapped=json.loads(line);path=wrapped.get('path','');content=wrapped.get('content')
                 if not isinstance(content,str):continue
@@ -62,7 +94,7 @@ def observations(root,campaigns,geometry):
                     c=row.get('campaign',campaign)
                     if c not in campaigns or row.get('phase','final' if final_state else None)!='final':continue
                     a=row.get('algorithm');case=row.get('case')
-                    if not a or not case:continue
+                    if not a or not case or retired(a):continue
                     canonical='pgm' if geometry=='square' and a=='pgm_multidimensional' else 'Morton' if geometry=='disk' and a=='MortonAutoSIMD' else a
                     run=row.get('source_run')
                     if not run:
@@ -73,22 +105,32 @@ def observations(root,campaigns,geometry):
                     records[c,case,canonical,run,row.get('repetition')]=dict(source_run=run,record=row,
                         source=dict(bundle=bundle.relative_to(root).as_posix(),path=path))
     deferred=[]
-    snapshots={p.parent.name:read(p).get('overrides_reviewed_selection',False)
-               for p in (root/'measurements').glob('20*/index.json')}
-    for bundle in sorted((root/'measurements').glob('20*/current/**/*.jsonl.gz')):
-        date=bundle.relative_to(root/'measurements').parts[0]
-        if snapshots.get(date):deferred.append(bundle)
-        else:ingest_bundle(bundle)
+    # The index, not a directory glob, defines the published capture. Shared
+    # controllers and multipart bundles must not silently disappear.
+    for index_path in sorted((root/'measurements').glob('20*/index.json')):
+        snapshot=read(index_path)
+        for entry in snapshot.get('bundles',[]):
+            if entry['path'].split('/')[0] not in ('current','historical','disk-followup'):
+                continue  # Tuning, validation and duplicate earlier exports are not primary campaign observations.
+            if snapshot.get('overrides_reviewed_selection'):deferred.append((index_path.parent,entry))
+            else:ingest_bundle(index_path.parent,entry)
     selection=root/'measurements/selections/2026-11-23/disk-2d.json.gz'
     if geometry=='disk' and selection.exists():
         with gzip.open(selection,'rt') as stream:pairs=json.load(stream)['pairs']
         for pair in pairs:
+            if retired(pair['algorithm']):continue
             for row in pair['rows']:
                 if row['phase']!='final':continue
                 records[pair['campaign'],pair['case'],pair['algorithm'],pair['run'],row.get('repetition')]=dict(
                     source_run=pair['run'],record=row,source=dict(bundle=selection.relative_to(root).as_posix(),
                     campaign=pair['campaign'],case=pair['case'],algorithm=pair['algorithm'],version=pair['version']))
-    for bundle in deferred:ingest_bundle(bundle)
+    if geometry=='disk':
+        for path,label,row in reviewed_final_selections(root):
+            if row['campaign'] not in campaigns:continue
+            records[row['campaign'],row['case'],row['algorithm'],label,row['repetition']]=dict(source_run=label,record=row,
+                source=dict(bundle=path.relative_to(root).as_posix(),kind='reviewed-final-selection',
+                    source_run_note='Selection artifact identity; original queue label is not embedded in its rows'))
+    for directory,entry in deferred:ingest_bundle(directory,entry)
     for path in (root/'results/by-instance').rglob('repetition-*.json'):
         native_record(path.relative_to(root).as_posix(),read(path),dict(path=path.relative_to(root).as_posix(),kind='native-json'))
     return records

@@ -31,7 +31,7 @@ scope. They do not launch the long production run. That explicit command is
 `python3 reproduce.py run --square ../square --run "paper-$(date -u +%Y%m%dT%H%M%SZ)" --cpu 1 --execute`;
 read the guide's systemd, input-location and runtime requirements first.
 The combined default analysis requires current native-reporting adapter versions
-and currently exits 2 with 1,543 disk version gaps. Explicit historical mode
+and currently exits 2 with 1,454 disk version gaps. Explicit historical mode
 reproduces the older as-written archive selection with labeled outputs; it does
 not certify those timings as current-adapter measurements.
 
@@ -159,3 +159,7 @@ results on 29 November 2026. Morton and MortonPlus remain available.
 Use the clean-history `anonymous-review` branch when preparing a blind review link. See [review snapshot and audit scope](docs/ANONYMOUS-REVIEW.md).
 
 Latest recorded results: [1 December 2026](measurements/2026-12-01/README.md).
+
+## Shared disk measurements
+
+The [completed3D native-reporting repair](measurements/2026-12-03-native-reporting-3d/README.md) publishes267 successful final runs across89 disk implementation–instance pairs. All3D current-version provenance gaps are repaired;1,454 higher-dimensional pairs remain queued. This shared disk snapshot preserves geometry and does not replace square timings.

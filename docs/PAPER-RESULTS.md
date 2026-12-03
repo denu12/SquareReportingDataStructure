@@ -26,7 +26,7 @@ byte-identical PDF typography is not claimed.
 
 Combined analysis from the disk root defaults to `current_native`: measurements
 must match reviewed native-reporting adapter versions. The disk archive currently
-has 1,543 algorithm-instance pairs without complete eligible repetitions, so the
+has 1,454 algorithm-instance pairs without complete eligible repetitions, so the
 combined default export remains partial and exits 2. These are explicit disk
 version gaps, not additional Square algorithm failures.
 

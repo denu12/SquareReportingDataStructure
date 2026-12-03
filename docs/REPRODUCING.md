@@ -33,7 +33,7 @@ is required. For a standalone square build, run
 ## Archived-result regeneration
 
 Combined analysis defaults to current native-reporting adapter versions and
-currently exits 2 with 1,543 explicit disk version gaps. Use a separate output
+currently exits 2 with 1,454 explicit disk version gaps. Use a separate output
 directory and `--selection-contract historical` to reproduce the older
 as-written archive selection. Historical outputs are labeled and do not certify
 current-adapter timings. See `disk/docs/PAPER-RESULTS.md` for eligibility evidence.

@@ -133,6 +133,19 @@ def planned_source(plans, instance, algorithm):
     return None,None
 
 
+def current_case_profiles(root, selection_contract):
+    path = root / 'config/current-result-profiles.json'
+    rows = read(path)['profiles'] if path.exists() else []
+    result = {}
+    for profile in rows:
+        scope = profile.get('selection_contract')
+        if scope not in (None, 'both', 'current_native', 'historical'):
+            raise ValueError('Unknown profile selection contract: ' + str(scope))
+        if scope in (None, 'both', selection_contract):
+            result[profile['campaign'], profile['case'], profile['algorithm']] = profile
+    return result
+
+
 def load_selected(root, selection_contract='current_native'):
     geometry = read(root / 'config/benchmark.json')['geometry']
     instances = [i for i in read(root / 'campaigns/instances.json') if not i.get('supplementary')]
@@ -141,9 +154,7 @@ def load_selected(root, selection_contract='current_native'):
     grouped = defaultdict(lambda: defaultdict(list))
     for (c, case, a, source, repetition), value in archive.items():
         grouped[c, case, a][source].append(value)
-    current_path = root / 'config/current-result-profiles.json'
-    current = {(p['campaign'], p['case'], p['algorithm']): p for p in
-               (read(current_path)['profiles'] if current_path.exists() else [])}
+    current = current_case_profiles(root, selection_contract)
     reviewed = {}
     path = root / 'measurements/selections/2026-11-23/disk-2d.json.gz'
     if path.exists():
@@ -181,6 +192,7 @@ def load_selected(root, selection_contract='current_native'):
             profile = current.get(key)
             if profile:
                 source, why = profile['source_run'], 'explicit current-result-profiles.json case'
+                evidence = profile.get('evidence')
             elif key in reviewed:
                 source, why = reviewed[key]['run'], 'reviewed published higher-dimensional case' if 'selection_artifact' in reviewed[key] else 'reviewed disk-2d.json.gz case'
                 evidence=reviewed[key].get('selection_artifact')

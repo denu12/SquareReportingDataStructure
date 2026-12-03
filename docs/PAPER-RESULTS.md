@@ -8,7 +8,9 @@ the benchmark build environment:
 ```sh
 python3 -m venv .venv-analysis
 .venv-analysis/bin/python -m pip install -r config/requirements-analysis.txt
-.venv-analysis/bin/python tools/paper_results.py --output /tmp/paper-results --companion ../SquareReportingDataStructure
+.venv-analysis/bin/python tools/paper_results.py --output /tmp/paper-results --companion ../square
+# Explicit historical selection, kept separate from current-native evidence:
+.venv-analysis/bin/python tools/paper_results.py --selection-contract historical --output /tmp/paper-results-historical --companion ../square
 ```
 
 The output directory must be absent or empty. The companion argument is optional
@@ -19,6 +21,19 @@ From the square repository alone, `python3 tools/paper_results.py --no-plots
 existing manuscript PDFs and refuses to reuse an output directory containing an
 old figure. Its plotting layout is a new presentation of the archived values;
 byte-identical PDF typography is not claimed.
+
+## Source-version eligibility
+
+Combined analysis from the disk root defaults to `current_native`: measurements
+must match reviewed native-reporting adapter versions. The disk archive currently
+has 1,543 algorithm-instance pairs without complete eligible repetitions, so the
+combined default export remains partial and exits 2. These are explicit disk
+version gaps, not additional Square algorithm failures.
+
+`--selection-contract historical` reproduces the older as-written archive
+selection in a separate empty directory with labeled outputs. Historical
+completion is not current-native completion. Old numeric observations never
+fill current-version gaps; partial imported-3D ranks are not full-field ranks.
 
 ## Outputs and traceability
 

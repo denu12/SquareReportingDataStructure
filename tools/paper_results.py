@@ -133,7 +133,7 @@ def planned_source(plans, instance, algorithm):
     return None,None
 
 
-def load_selected(root):
+def load_selected(root, selection_contract='current_native'):
     geometry = read(root / 'config/benchmark.json')['geometry']
     instances = [i for i in read(root / 'campaigns/instances.json') if not i.get('supplementary')]
     campaigns = {i['campaign'] for i in instances}
@@ -153,6 +153,9 @@ def load_selected(root):
         for path,label,row in reviewed_final_selections(root):
             reviewed[row['campaign'],row['case'],row['algorithm']]=dict(run=label,selection_artifact=path.relative_to(root).as_posix())
     policy = source_policy(root)
+    from native_reporting_contracts import NativeContracts
+    contracts=NativeContracts(root,policy) if geometry=='disk' and selection_contract=='current_native' else None
+    contract_counts=Counter();native_gaps=[]
     plans=archived_queue_plans(root,policy) if geometry=='disk' else []
     support = supported_function(root) if geometry == 'disk' else None
     square = square_backends(root) if geometry == 'square' else None
@@ -192,12 +195,26 @@ def load_selected(root):
                             break
                 if source is None and len(sources) == 1:
                     source, why = next(iter(sources)), 'only retained source'
+            historical_source=source
+            contract_status,contract_evidence=None,None
+            if contracts:
+                source,contract_status,contract_evidence=contracts.select(i,a,source,sources)
+                if contract_status:
+                    contract_counts[contract_status]+=1
+                    if source is not None:why=contract_status;evidence=contract_evidence
             base = {k: i[k] for k in ('campaign', 'case', 'dimension', 'n', 'suite', 'parameter_configuration', 'input_instance')}
             base.update(geometry=geometry, algorithm=a, measured_algorithm=measured,
                         family=FAMILY.get(a, a), source_run=source, source_selection=why,
                         selection_evidence=evidence,
                         parameters=i.get('parameters', {}), queries=i.get('queries'),
-                        input_sha256=i.get('input_sha256'), alias_evidence=alias.get('evidence') if alias else None)
+                        input_sha256=i.get('input_sha256'), alias_evidence=alias.get('evidence') if alias else None,
+                        selection_contract=selection_contract,reporting_contract_status=contract_status,reporting_contract_evidence=contract_evidence)
+            if contract_status=='current_native_contract_gap':
+                base.update(status='current_native_contract_gap',historical_source_run=historical_source,
+                            repetitions=0,available_sources=sorted(sources),native_contract_eligible=False)
+                native_gaps.append({k:base.get(k) for k in ('campaign','case','dimension','algorithm','input_sha256','historical_source_run','reporting_contract_evidence')})
+                summaries.append(base)
+                continue
             if source is None:
                 base.update(status='unresolved_source' if sources else 'missing_records',
                             available_sources=sorted(sources), repetitions=0)
@@ -230,13 +247,17 @@ def load_selected(root):
                 base['status'] = 'unsupported_dimension' if (profile or {}).get('unsupported_dimension') or all('unsupported' in str(r['record'].get('status')) for r in wrappers) and wrappers else 'missing_selected_records' if not wrappers else 'timeout' if any('timeout' in str(r['record'].get('status')) for r in wrappers) else 'incomplete_or_error'
             summaries.append(base)
     return dict(geometry=geometry, root=root, instances=instances, summaries=summaries,
-                selected=selected, unresolved=unresolved, policy=policy)
+                selected=selected, unresolved=unresolved, policy=policy,selection_contract=selection_contract,
+                native_contract_gaps=native_gaps,native_contract_counts=dict(contract_counts))
 
 
 def configuration_rows(dataset):
     groups = defaultdict(list)
     for r in dataset['summaries']:
         groups[r['campaign'], r['suite'], r['parameter_configuration'], r['algorithm']].append(r)
+    missing_contracts=defaultdict(set)
+    for r in dataset['summaries']:
+        if r['status']=='current_native_contract_gap' and r['algorithm'] not in CONTROLS:missing_contracts[r['campaign'],r['suite'],r['parameter_configuration']].add(r['algorithm'])
     result = []
     for (c, suite, conf, a), rows in sorted(groups.items()):
         base = dict(campaign=c, suite=suite, configuration=conf, algorithm=a,
@@ -248,6 +269,9 @@ def configuration_rows(dataset):
                         build_seconds=stats.mean(r['build_seconds'] for r in rows) if all(r.get('build_seconds') is not None for r in rows) else None,
                         mean_output_size=stats.mean(r['mean_output_size'] for r in rows) if all(r.get('mean_output_size') is not None for r in rows) else None,
                         instance_sources=[dict(case=r['case'], source_run=r['source_run'], measured_algorithm=r['measured_algorithm']) for r in rows])
+        base['missing_native_contract_algorithms']=sorted(missing_contracts[c,suite,conf])
+        base['rank_is_full_field']=not bool(missing_contracts[c,suite,conf])
+        base['ranking_scope']='historical_as_written' if dataset.get('selection_contract')=='historical' else 'partial_current_native_population' if missing_contracts[c,suite,conf] else 'complete_timed_selected_population'
         result.append(base)
     grouped = defaultdict(list)
     for r in result:
@@ -270,17 +294,29 @@ def headline_results(dataset):
     result = {}
     for d in (2, 3):
         instances = [i for i in dataset['instances'] if i['dimension'] == d]
+        blocked={(r['campaign'],r['case']) for r in summaries if r['status']=='current_native_contract_gap' and r['algorithm'] not in CONTROLS}
         wins, top2, denominator = 0, 0, len(instances)
+        cohort_stats=defaultdict(lambda:dict(instances=0,native_contract_complete_instances=0,available_subset_top_two=0,supported_top_two=0))
         for i in instances:
             rows = by_case[i['campaign'], i['case']]
+            cohort='imported' if i['campaign'].startswith(('ESA_','2D_ESA_')) else 'added'
+            counter=cohort_stats[cohort];counter['instances']+=1
+            complete_contract=(i['campaign'],i['case']) not in blocked
+            counter['native_contract_complete_instances']+=complete_contract
             plus = next((r for r in rows.values() if r['family'] == 'MortonPlus'), None)
             if plus:
                 faster = sum(r['query_seconds'] < plus['query_seconds'] for r in rows.values())
-                wins += faster == 0
-                top2 += faster <= 1
-        result[f'plus_{d}d'] = dict(instances=denominator, wins=wins, top_two=top2,
-            win_percent=100*wins/denominator if denominator else None,
-            top_two_percent=100*top2/denominator if denominator else None,
+                counter['available_subset_top_two']+=faster<=1
+                if complete_contract:
+                    wins += faster == 0
+                    top2 += faster <= 1
+                    counter['supported_top_two']+=faster<=1
+        incomplete=sum((i['campaign'],i['case']) in blocked for i in instances)
+        result[f'plus_{d}d'] = dict(instances=denominator, wins=wins if not incomplete else None, top_two=top2 if not incomplete else None,
+            wins_lower_bound=wins,top_two_lower_bound=top2,blocked_current_native_instances=incomplete,cohorts=dict(cohort_stats),
+            win_percent=100*wins/denominator if denominator and not incomplete else None,
+            top_two_percent=100*top2/denominator if denominator and not incomplete else None,
+            top_two_lower_bound_percent=100*top2/denominator if denominator else None,
             missing_or_ambiguous_pairs=sum(r['status'] in {'unresolved_source', 'missing_records'} for r in summaries if r['dimension'] == d),
             policy='Count strict faster implementations on each instance; ties share win/top-two eligibility; incomplete competitors have no numeric score and remain in coverage counts.')
         algorithms = {r['algorithm'] for r in summaries if r['dimension'] == d}
@@ -292,7 +328,8 @@ def headline_results(dataset):
                 family_cases[r['family']][i['campaign'], i['case']] = r
         common = {f: rows for f, rows in family_cases.items() if len(rows) == denominator}
         scores = {f: gm(r['query_seconds'] for r in rows.values()) for f, rows in common.items()}
-        result[f'complete_common_{d}d_ranking'] = [dict(family=f, rank=n+1,
+        result[f'complete_common_{d}d_ranking_status']='blocked_current_native_population' if incomplete else 'historical_as_written' if dataset.get('selection_contract')=='historical' else 'complete_timed_selected_population'
+        result[f'complete_common_{d}d_ranking'] = [] if incomplete else [dict(family=f, rank=n+1,
             query_geomean_seconds=s, relative_to_fastest=s/min(scores.values()), instances=denominator)
             for n, (f, s) in enumerate(sorted(scores.items(), key=lambda x:(x[1],x[0])))]
     return result
@@ -357,6 +394,10 @@ def claim_checks(dataset, configurations):
         h=headline_results(dataset)
         for key,numerator in [('plus_2d',289),('plus_3d',109)]:
             v=h[key];observed=v['wins'] if key.endswith('2d') else v['top_two']
+            if v.get('blocked_current_native_instances'):
+                observed=dict(supported_lower_bound=v['top_two_lower_bound'],denominator=v['instances'],cohorts=v['cohorts'],full_current_native_count=None)
+                claim('MortonPlus 3D top-two instances',numerator,observed,'At least109 supported by unaffected195 added3D; imported15 full-field native ranks blocked; subset ranks are not a full-field claim','supported_lower_bound_incomplete_current_native_population')
+                continue
             claim('MortonPlus planar wins' if key.endswith('2d') else 'MortonPlus 3D top-two instances',numerator,observed,'per-instance medians; all complete selected implementations on that instance; strict faster comparison', 'unresolved_selection' if v['missing_or_ambiguous_pairs'] else None)
         for campaign,dimension in [('static',2),('Static3D',3)]:
             rows=[r for r in configurations if r['campaign']==campaign and r['suite']=='uniform-uniform' and r['parameters'].get('target_answers')==1000 and r['family']=='Morton']
@@ -384,7 +425,7 @@ def claim_checks(dataset, configurations):
         for a in ('esa_sprk_CHEATING_IDS_ONLY','esa_sprk_RUST_EXACT_DDIM','esa_snn','esa_snn_rust','esa_grid','esa_vptree'):
             rows=[lookup.get((i['campaign'],i['case'],a)) for i in high]
             complete=sum(r is not None and r['status']=='complete' for r in rows)
-            unknown=sum(r is None or r['status'] in {'unresolved_source','missing_records'} for r in rows)
+            unknown=sum(r is None or r['status'] in {'unresolved_source','missing_records','current_native_contract_gap'} for r in rows)
             claim(f'96--960D complete instances {a}',15 if a=='esa_vptree' else 20,complete,'three numeric final repetitions required; no dimension limit classified as algorithm failure','unresolved_selection' if unknown else None)
         for cohort in library_top_five(dataset):
             expected=97.9 if cohort['cohort']=='added_3d' else 92.7
@@ -444,13 +485,15 @@ def figures(dataset, configurations, out):
     def save(name, rows, plotter, reduction, caption):
         write_csv(data_out / (name + '.csv'), rows)
         fig = plotter(rows)
-        fig.tight_layout()
+        historical=dataset.get('selection_contract')=='historical'
+        if historical:fig.suptitle('Historical as-written archive selection',fontsize=10)
+        fig.tight_layout(rect=getattr(fig,'_paper_layout_rect',(0,0,1,.92 if historical else 1)))
         fig.savefig(figure_out / (name + '.pdf'), metadata={'CreationDate': None, 'ModDate': None})
         fig.savefig(figure_out / (name + '.png'), dpi=150)
         plt.close(fig)
         manifest.append(dict(name=name, figure=f'figures/{name}.pdf', data=f'plot-data/{name}.csv',
                              records=len(rows), reduction=reduction, caption=caption,
-                             status='regenerated' if rows else 'blocked_no_selected_data'))
+                             status='regenerated' if rows else 'blocked_no_selected_data',selection_contract=dataset.get('selection_contract')))
     def bars(rows, ylabel='Total query time (ms)'):
         dimensions=sorted({r['dimension'] for r in rows})
         fig, axes=plt.subplots(1,max(1,len(dimensions)),figsize=(10,3.8),squeeze=False)
@@ -505,17 +548,25 @@ def figures(dataset, configurations, out):
         save(name,rows,lambda rows:lines(rows,ylabel='Construction time (ms)' if metric=='build_seconds' else 'Total query time (ms)'),'median query / mean construction of five instance medians','All input-scaling configurations, native seconds converted to milliseconds')
     rows=[dict(**r,x=r['mean_output_size'],value=r['query_seconds']*1000) for r in configurations if r['campaign'] in ('radius_scaling','radius_scaling_3d') and r['family'] in SELECTED and r.get('mean_output_size') is not None and r.get('query_seconds') is not None]
     save('radius-scaling',rows,lambda rows:lines(rows,'Mean reported points per query',logx=True,root_axis=True),'median of five query medians; x is arithmetic mean of instance mean output sizes','Logarithmic x, fourth-root y; measured output sizes, not nominal targets')
+    blocked_cases={(r['campaign'],r['case']) for r in dataset['summaries'] if r['status']=='current_native_contract_gap' and r['algorithm'] not in CONTROLS}
     groups=defaultdict(list)
     per_case=defaultdict(list)
     for r in dataset['summaries']:
         if r['campaign'].startswith('2D_ESA_') or r['campaign']=='ESA_graph_embeddings' and r['dimension']==3:
-            if r['status']=='complete':per_case[r['campaign'],r['case']].append(r)
+            if r['status']=='complete' and (r['campaign'],r['case']) not in blocked_cases:per_case[r['campaign'],r['case']].append(r)
     for rs in per_case.values():
         ranks=average_ranks({r['algorithm']:r['query_seconds'] for r in rs})
         for r in rs:
             if r['family'] in SELECTED:groups[r['dimension'],r['family']].append((r,ranks[r['algorithm']],len(rs)))
     rows=[dict(dimension=d,family=f,value=stats.mean(x[1] for x in rs),instances=len(rs),rank_populations=sorted({x[2] for x in rs})) for (d,f),rs in groups.items()]
-    save('esa-planar-average-query-rank',rows,lambda rows:bars(rows,'Average per-instance query rank'),'per-instance ranks against all complete timed implementations, then arithmetic mean','50 planar ESA instances and15 graph3D instances; coverage is explicit')
+    def esa_rank_plot(rows):
+        fig=bars(rows,'Average per-instance query rank')
+        if blocked_cases:
+            fig.text(.5,.015,'Imported 3D full-field ranks blocked: current-native reporting coverage is incomplete.',ha='center',fontsize=8)
+            fig._paper_layout_rect=(0,.10,1,.92 if dataset.get('selection_contract')=='historical' else 1)
+        return fig
+    save('esa-planar-average-query-rank',rows,esa_rank_plot,'per-instance ranks against all complete timed implementations, then arithmetic mean','50 planar ESA instances; imported3D full-field ranks blocked by current-native gaps' if blocked_cases else '50 planar ESA instances and15 graph3D instances; coverage is explicit')
+    manifest[-1]['blocked_current_native_cases']=[dict(campaign=c,case=k) for c,k in sorted(blocked_cases) if any(i['campaign']==c and i['case']==k and i['dimension']==3 for i in dataset['instances'])]
     # This figure illustrates generation distributions, not experimental timings.
     import random
     rng=random.Random(1); samples=[]
@@ -543,6 +594,8 @@ def export_dataset(dataset, out, plots=True):
     configs=configuration_rows(dataset)
     write_csv(out/'configuration-summary.csv',configs)
     write(out/'unresolved-selection.json',dataset['unresolved'])
+    write(out/'native-contract-gaps.json',dataset.get('native_contract_gaps',[]))
+    write(out/'native-contract-summary.json',dict(selection_contract=dataset.get('selection_contract'),counts=dataset.get('native_contract_counts',{}),gap_pairs=len(dataset.get('native_contract_gaps',[])),controls=sum(r['algorithm'] in CONTROLS for r in dataset.get('native_contract_gaps',[]))))
     write(out/'coverage-gaps.json',[{k:r.get(k) for k in ('campaign','case','dimension','algorithm','measured_algorithm','source_run','status','repetitions','statuses','source_selection')} for r in dataset['summaries'] if r['status']!='complete'])
     write(out/'headline-results.json',headline_results(dataset))
     if dataset['geometry']=='disk':write(out/'library-top-five.json',library_top_five(dataset))
@@ -550,7 +603,7 @@ def export_dataset(dataset, out, plots=True):
     if dataset['geometry']=='disk':
         table=competitor_table(dataset)
         write_csv(out/'competitor-table-order.csv',table)
-        tex=['% Regenerated from archived current selections; see corresponding CSV for provenance.','\\begin{tabular}{r l r r}','\\toprule','ID & Implementation & Complete / configured & Query ratio to Morton \\\\','\\midrule']
+        tex=['% Regenerated from explicitly labelled archive selections; see reproduction-report.json and CSV for contract/provenance.','\\begin{tabular}{r l r r}','\\toprule','ID & Implementation & Complete / configured & Query ratio to Morton \\\\','\\midrule']
         for row in table:
             ratio='---' if row['query_ratio_geomean_relative_to_morton'] is None else format(row['query_ratio_geomean_relative_to_morton'],'.3f')
             name=row['algorithm'].replace('_','\\_')
@@ -561,11 +614,12 @@ def export_dataset(dataset, out, plots=True):
     write(out/'reproduction-report.json',dict(geometry=dataset['geometry'],input_instances=len(dataset['instances']),
         selected_pairs=len(dataset['summaries']),selected_final_records=len(dataset['selected']),
         status_counts=dict(Counter(r['status'] for r in dataset['summaries'])),
-        unresolved_pairs=len(dataset['unresolved']),figures=len(manifest),
+        unresolved_pairs=len(dataset['unresolved']),native_contract_gap_pairs=len(dataset.get('native_contract_gaps',[])),selection_contract=dataset.get('selection_contract'),figures=len(manifest),
         policy=dataset['policy'],raw_measurements_modified=False,
         tables={'competitors':'competitor-table-order.csv uses295 added planar instances, as stated in appendix; taxonomy remains in manuscript','good_competitors':'selected_figure_families in policy; IDs from competitor-table-order.csv'},
+        current_native_contract_complete=dataset.get('selection_contract')=='current_native' and not dataset.get('native_contract_gaps') and not dataset['unresolved'],
         limitation='Unresolved sources and missing timings are explicit; partial ranking populations are disclosed and are not certified complete manuscript reproductions.',
-        source_identity=dict(generator_sha256=digest(Path(__file__)),policy_sha256=digest(dataset['root']/'config/paper-results-policy.json'),catalog_sha256=digest(dataset['root']/'campaigns/instances.json'),
+        source_identity=dict(generator_sha256=digest(Path(__file__)),reporting_contract_reader_sha256=digest(dataset['root']/'tools/native_reporting_contracts.py'),policy_sha256=digest(dataset['root']/'config/paper-results-policy.json'),catalog_sha256=digest(dataset['root']/'campaigns/instances.json'),
             snapshot_index_sha256={p.parent.name:digest(p) for p in sorted((dataset['root']/'measurements').glob('20*/index.json'))})))
     return configs
 
@@ -586,24 +640,25 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True,help='New or empty output directory; never a measurement directory')
     parser.add_argument('--companion',type=Path,help='Companion square repository for paired archived-result export')
+    parser.add_argument('--selection-contract',choices=['current_native','historical'],default='current_native',help='Current native eligibility is default; historical explicitly reproduces prior as-written source choices')
     parser.add_argument('--no-plots',action='store_true',help='Stdlib data/provenance export only')
-    parser.add_argument('--allow-unresolved',action='store_true',help='Return success for an explicitly partial diagnostic export; unresolved keys remain listed')
+    parser.add_argument('--allow-unresolved',action='store_true',help='Return success for a partial diagnostic export with source/native-contract gaps; blocked keys remain listed')
     args=parser.parse_args()
     output=args.output.resolve()
     if output.exists() and any(output.iterdir()):parser.error('Output must be absent or empty; old figures may not be reused')
     if output.is_relative_to(ROOT/'measurements') or output.is_relative_to(ROOT/'campaigns'):parser.error('Output cannot overwrite source/measurement directories')
     output.mkdir(parents=True,exist_ok=True)
-    dataset=load_selected(ROOT)
+    dataset=load_selected(ROOT,args.selection_contract)
     export_dataset(dataset,output/dataset['geometry'],not args.no_plots)
-    unresolved=len(dataset['unresolved'])
+    unresolved=len(dataset['unresolved'])+len(dataset.get('native_contract_gaps',[]))
     if args.companion:
-        other=load_selected(args.companion.resolve())
+        other=load_selected(args.companion.resolve(),args.selection_contract)
         export_dataset(other,output/other['geometry'],False)
-        unresolved+=len(other['unresolved'])
+        unresolved+=len(other['unresolved'])+len(other.get('native_contract_gaps',[]))
         if dataset['geometry']=='disk' and other['geometry']=='square':companion_comparison(dataset,other,output)
     products={p.relative_to(output).as_posix():digest(p) for p in sorted(output.rglob('*')) if p.is_file()}
     write(output/'products.json',products)
-    print(json.dumps(dict(output=str(output),geometry=dataset['geometry'],unresolved_pairs=len(dataset['unresolved']),products=len(products))))
+    print(json.dumps(dict(output=str(output),geometry=dataset['geometry'],unresolved_pairs=len(dataset['unresolved']),native_contract_gap_pairs=len(dataset.get('native_contract_gaps',[])),selection_contract=args.selection_contract,products=len(products))))
     if unresolved and not args.allow_unresolved:
         raise SystemExit(2)
 

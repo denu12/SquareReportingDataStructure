@@ -19,6 +19,7 @@ import tempfile
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'tools'))
 from benchmark_layout import select,resolve_input,run_directory,save_native
+from square_validation import header as square_header,adversarial_fixture,shape_errors,validate_batches
 
 
 def geometry():return json.loads((ROOT/'config/benchmark.json').read_text())['geometry']
@@ -108,19 +109,55 @@ def main():
     if not args.campaign:
         if not args.startup_check and not args.input:p.error('Select a campaign or supply --input')
         rows=[dict(campaign='standalone',case='standalone',dimension=args.dimension,path='campaigns/standalone/input-instances/standalone')]
-    evidence=[];failed=False
+    evidence=[];failed=False;admission_cache={}
     for instance in rows:
         d=instance['dimension'];names=args.algorithms or algorithms(d)
         unknown=set(names)-set(algorithms(d))
         if unknown:p.error('Unsupported algorithm/dimension selection: '+', '.join(sorted(unknown)))
         with tempfile.TemporaryDirectory(prefix='reporting-run-') as directory:
             temporary=Path(directory)
-            if args.startup_check:
-                case=temporary/'fixture.bin';make_fixture(case,d,args.startup_points)
-            elif instance['campaign']=='standalone':case=args.input.resolve()
-            else:case=resolve_input(ROOT,instance,args.input)
             destination=run_directory(ROOT,instance,args.run) if args.execute and not args.startup_check else None
-            if destination is not None and destination.exists():raise ValueError('Run label already exists for this input instance')
+            if destination is not None and destination.exists():
+                record=dict(campaign=instance['campaign'],case=instance['case'],dimension=d,status='instance_unavailable',detail='Run label already exists for this input instance; retained unchanged')
+                evidence.append(record);failed=True;print(json.dumps(record),flush=True);continue
+            try:
+                if args.startup_check:
+                    case=temporary/'fixture.bin';make_fixture(case,d,args.startup_points)
+                elif instance['campaign']=='standalone':case=args.input.resolve()
+                else:case=resolve_input(ROOT,instance,args.input)
+                expected=square_header(case) if geometry()=='square' and not args.startup_check else None
+                if expected is not None and expected['dimension']!=d:raise ValueError('Selected dimension differs from original input')
+            except (OSError,ValueError,struct.error,KeyError,StopIteration) as exc:
+                record=dict(campaign=instance['campaign'],case=instance['case'],dimension=d,status='instance_unavailable',detail=str(exc),timings_recorded=False)
+                evidence.append(record);failed=True;print(json.dumps(record),flush=True)
+                if destination is not None:
+                    destination.mkdir(parents=True)
+                    (destination/'unavailable.json').write_text(json.dumps(record,indent=2)+'\n')
+                continue
+            instance_records=[];admissions={}
+            if expected is not None:
+                # The native oracle checks tiny adversarial inputs outside all
+                # measured workload intervals. Failed admission is a flag, not
+                # a reason to discard timings or skip later candidates.
+                fixture=temporary/'adversarial.bin';fixture_info=adversarial_fixture(fixture,d)
+                for algorithm in names:
+                    key=(algorithm,d)
+                    if key not in admission_cache:
+                        cmd=command(algorithm,d,fixture,temporary,args.build,False)
+                        result=dict(command=cmd,fixture=fixture_info,passed=False)
+                        try:
+                            binary=Path(cmd[0]);result['binary_sha256']=hashlib.file_digest(binary.open('rb'),'sha256').hexdigest()
+                            rc,out,err=launch(cmd,min(args.timeout,30),env)
+                            payload=json.loads(out)
+                            if not isinstance(payload,dict):raise ValueError('Adversarial result is not an object')
+                            errors=shape_errors(payload,fixture_info)
+                            if payload.get('algorithm')!=algorithm:errors.append('native algorithm identity differs from selected backend')
+                            if rc or payload.get('status')!='success' or payload.get('verified') is not True:errors.append('native exhaustive oracle did not pass')
+                            if payload.get('m')!=fixture_info['expected_reported_points']:errors.append('adversarial count differs from independent integer scan')
+                            result.update(returncode=rc,native_result=payload,stderr_tail=err[-2000:],errors=errors,passed=not errors)
+                        except (OSError,ValueError,subprocess.TimeoutExpired) as exc:result.update(detail=str(exc),status='timeout' if isinstance(exc,subprocess.TimeoutExpired) else 'error')
+                        admission_cache[key]=result
+                    admissions[algorithm]=admission_cache[key]
             if destination is not None:
                 destination.mkdir(parents=True)
                 (destination/'run.json').write_text(json.dumps(dict(schema=1,run=args.run,
@@ -128,7 +165,8 @@ def main():
                     original_input_sha256=hashlib.file_digest(case.open('rb'),'sha256').hexdigest(),
                     algorithms=names,repetitions=args.repetitions,timeout_seconds=args.timeout,
                     cpu=args.cpu,workers=1,execution_backend=args.backend,
-                    correctness_admission='not_checked_by_this_timing_entrypoint'),indent=2)+'\n')
+                    correctness_admission='external_adversarial_oracle_then_scheduled_scan_counts' if expected is not None else 'validation_only',
+                    native_payload_policy='byte-identical native JSON; checks stored in protocol.json'),indent=2)+'\n')
             for algorithm in names:
                 for repetition in range(1 if args.startup_check else args.repetitions):
                     valid=False
@@ -148,18 +186,23 @@ def main():
                         valid=isinstance(payload,dict) and 'status' in payload
                         good=rc==0 and valid and payload['status']=='success'
                         if valid and destination is not None:save_native(destination/algorithm/('repetition-'+str(repetition)+'.json'),out)
-                        record=dict(algorithm=algorithm,dimension=d,returncode=rc,status=payload.get('status','error'),
+                        record=dict(algorithm=algorithm,dimension=d,repetition=repetition,returncode=rc,status=payload.get('status','error') if isinstance(payload,dict) else 'error',
                             command=cmd,native_result=payload,stderr_tail=err[-2000:])
                         if not args.startup_check and out:print(out,end='' if out.endswith('\n') else '\n',flush=True)
                     except (OSError,subprocess.TimeoutExpired,ValueError) as exc:
-                        good=False;record=dict(algorithm=algorithm,dimension=d,status='timeout' if isinstance(exc,subprocess.TimeoutExpired) else 'error',detail=str(exc),command=cmd)
+                        good=False;record=dict(algorithm=algorithm,dimension=d,repetition=repetition,status='timeout' if isinstance(exc,subprocess.TimeoutExpired) else 'error',detail=str(exc),command=cmd)
                     if destination is not None and not (destination/algorithm/('repetition-'+str(repetition)+'.json')).exists():
                         # Preserve unsuccessful attempts as explicit outcomes;
                         # never manufacture build/query timings for them.
                         save_native(destination/algorithm/('repetition-'+str(repetition)+'.json'),json.dumps(record)+'\n')
                     if not args.startup_check and not valid:print(json.dumps(record),flush=True)
-                    evidence.append(record);failed|=not good
+                    evidence.append(record);instance_records.append(record);failed|=not good
                     if args.startup_check:print(json.dumps(record),flush=True)
+            if expected is not None:
+                protocol=validate_batches(instance_records,expected,admissions)
+                failed|=not protocol['passed']
+                for record,check in zip(instance_records,protocol['checks']):record['external_validation']=check
+                if destination is not None:(destination/'protocol.json').write_text(json.dumps(protocol,indent=2)+'\n')
     if args.report:
         args.report.parent.mkdir(parents=True,exist_ok=True)
         args.report.write_text(json.dumps(dict(validation_only=args.startup_check,algorithms=len(evidence),passed=not failed,records=evidence),indent=2)+'\n')

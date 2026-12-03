@@ -31,6 +31,12 @@ is required. For a standalone square build, run
 
 ## Archived-result regeneration
 
+Combined analysis defaults to current native-reporting adapter versions and
+currently exits 2 with 1,543 explicit disk version gaps. Use a separate output
+directory and `--selection-contract historical` to reproduce the older
+as-written archive selection. Historical outputs are labeled and do not certify
+current-adapter timings. See `disk/docs/PAPER-RESULTS.md` for eligibility evidence.
+
 From the disk root, use a new empty/absent output directory:
 
 ```sh
@@ -105,3 +111,11 @@ same certified roots for startup and production. Disk final policy includes
 three repetitions, 180-second limits and 64GiB/job without
 swap. Approximately 31 days is a historical observation, not a local runtime
 guarantee. No complete new production run is claimed by this documentation.
+
+The current companion route performs external adversarial native-oracle admission,
+then attempts all selected candidates and all three timed repetitions, retaining
+failure and mismatch outcomes. After timing, batch answer totals are compared
+against the scheduled Scan control. Per-instance `protocol.json` carries flags
+separately from unchanged native JSON. Aggregate failure does not suppress later
+instances. This route does not reconstruct historical screening exclusions;
+a standalone subset without Scan is explicitly unchecked for count agreement.

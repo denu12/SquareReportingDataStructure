@@ -15,6 +15,7 @@ From the **disk** root, the common entry points are:
 audit_dir="$PWD/reproduction-$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$audit_dir"
 python3 tools/paper_results.py --output "$audit_dir/paper" --companion ../square
+python3 tools/paper_results.py --selection-contract historical --output "$audit_dir/paper-historical" --companion ../square
 python3 reproduce.py build --square ../square --report-dir "$audit_dir/build"
 python3 reproduce.py startup --square ../square --data-root "$PWD/data" --square-data-root "$PWD/../square/data" --report-dir "$audit_dir/startup" --cpu 1
 ```
@@ -24,6 +25,10 @@ operations. Provision dependencies first; inspect failures and missing input
 scope. They do not launch the long production run. That explicit command is
 `python3 reproduce.py run --square ../square --run "paper-$(date -u +%Y%m%dT%H%M%SZ)" --cpu 1 --execute`;
 read the guide's systemd, input-location and runtime requirements first.
+The combined default analysis requires current native-reporting adapter versions
+and currently exits 2 with 1,543 disk version gaps. Explicit historical mode
+reproduces the older as-written archive selection with labeled outputs; it does
+not certify those timings as current-adapter measurements.
 
 An answer can be a coordinate tuple or the original input ID. Each input record
 counts, including duplicates. Native box reporters receive the query bounds and

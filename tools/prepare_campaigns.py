@@ -10,7 +10,10 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--disk-root',type=Path,required=True)
+    inputs=parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument('--disk-root',type=Path,help='Disk repository containing data/')
+    inputs.add_argument('--disk-data-root',type=Path,help='External prepared disk campaign parent')
+    parser.add_argument('--data-root',type=Path,default=ROOT/'data',help='Output campaign parent; defaults to data/')
     parser.add_argument('--campaign',help='One of the ten recorded campaign IDs')
     args=parser.parse_args()
     catalog=json.loads((ROOT/'campaigns/instances.json').read_text())
@@ -19,10 +22,11 @@ def main():
         if args.campaign not in campaigns:parser.error('Unknown campaign')
         campaigns=[args.campaign]
     for campaign in campaigns:
-        original=args.disk_root/'data'/campaign/'campaign.json'
+        disk_data=args.disk_data_root if args.disk_data_root is not None else args.disk_root/'data'
+        original=disk_data/campaign/'campaign.json'
         source=json.loads(original.read_text())
         cases={r['id']:r for r in source['cases']}
-        target=ROOT/'data'/campaign;target.mkdir(parents=True,exist_ok=True)
+        target=args.data_root/campaign;target.mkdir(parents=True,exist_ok=True)
         rows=[]
         for instance in (r for r in catalog if r['campaign']==campaign):
             case=cases[instance['case']]

@@ -14,7 +14,8 @@ Python dependencies from disk. Activate a Python environment first. From disk:
 
 ```sh
 python3 -m pip install -r tools/esa/requirements.txt
-python3 -m pip install -r config/requirements-analysis.txt
+python3 -m venv .venv-analysis
+.venv-analysis/bin/python -m pip install -r config/requirements-analysis.txt
 audit_dir="$PWD/reproduction-$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$audit_dir"
 ```
@@ -40,7 +41,7 @@ current-adapter timings. See `disk/docs/PAPER-RESULTS.md` for eligibility eviden
 From the disk root, use a new empty/absent output directory:
 
 ```sh
-python3 tools/paper_results.py --output "$audit_dir/paper" --companion ../square
+.venv-analysis/bin/python tools/paper_results.py --output "$audit_dir/paper" --companion ../square
 ```
 
 This draws figures from selected archived measurements and emits provenance,
@@ -55,12 +56,19 @@ From disk, after provisioning the native and scientific Python environment:
 
 ```sh
 python3 reproduce.py build --square ../square --report-dir "$audit_dir/build"
+python3 tools/bind_disk_operations.py --disk . --square ../square --build-report "$audit_dir/build" --include-square --output "$audit_dir/reviewed-operations.json"
 ```
 
 Inspect every step of `build.json` and its logs. Missing and unsupported backends
 remain explicit; success of an available subset is not complete roster coverage.
 The standalone CMake instructions in the root README build this square project
 only, rather than the complete companion graph.
+
+The public binder uses shipped source/constructor reviews and the captured fresh
+build, rather than controller candidates or manually written binary approvals.
+Read its `.missing.json` ledger and nonzero exit. Non-CMake flags are derived
+declarations from pinned successful recipes and environment, not an individual
+compiler-execution trace; compiler/build honesty is a stated trust boundary.
 
 Prepare original disk inputs following disk's input guide. From square, convert
 those actual prepared campaigns into the recorded equal-volume box geometry:
@@ -80,7 +88,9 @@ must remain missing rather than being replaced with a current extract.
 From disk, run the real-input audit with the complete prepared roots:
 
 ```sh
-python3 reproduce.py startup --square ../square --data-root "$PWD/data" --square-data-root "$PWD/../square/data" --report-dir "$audit_dir/startup" --cpu 1
+challenge=$(python3 -c 'import secrets; print(secrets.token_hex(16))')
+python3 reproduce.py startup --square ../square --data-root "$PWD/data" --square-data-root "$PWD/../square/data" --operation-specs "$audit_dir/reviewed-operations.json" --report-dir "$audit_dir/startup" --challenge "$challenge" --cpu 1
+python3 tools/audit_startup_coverage.py --disk . --square ../square --plan "$audit_dir/independent-plan.jsonl" --receipts "$audit_dir/startup/receipts.jsonl" --certificates "$audit_dir/startup/certificates.json" --operation-specs "$audit_dir/reviewed-operations.json" --challenge "$challenge" --report "$audit_dir/startup-verification.json"
 ```
 
 To inspect the expected universe without downloads or builds, use

@@ -14,10 +14,15 @@ From the **disk** root, the common entry points are:
 ```sh
 audit_dir="$PWD/reproduction-$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$audit_dir"
-python3 tools/paper_results.py --output "$audit_dir/paper" --companion ../square
-python3 tools/paper_results.py --selection-contract historical --output "$audit_dir/paper-historical" --companion ../square
+python3 -m venv .venv-analysis
+.venv-analysis/bin/python -m pip install -r config/requirements-analysis.txt
+.venv-analysis/bin/python tools/paper_results.py --output "$audit_dir/paper" --companion ../square
+.venv-analysis/bin/python tools/paper_results.py --selection-contract historical --output "$audit_dir/paper-historical" --companion ../square
 python3 reproduce.py build --square ../square --report-dir "$audit_dir/build"
-python3 reproduce.py startup --square ../square --data-root "$PWD/data" --square-data-root "$PWD/../square/data" --report-dir "$audit_dir/startup" --cpu 1
+python3 tools/bind_disk_operations.py --disk . --square ../square --build-report "$audit_dir/build" --include-square --output "$audit_dir/reviewed-operations.json"
+challenge=$(python3 -c 'import secrets; print(secrets.token_hex(16))')
+python3 reproduce.py startup --square ../square --data-root "$PWD/data" --square-data-root "$PWD/../square/data" --operation-specs "$audit_dir/reviewed-operations.json" --report-dir "$audit_dir/startup" --challenge "$challenge" --cpu 1
+python3 tools/audit_startup_coverage.py --disk . --square ../square --plan "$audit_dir/independent-plan.jsonl" --receipts "$audit_dir/startup/receipts.jsonl" --certificates "$audit_dir/startup/certificates.json" --operation-specs "$audit_dir/reviewed-operations.json" --challenge "$challenge" --report "$audit_dir/startup-verification.json"
 ```
 
 These are separate offline analysis, build and partial real-input startup
@@ -32,8 +37,9 @@ not certify those timings as current-adapter measurements.
 
 An answer can be a coordinate tuple or the original input ID. Each input record
 counts, including duplicates. Native box reporters receive the query bounds and
-write their usual output; they do no distance filtering or timed conversion
-between points and IDs. Correctness mode checks the entire returned ID set or
+write their usual output without timed conversion between points and IDs.
+Radius-only and local-traversal routes have the explicit filtering/traversal
+adaptations described below. Correctness mode checks the entire returned ID set or
 point multiset against an exhaustive scan outside the query timer.
 
 ## Campaigns and experimental setup
@@ -135,8 +141,13 @@ They retain correctness checks, unsuccessful runs, timeouts and reporting contra
 The PAM/ParGeo/PKD follow-up adapters and captured dependency headers are integrated.
 Their upstream revisions, inherited dependency patches and file hashes are described
 in the [rectangle dependency record](src/third_party/rectangle/README.md).
-New runs skip remaining repetitions after a timeout or backend error and continue
-other algorithms. Incorrect answers remain flagged and can still be timed.
+The campaign `run_benchmark.py` route attempts every selected repetition even
+after a timeout, backend error or admission/count mismatch. Native JSON remains
+unchanged; external flags are stored in per-instance `protocol.json`, and the
+aggregate exit is nonzero for failures. The standalone single-case
+`run_theater.py` diagnostic has its own repetition policy, including explicit
+skipped outcomes after a timeout. Incorrect answers remain flagged and can
+still be timed.
 See the [repository audit](docs/REPOSITORY-AUDIT-2026-11-22.md) for the repair record
 and validation scope.
 

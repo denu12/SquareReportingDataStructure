@@ -35,6 +35,13 @@ selection in a separate empty directory with labeled outputs. Historical
 completion is not current-native completion. Old numeric observations never
 fill current-version gaps; partial imported-3D ranks are not full-field ranks.
 
+For disk comparisons, `current_native` certifies reporting-output eligibility,
+not zero wrapper overhead or that every check is outside timing. The companion
+disk source `src/runner/dimensional/python_check.py` retains `np.asarray` and
+two `np.any` ID-bounds scans inside per-query and batch timers, while geometric/
+full-set validation remains outside. Their cost and rank effect have not been
+isolated; see `disk/docs/REPORTING.md` in the sibling artifact.
+
 ## Outputs and traceability
 
 `disk/figure-manifest.json` maps every named experimental figure to its newly

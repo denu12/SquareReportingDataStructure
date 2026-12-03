@@ -1,7 +1,7 @@
 # Square Reporting Data Structure
 
-A square range reporting benchmark derived from
-[DiskReportingDataStructure](docs/COMPANION.md).
+This is the square and cube reporting benchmark for **Disk Reporting by Sorting Along a Space-Filling Curve**.
+It uses the input point sets from the companion [disk reporting benchmark](docs/COMPANION.md).
 Given a static set of integer points and a closed, axis-aligned square, report
 every point in the square. The same runner supports closed cubes in 3D.
 

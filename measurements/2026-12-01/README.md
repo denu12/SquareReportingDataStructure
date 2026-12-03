@@ -6,7 +6,7 @@ This snapshot contains 43 result/metadata files in 18 gzip JSONL bundles.
 
 The completed square/cube queues are recaptured for completeness. Their retained native final records are unchanged: 44,370 records. Earlier superseded PGM/ParGeo/PSI observations are pruned with the existing exact replacement index; no older adapter is restored.
 
-Kiddo f64 and corrected Nabo are distance-reporting results in the companion disk repository. This snapshot contains only square/cube queries.
+The companion disk reporting benchmark contains the Kiddo f64 and corrected Nabo results. This snapshot contains only square/cube queries.
 
 Source queue counters overlap earlier snapshots and precede publication pruning. Captures are not independent measurements. Superseded observations remain excluded by exact campaign, algorithm, and case identity. Success means process completion; correctness flags and output conventions remain attached to each record.
 

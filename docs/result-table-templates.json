@@ -1,0 +1,1594 @@
+{
+  "schema": 1,
+  "implementation_tex_labels": {
+    "1": "Morton (Plus)",
+    "2": "SPRK (adapted)",
+    "3": "PGM",
+    "4": "Morton",
+    "5": "SPRK (original)",
+    "6": "CGAL k-d",
+    "7": "Boost linear",
+    "8": "Boost $R^*$",
+    "9": "Boost quadratic",
+    "10": "Indexicon Adaptive k-d",
+    "11": "Indexicon Longest-axis k-d",
+    "12": "Indexicon Pseudo-median quadtree",
+    "13": "Indexicon Round-robin k-d",
+    "14": "Indexicon Longest-axis quadtree",
+    "15": "Indexicon Point $R$-tree",
+    "16": "Kiddo",
+    "17": "Indexicon MX-CIF quadtree",
+    "18": "SPaC-H",
+    "19": "Indexicon Bounding-box $R$-tree",
+    "20": "Indexicon Point-region quadtree",
+    "21": "Orthtree",
+    "22": "PSI k-d",
+    "23": "SPaC-Z",
+    "24": "P-Orth tree",
+    "25": "STANN",
+    "26": "ParGeo",
+    "27": "Nabo",
+    "28": "nanoflann",
+    "29": "Neighbourhood",
+    "30": "PAM",
+    "31": "libspatialindex STR-packed $R$-tree",
+    "32": "PH-tree",
+    "33": "Acap VP-tree",
+    "34": "libspatialindex $R^*$-tree",
+    "35": "SNN (Python)",
+    "36": "Chan",
+    "37": "libspatialindex Quadratic $R$-tree",
+    "38": "libspatialindex Linear $R$-tree",
+    "39": "scikit-learn Ball tree",
+    "40": "scikit-learn k-d",
+    "41": "Grid",
+    "42": "THST $R$-tree",
+    "43": "Pkd",
+    "44": "CGAL range tree",
+    "45": "ANN",
+    "46": "THST quadtree",
+    "47": "Sugiura--Ishikawa",
+    "48": "Indexicon Octree (3D)",
+    "49": "SNN (Rust)",
+    "50": "Brute force (control)",
+    "51": "SPRK (adapted, compiler-only)"
+  },
+  "family_ids": {
+    "MortonPlus": 1,
+    "SPRK adapted": 2,
+    "PGM": 3,
+    "Morton": 4,
+    "SPRK original": 5,
+    "CGAL k-d": 6,
+    "Boost linear": 7,
+    "boost_star": 8,
+    "boost_quad": 9,
+    "Adaptive k-d": 10,
+    "indexicon_kdtree_longest_axis": 11,
+    "indexicon_quadtree_pseudo_median": 12,
+    "indexicon_kdtree_round_robin": 13,
+    "indexicon_quadtree_longest_axis": 14,
+    "indexicon_rtree_point": 15,
+    "Kiddo": 16,
+    "indexicon_mxcif_quadtree": 17,
+    "psi_spac_h": 18,
+    "indexicon_rtree_mbr": 19,
+    "indexicon_quadtree_pr": 20,
+    "esa_orthtree": 21,
+    "psi_kd": 22,
+    "psi_spac_z": 23,
+    "psi_orth": 24,
+    "STANN": 25,
+    "pargeo": 26,
+    "esa_nabo": 27,
+    "esa_nanoflann": 28,
+    "esa_neighbourhood": 29,
+    "pam": 30,
+    "lsi_str": 31,
+    "phtree": 32,
+    "esa_vptree": 33,
+    "lsi_rstar": 34,
+    "esa_snn": 35,
+    "Chan": 36,
+    "lsi_quadratic": 37,
+    "lsi_linear": 38,
+    "esa_sklearn_ball": 39,
+    "esa_sklearn_kd": 40,
+    "esa_grid": 41,
+    "thst_rtree": 42,
+    "pkd": 43,
+    "cgal_rt": 44,
+    "ann_fr": 45,
+    "thst_quad": 46,
+    "postgres_zrange": 47,
+    "indexicon_octree": 48,
+    "esa_snn_rust": 49,
+    "naive": 50,
+    "brute_force": 50,
+    "esa_sprk_RUST_EXACT_NOSIMD": 51
+  },
+  "source": "Captions and stable implementation labels from the supplied result tables; timing values are regenerated from indexed archives",
+  "geometry": "square",
+  "templates": [
+    {
+      "number": 1,
+      "key": [
+        "static",
+        "normal-normal",
+        "k1"
+      ],
+      "file": "static/001-normal-normal-k1.tex",
+      "prefix": "\\clearpage\\hypertarget{config1}{}\n\\pdfbookmark[1]{2D static synthetic}{camp1}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the normal distribution and the query centres independently follow the normal distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1$. Seeds 1--5.}\\label{tab:config-001}\\endgroup\n"
+    },
+    {
+      "number": 2,
+      "key": [
+        "static",
+        "normal-normal",
+        "k100"
+      ],
+      "file": "static/002-normal-normal-k100.tex",
+      "prefix": "\\clearpage\\hypertarget{config2}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the normal distribution and the query centres independently follow the normal distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=100$. Seeds 1--5.}\\label{tab:config-002}\\endgroup\n"
+    },
+    {
+      "number": 3,
+      "key": [
+        "static",
+        "normal-normal",
+        "k1000"
+      ],
+      "file": "static/003-normal-normal-k1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config3}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the normal distribution and the query centres independently follow the normal distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-003}\\endgroup\n"
+    },
+    {
+      "number": 4,
+      "key": [
+        "static",
+        "normal-normal",
+        "k10000"
+      ],
+      "file": "static/004-normal-normal-k10000.tex",
+      "prefix": "\\clearpage\\hypertarget{config4}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the normal distribution and the query centres independently follow the normal distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=10\\,000$. Seeds 1--5.}\\label{tab:config-004}\\endgroup\n"
+    },
+    {
+      "number": 5,
+      "key": [
+        "static",
+        "normal-uniform",
+        "k1"
+      ],
+      "file": "static/005-normal-uniform-k1.tex",
+      "prefix": "\\clearpage\\hypertarget{config5}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the normal distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1$. Seeds 1--5.}\\label{tab:config-005}\\endgroup\n"
+    },
+    {
+      "number": 6,
+      "key": [
+        "static",
+        "normal-uniform",
+        "k100"
+      ],
+      "file": "static/006-normal-uniform-k100.tex",
+      "prefix": "\\clearpage\\hypertarget{config6}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the normal distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=100$. Seeds 1--5.}\\label{tab:config-006}\\endgroup\n"
+    },
+    {
+      "number": 7,
+      "key": [
+        "static",
+        "normal-uniform",
+        "k1000"
+      ],
+      "file": "static/007-normal-uniform-k1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config7}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the normal distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-007}\\endgroup\n"
+    },
+    {
+      "number": 8,
+      "key": [
+        "static",
+        "normal-uniform",
+        "k10000"
+      ],
+      "file": "static/008-normal-uniform-k10000.tex",
+      "prefix": "\\clearpage\\hypertarget{config8}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the normal distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=10\\,000$. Seeds 1--5.}\\label{tab:config-008}\\endgroup\n"
+    },
+    {
+      "number": 9,
+      "key": [
+        "static",
+        "skewed-skewed",
+        "k1"
+      ],
+      "file": "static/009-skewed-skewed-k1.tex",
+      "prefix": "\\clearpage\\hypertarget{config9}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the skewed distribution and the query centres independently follow the skewed distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1$. Seeds 1--5.}\\label{tab:config-009}\\endgroup\n"
+    },
+    {
+      "number": 10,
+      "key": [
+        "static",
+        "skewed-skewed",
+        "k100"
+      ],
+      "file": "static/010-skewed-skewed-k100.tex",
+      "prefix": "\\clearpage\\hypertarget{config10}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the skewed distribution and the query centres independently follow the skewed distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=100$. Seeds 1--5.}\\label{tab:config-010}\\endgroup\n"
+    },
+    {
+      "number": 11,
+      "key": [
+        "static",
+        "skewed-skewed",
+        "k1000"
+      ],
+      "file": "static/011-skewed-skewed-k1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config11}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the skewed distribution and the query centres independently follow the skewed distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-011}\\endgroup\n"
+    },
+    {
+      "number": 12,
+      "key": [
+        "static",
+        "skewed-skewed",
+        "k10000"
+      ],
+      "file": "static/012-skewed-skewed-k10000.tex",
+      "prefix": "\\clearpage\\hypertarget{config12}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the skewed distribution and the query centres independently follow the skewed distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=10\\,000$. Seeds 1--5.}\\label{tab:config-012}\\endgroup\n"
+    },
+    {
+      "number": 13,
+      "key": [
+        "static",
+        "skewed-uniform",
+        "k1"
+      ],
+      "file": "static/013-skewed-uniform-k1.tex",
+      "prefix": "\\clearpage\\hypertarget{config13}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the skewed distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1$. Seeds 1--5.}\\label{tab:config-013}\\endgroup\n"
+    },
+    {
+      "number": 14,
+      "key": [
+        "static",
+        "skewed-uniform",
+        "k100"
+      ],
+      "file": "static/014-skewed-uniform-k100.tex",
+      "prefix": "\\clearpage\\hypertarget{config14}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the skewed distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=100$. Seeds 1--5.}\\label{tab:config-014}\\endgroup\n"
+    },
+    {
+      "number": 15,
+      "key": [
+        "static",
+        "skewed-uniform",
+        "k1000"
+      ],
+      "file": "static/015-skewed-uniform-k1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config15}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the skewed distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-015}\\endgroup\n"
+    },
+    {
+      "number": 16,
+      "key": [
+        "static",
+        "skewed-uniform",
+        "k10000"
+      ],
+      "file": "static/016-skewed-uniform-k10000.tex",
+      "prefix": "\\clearpage\\hypertarget{config16}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the skewed distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=10\\,000$. Seeds 1--5.}\\label{tab:config-016}\\endgroup\n"
+    },
+    {
+      "number": 17,
+      "key": [
+        "static",
+        "uniform-uniform",
+        "k1"
+      ],
+      "file": "static/017-uniform-uniform-k1.tex",
+      "prefix": "\\clearpage\\hypertarget{config17}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1$. Seeds 1--5.}\\label{tab:config-017}\\endgroup\n"
+    },
+    {
+      "number": 18,
+      "key": [
+        "static",
+        "uniform-uniform",
+        "k100"
+      ],
+      "file": "static/018-uniform-uniform-k100.tex",
+      "prefix": "\\clearpage\\hypertarget{config18}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=100$. Seeds 1--5.}\\label{tab:config-018}\\endgroup\n"
+    },
+    {
+      "number": 19,
+      "key": [
+        "static",
+        "uniform-uniform",
+        "k1000"
+      ],
+      "file": "static/019-uniform-uniform-k1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config19}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-019}\\endgroup\n"
+    },
+    {
+      "number": 20,
+      "key": [
+        "static",
+        "uniform-uniform",
+        "k10000"
+      ],
+      "file": "static/020-uniform-uniform-k10000.tex",
+      "prefix": "\\clearpage\\hypertarget{config20}{}\n\\begingroup\\captionof{table}{2D static synthetic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=10\\,000$. Seeds 1--5.}\\label{tab:config-020}\\endgroup\n"
+    },
+    {
+      "number": 21,
+      "key": [
+        "Static3D",
+        "normal-normal",
+        "k1"
+      ],
+      "file": "Static3D/021-normal-normal-k1.tex",
+      "prefix": "\\clearpage\\hypertarget{config21}{}\n\\pdfbookmark[1]{3D static synthetic}{camp21}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the normal distribution and the query centres independently follow the normal distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1$. Seeds 1--5.}\\label{tab:config-021}\\endgroup\n"
+    },
+    {
+      "number": 22,
+      "key": [
+        "Static3D",
+        "normal-normal",
+        "k100"
+      ],
+      "file": "Static3D/022-normal-normal-k100.tex",
+      "prefix": "\\clearpage\\hypertarget{config22}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the normal distribution and the query centres independently follow the normal distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=100$. Seeds 1--5.}\\label{tab:config-022}\\endgroup\n"
+    },
+    {
+      "number": 23,
+      "key": [
+        "Static3D",
+        "normal-normal",
+        "k1000"
+      ],
+      "file": "Static3D/023-normal-normal-k1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config23}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the normal distribution and the query centres independently follow the normal distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-023}\\endgroup\n"
+    },
+    {
+      "number": 24,
+      "key": [
+        "Static3D",
+        "normal-normal",
+        "k10000"
+      ],
+      "file": "Static3D/024-normal-normal-k10000.tex",
+      "prefix": "\\clearpage\\hypertarget{config24}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the normal distribution and the query centres independently follow the normal distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=10\\,000$. Seeds 1--5.}\\label{tab:config-024}\\endgroup\n"
+    },
+    {
+      "number": 25,
+      "key": [
+        "Static3D",
+        "normal-uniform",
+        "k1"
+      ],
+      "file": "Static3D/025-normal-uniform-k1.tex",
+      "prefix": "\\clearpage\\hypertarget{config25}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the normal distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1$. Seeds 1--5.}\\label{tab:config-025}\\endgroup\n"
+    },
+    {
+      "number": 26,
+      "key": [
+        "Static3D",
+        "normal-uniform",
+        "k100"
+      ],
+      "file": "Static3D/026-normal-uniform-k100.tex",
+      "prefix": "\\clearpage\\hypertarget{config26}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the normal distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=100$. Seeds 1--5.}\\label{tab:config-026}\\endgroup\n"
+    },
+    {
+      "number": 27,
+      "key": [
+        "Static3D",
+        "normal-uniform",
+        "k1000"
+      ],
+      "file": "Static3D/027-normal-uniform-k1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config27}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the normal distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-027}\\endgroup\n"
+    },
+    {
+      "number": 28,
+      "key": [
+        "Static3D",
+        "normal-uniform",
+        "k10000"
+      ],
+      "file": "Static3D/028-normal-uniform-k10000.tex",
+      "prefix": "\\clearpage\\hypertarget{config28}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the normal distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=10\\,000$. Seeds 1--5.}\\label{tab:config-028}\\endgroup\n"
+    },
+    {
+      "number": 29,
+      "key": [
+        "Static3D",
+        "skewed-skewed",
+        "k1"
+      ],
+      "file": "Static3D/029-skewed-skewed-k1.tex",
+      "prefix": "\\clearpage\\hypertarget{config29}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the skewed distribution and the query centres independently follow the skewed distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1$. Seeds 1--5.}\\label{tab:config-029}\\endgroup\n"
+    },
+    {
+      "number": 30,
+      "key": [
+        "Static3D",
+        "skewed-skewed",
+        "k100"
+      ],
+      "file": "Static3D/030-skewed-skewed-k100.tex",
+      "prefix": "\\clearpage\\hypertarget{config30}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the skewed distribution and the query centres independently follow the skewed distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=100$. Seeds 1--5.}\\label{tab:config-030}\\endgroup\n"
+    },
+    {
+      "number": 31,
+      "key": [
+        "Static3D",
+        "skewed-skewed",
+        "k1000"
+      ],
+      "file": "Static3D/031-skewed-skewed-k1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config31}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the skewed distribution and the query centres independently follow the skewed distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-031}\\endgroup\n"
+    },
+    {
+      "number": 32,
+      "key": [
+        "Static3D",
+        "skewed-skewed",
+        "k10000"
+      ],
+      "file": "Static3D/032-skewed-skewed-k10000.tex",
+      "prefix": "\\clearpage\\hypertarget{config32}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the skewed distribution and the query centres independently follow the skewed distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=10\\,000$. Seeds 1--5.}\\label{tab:config-032}\\endgroup\n"
+    },
+    {
+      "number": 33,
+      "key": [
+        "Static3D",
+        "skewed-uniform",
+        "k1"
+      ],
+      "file": "Static3D/033-skewed-uniform-k1.tex",
+      "prefix": "\\clearpage\\hypertarget{config33}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the skewed distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1$. Seeds 1--5.}\\label{tab:config-033}\\endgroup\n"
+    },
+    {
+      "number": 34,
+      "key": [
+        "Static3D",
+        "skewed-uniform",
+        "k100"
+      ],
+      "file": "Static3D/034-skewed-uniform-k100.tex",
+      "prefix": "\\clearpage\\hypertarget{config34}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the skewed distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=100$. Seeds 1--5.}\\label{tab:config-034}\\endgroup\n"
+    },
+    {
+      "number": 35,
+      "key": [
+        "Static3D",
+        "skewed-uniform",
+        "k1000"
+      ],
+      "file": "Static3D/035-skewed-uniform-k1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config35}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the skewed distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-035}\\endgroup\n"
+    },
+    {
+      "number": 36,
+      "key": [
+        "Static3D",
+        "skewed-uniform",
+        "k10000"
+      ],
+      "file": "Static3D/036-skewed-uniform-k10000.tex",
+      "prefix": "\\clearpage\\hypertarget{config36}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the skewed distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=10\\,000$. Seeds 1--5.}\\label{tab:config-036}\\endgroup\n"
+    },
+    {
+      "number": 37,
+      "key": [
+        "Static3D",
+        "uniform-uniform",
+        "k1"
+      ],
+      "file": "Static3D/037-uniform-uniform-k1.tex",
+      "prefix": "\\clearpage\\hypertarget{config37}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1$. Seeds 1--5.}\\label{tab:config-037}\\endgroup\n"
+    },
+    {
+      "number": 38,
+      "key": [
+        "Static3D",
+        "uniform-uniform",
+        "k100"
+      ],
+      "file": "Static3D/038-uniform-uniform-k100.tex",
+      "prefix": "\\clearpage\\hypertarget{config38}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=100$. Seeds 1--5.}\\label{tab:config-038}\\endgroup\n"
+    },
+    {
+      "number": 39,
+      "key": [
+        "Static3D",
+        "uniform-uniform",
+        "k1000"
+      ],
+      "file": "Static3D/039-uniform-uniform-k1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config39}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-039}\\endgroup\n"
+    },
+    {
+      "number": 40,
+      "key": [
+        "Static3D",
+        "uniform-uniform",
+        "k10000"
+      ],
+      "file": "Static3D/040-uniform-uniform-k10000.tex",
+      "prefix": "\\clearpage\\hypertarget{config40}{}\n\\begingroup\\captionof{table}{3D static synthetic. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=10\\,000$. Seeds 1--5.}\\label{tab:config-040}\\endgroup\n"
+    },
+    {
+      "number": 41,
+      "key": [
+        "GeographyLarge",
+        "n1000000",
+        "r500"
+      ],
+      "file": "GeographyLarge/041-n1000000-r500.tex",
+      "prefix": "\\clearpage\\hypertarget{config41}{}\n\\pdfbookmark[1]{Planar geographic}{camp41}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=1\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=500$ projected metres. Seeds 1--5.}\\label{tab:config-041}\\endgroup\n"
+    },
+    {
+      "number": 42,
+      "key": [
+        "GeographyLarge",
+        "n1000000",
+        "r1000"
+      ],
+      "file": "GeographyLarge/042-n1000000-r1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config42}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=1\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=1\\,000$ projected metres. Seeds 1--5.}\\label{tab:config-042}\\endgroup\n"
+    },
+    {
+      "number": 43,
+      "key": [
+        "GeographyLarge",
+        "n1000000",
+        "r2000"
+      ],
+      "file": "GeographyLarge/043-n1000000-r2000.tex",
+      "prefix": "\\clearpage\\hypertarget{config43}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=1\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=2\\,000$ projected metres. Seeds 1--5.}\\label{tab:config-043}\\endgroup\n"
+    },
+    {
+      "number": 44,
+      "key": [
+        "GeographyLarge",
+        "n1000000",
+        "r5000"
+      ],
+      "file": "GeographyLarge/044-n1000000-r5000.tex",
+      "prefix": "\\clearpage\\hypertarget{config44}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=1\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=5\\,000$ projected metres. Seeds 1--5.}\\label{tab:config-044}\\endgroup\n"
+    },
+    {
+      "number": 45,
+      "key": [
+        "GeographyLarge",
+        "n2000000",
+        "r500"
+      ],
+      "file": "GeographyLarge/045-n2000000-r500.tex",
+      "prefix": "\\clearpage\\hypertarget{config45}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=2\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=500$ projected metres. Seeds 1--5.}\\label{tab:config-045}\\endgroup\n"
+    },
+    {
+      "number": 46,
+      "key": [
+        "GeographyLarge",
+        "n2000000",
+        "r1000"
+      ],
+      "file": "GeographyLarge/046-n2000000-r1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config46}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=2\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=1\\,000$ projected metres. Seeds 1--5.}\\label{tab:config-046}\\endgroup\n"
+    },
+    {
+      "number": 47,
+      "key": [
+        "GeographyLarge",
+        "n2000000",
+        "r2000"
+      ],
+      "file": "GeographyLarge/047-n2000000-r2000.tex",
+      "prefix": "\\clearpage\\hypertarget{config47}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=2\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=2\\,000$ projected metres. Seeds 1--5.}\\label{tab:config-047}\\endgroup\n"
+    },
+    {
+      "number": 48,
+      "key": [
+        "GeographyLarge",
+        "n2000000",
+        "r5000"
+      ],
+      "file": "GeographyLarge/048-n2000000-r5000.tex",
+      "prefix": "\\clearpage\\hypertarget{config48}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=2\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=5\\,000$ projected metres. Seeds 1--5.}\\label{tab:config-048}\\endgroup\n"
+    },
+    {
+      "number": 49,
+      "key": [
+        "GeographyLarge",
+        "n3000000",
+        "r500"
+      ],
+      "file": "GeographyLarge/049-n3000000-r500.tex",
+      "prefix": "\\clearpage\\hypertarget{config49}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=3\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=500$ projected metres. Seeds 1--5.}\\label{tab:config-049}\\endgroup\n"
+    },
+    {
+      "number": 50,
+      "key": [
+        "GeographyLarge",
+        "n3000000",
+        "r1000"
+      ],
+      "file": "GeographyLarge/050-n3000000-r1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config50}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=3\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=1\\,000$ projected metres. Seeds 1--5.}\\label{tab:config-050}\\endgroup\n"
+    },
+    {
+      "number": 51,
+      "key": [
+        "GeographyLarge",
+        "n3000000",
+        "r2000"
+      ],
+      "file": "GeographyLarge/051-n3000000-r2000.tex",
+      "prefix": "\\clearpage\\hypertarget{config51}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=3\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=2\\,000$ projected metres. Seeds 1--5.}\\label{tab:config-051}\\endgroup\n"
+    },
+    {
+      "number": 52,
+      "key": [
+        "GeographyLarge",
+        "n3000000",
+        "r5000"
+      ],
+      "file": "GeographyLarge/052-n3000000-r5000.tex",
+      "prefix": "\\clearpage\\hypertarget{config52}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=3\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=5\\,000$ projected metres. Seeds 1--5.}\\label{tab:config-052}\\endgroup\n"
+    },
+    {
+      "number": 53,
+      "key": [
+        "GeographyLarge",
+        "n4000000",
+        "r500"
+      ],
+      "file": "GeographyLarge/053-n4000000-r500.tex",
+      "prefix": "\\clearpage\\hypertarget{config53}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=500$ projected metres. Seeds 1--5.}\\label{tab:config-053}\\endgroup\n"
+    },
+    {
+      "number": 54,
+      "key": [
+        "GeographyLarge",
+        "n4000000",
+        "r1000"
+      ],
+      "file": "GeographyLarge/054-n4000000-r1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config54}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=1\\,000$ projected metres. Seeds 1--5.}\\label{tab:config-054}\\endgroup\n"
+    },
+    {
+      "number": 55,
+      "key": [
+        "GeographyLarge",
+        "n4000000",
+        "r2000"
+      ],
+      "file": "GeographyLarge/055-n4000000-r2000.tex",
+      "prefix": "\\clearpage\\hypertarget{config55}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=2\\,000$ projected metres. Seeds 1--5.}\\label{tab:config-055}\\endgroup\n"
+    },
+    {
+      "number": 56,
+      "key": [
+        "GeographyLarge",
+        "n4000000",
+        "r5000"
+      ],
+      "file": "GeographyLarge/056-n4000000-r5000.tex",
+      "prefix": "\\clearpage\\hypertarget{config56}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=5\\,000$ projected metres. Seeds 1--5.}\\label{tab:config-056}\\endgroup\n"
+    },
+    {
+      "number": 57,
+      "key": [
+        "GeographyLarge",
+        "n5000000",
+        "r500"
+      ],
+      "file": "GeographyLarge/057-n5000000-r500.tex",
+      "prefix": "\\clearpage\\hypertarget{config57}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=5\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=500$ projected metres. Seeds 1--5.}\\label{tab:config-057}\\endgroup\n"
+    },
+    {
+      "number": 58,
+      "key": [
+        "GeographyLarge",
+        "n5000000",
+        "r1000"
+      ],
+      "file": "GeographyLarge/058-n5000000-r1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config58}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=5\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=1\\,000$ projected metres. Seeds 1--5.}\\label{tab:config-058}\\endgroup\n"
+    },
+    {
+      "number": 59,
+      "key": [
+        "GeographyLarge",
+        "n5000000",
+        "r2000"
+      ],
+      "file": "GeographyLarge/059-n5000000-r2000.tex",
+      "prefix": "\\clearpage\\hypertarget{config59}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=5\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=2\\,000$ projected metres. Seeds 1--5.}\\label{tab:config-059}\\endgroup\n"
+    },
+    {
+      "number": 60,
+      "key": [
+        "GeographyLarge",
+        "n5000000",
+        "r5000"
+      ],
+      "file": "GeographyLarge/060-n5000000-r5000.tex",
+      "prefix": "\\clearpage\\hypertarget{config60}{}\n\\begingroup\\captionof{table}{Planar geographic. $d=2$, $n=5\\,000\\,000$ points, $m=1\\,000$ queries. The input points and held-out query centres are European OpenStreetMap points of interest. The query radius is $r=5\\,000$ projected metres. Seeds 1--5.}\\label{tab:config-060}\\endgroup\n"
+    },
+    {
+      "number": 61,
+      "key": [
+        "input_scaling",
+        "input-size",
+        "n100000"
+      ],
+      "file": "input_scaling/061-input-size-n100000.tex",
+      "prefix": "\\clearpage\\hypertarget{config61}{}\n\\pdfbookmark[1]{2D input scaling}{camp61}\n\\begingroup\\captionof{table}{2D input scaling. $d=2$, $n=100\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-061}\\endgroup\n"
+    },
+    {
+      "number": 62,
+      "key": [
+        "input_scaling",
+        "input-size",
+        "n500000"
+      ],
+      "file": "input_scaling/062-input-size-n500000.tex",
+      "prefix": "\\clearpage\\hypertarget{config62}{}\n\\begingroup\\captionof{table}{2D input scaling. $d=2$, $n=500\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-062}\\endgroup\n"
+    },
+    {
+      "number": 63,
+      "key": [
+        "input_scaling",
+        "input-size",
+        "n2000000"
+      ],
+      "file": "input_scaling/063-input-size-n2000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config63}{}\n\\begingroup\\captionof{table}{2D input scaling. $d=2$, $n=2\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-063}\\endgroup\n"
+    },
+    {
+      "number": 64,
+      "key": [
+        "input_scaling",
+        "input-size",
+        "n4000000"
+      ],
+      "file": "input_scaling/064-input-size-n4000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config64}{}\n\\begingroup\\captionof{table}{2D input scaling. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-064}\\endgroup\n"
+    },
+    {
+      "number": 65,
+      "key": [
+        "input_scaling",
+        "input-size",
+        "n6000000"
+      ],
+      "file": "input_scaling/065-input-size-n6000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config65}{}\n\\begingroup\\captionof{table}{2D input scaling. $d=2$, $n=6\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-065}\\endgroup\n"
+    },
+    {
+      "number": 66,
+      "key": [
+        "input_scaling",
+        "input-size",
+        "n8000000"
+      ],
+      "file": "input_scaling/066-input-size-n8000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config66}{}\n\\begingroup\\captionof{table}{2D input scaling. $d=2$, $n=8\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-066}\\endgroup\n"
+    },
+    {
+      "number": 67,
+      "key": [
+        "input_scaling",
+        "input-size",
+        "n10000000"
+      ],
+      "file": "input_scaling/067-input-size-n10000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config67}{}\n\\begingroup\\captionof{table}{2D input scaling. $d=2$, $n=10\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-067}\\endgroup\n"
+    },
+    {
+      "number": 68,
+      "key": [
+        "input_scaling",
+        "input-size",
+        "n12000000"
+      ],
+      "file": "input_scaling/068-input-size-n12000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config68}{}\n\\begingroup\\captionof{table}{2D input scaling. $d=2$, $n=12\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-068}\\endgroup\n"
+    },
+    {
+      "number": 69,
+      "key": [
+        "input_scaling",
+        "input-size",
+        "n14000000"
+      ],
+      "file": "input_scaling/069-input-size-n14000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config69}{}\n\\begingroup\\captionof{table}{2D input scaling. $d=2$, $n=14\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-069}\\endgroup\n"
+    },
+    {
+      "number": 70,
+      "key": [
+        "input_scaling",
+        "input-size",
+        "n16000000"
+      ],
+      "file": "input_scaling/070-input-size-n16000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config70}{}\n\\begingroup\\captionof{table}{2D input scaling. $d=2$, $n=16\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-070}\\endgroup\n"
+    },
+    {
+      "number": 71,
+      "key": [
+        "input_scaling",
+        "input-size",
+        "n18000000"
+      ],
+      "file": "input_scaling/071-input-size-n18000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config71}{}\n\\begingroup\\captionof{table}{2D input scaling. $d=2$, $n=18\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-071}\\endgroup\n"
+    },
+    {
+      "number": 72,
+      "key": [
+        "input_scaling",
+        "input-size",
+        "n20000000"
+      ],
+      "file": "input_scaling/072-input-size-n20000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config72}{}\n\\begingroup\\captionof{table}{2D input scaling. $d=2$, $n=20\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-072}\\endgroup\n"
+    },
+    {
+      "number": 73,
+      "key": [
+        "input_scaling_3d",
+        "input-size",
+        "n100000"
+      ],
+      "file": "input_scaling_3d/073-input-size-n100000.tex",
+      "prefix": "\\clearpage\\hypertarget{config73}{}\n\\pdfbookmark[1]{3D input scaling}{camp73}\n\\begingroup\\captionof{table}{3D input scaling. $d=3$, $n=100\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-073}\\endgroup\n"
+    },
+    {
+      "number": 74,
+      "key": [
+        "input_scaling_3d",
+        "input-size",
+        "n500000"
+      ],
+      "file": "input_scaling_3d/074-input-size-n500000.tex",
+      "prefix": "\\clearpage\\hypertarget{config74}{}\n\\begingroup\\captionof{table}{3D input scaling. $d=3$, $n=500\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-074}\\endgroup\n"
+    },
+    {
+      "number": 75,
+      "key": [
+        "input_scaling_3d",
+        "input-size",
+        "n2000000"
+      ],
+      "file": "input_scaling_3d/075-input-size-n2000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config75}{}\n\\begingroup\\captionof{table}{3D input scaling. $d=3$, $n=2\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-075}\\endgroup\n"
+    },
+    {
+      "number": 76,
+      "key": [
+        "input_scaling_3d",
+        "input-size",
+        "n4000000"
+      ],
+      "file": "input_scaling_3d/076-input-size-n4000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config76}{}\n\\begingroup\\captionof{table}{3D input scaling. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-076}\\endgroup\n"
+    },
+    {
+      "number": 77,
+      "key": [
+        "input_scaling_3d",
+        "input-size",
+        "n6000000"
+      ],
+      "file": "input_scaling_3d/077-input-size-n6000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config77}{}\n\\begingroup\\captionof{table}{3D input scaling. $d=3$, $n=6\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-077}\\endgroup\n"
+    },
+    {
+      "number": 78,
+      "key": [
+        "input_scaling_3d",
+        "input-size",
+        "n8000000"
+      ],
+      "file": "input_scaling_3d/078-input-size-n8000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config78}{}\n\\begingroup\\captionof{table}{3D input scaling. $d=3$, $n=8\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-078}\\endgroup\n"
+    },
+    {
+      "number": 79,
+      "key": [
+        "input_scaling_3d",
+        "input-size",
+        "n10000000"
+      ],
+      "file": "input_scaling_3d/079-input-size-n10000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config79}{}\n\\begingroup\\captionof{table}{3D input scaling. $d=3$, $n=10\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-079}\\endgroup\n"
+    },
+    {
+      "number": 80,
+      "key": [
+        "input_scaling_3d",
+        "input-size",
+        "n12000000"
+      ],
+      "file": "input_scaling_3d/080-input-size-n12000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config80}{}\n\\begingroup\\captionof{table}{3D input scaling. $d=3$, $n=12\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-080}\\endgroup\n"
+    },
+    {
+      "number": 81,
+      "key": [
+        "input_scaling_3d",
+        "input-size",
+        "n14000000"
+      ],
+      "file": "input_scaling_3d/081-input-size-n14000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config81}{}\n\\begingroup\\captionof{table}{3D input scaling. $d=3$, $n=14\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-081}\\endgroup\n"
+    },
+    {
+      "number": 82,
+      "key": [
+        "input_scaling_3d",
+        "input-size",
+        "n16000000"
+      ],
+      "file": "input_scaling_3d/082-input-size-n16000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config82}{}\n\\begingroup\\captionof{table}{3D input scaling. $d=3$, $n=16\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-082}\\endgroup\n"
+    },
+    {
+      "number": 83,
+      "key": [
+        "input_scaling_3d",
+        "input-size",
+        "n18000000"
+      ],
+      "file": "input_scaling_3d/083-input-size-n18000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config83}{}\n\\begingroup\\captionof{table}{3D input scaling. $d=3$, $n=18\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-083}\\endgroup\n"
+    },
+    {
+      "number": 84,
+      "key": [
+        "input_scaling_3d",
+        "input-size",
+        "n20000000"
+      ],
+      "file": "input_scaling_3d/084-input-size-n20000000.tex",
+      "prefix": "\\clearpage\\hypertarget{config84}{}\n\\begingroup\\captionof{table}{3D input scaling. $d=3$, $n=20\\,000\\,000$ points, $m=1\\,000$ queries. The input points follow the uniform distribution and the query centres independently follow the uniform distribution. For each seed, 16 pilot queries calibrate the radius for a target output size of $k=1\\,000$. Seeds 1--5.}\\label{tab:config-084}\\endgroup\n"
+    },
+    {
+      "number": 85,
+      "key": [
+        "radius_scaling",
+        "radius",
+        "r0.000282094792"
+      ],
+      "file": "radius_scaling/085-radius-r0.000282094792.tex",
+      "prefix": "\\clearpage\\hypertarget{config85}{}\n\\pdfbookmark[1]{2D radius scaling}{camp85}\n\\begingroup\\captionof{table}{2D radius scaling. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points and query centres are uniform. The fixed radius is $r=0.000282094792$ times the grid width, with a nominal output of 1 points for an interior query. Seeds 1--5.}\\label{tab:config-085}\\endgroup\n"
+    },
+    {
+      "number": 86,
+      "key": [
+        "radius_scaling",
+        "radius",
+        "r0.000892062058"
+      ],
+      "file": "radius_scaling/086-radius-r0.000892062058.tex",
+      "prefix": "\\clearpage\\hypertarget{config86}{}\n\\begingroup\\captionof{table}{2D radius scaling. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points and query centres are uniform. The fixed radius is $r=0.000892062058$ times the grid width, with a nominal output of 10 points for an interior query. Seeds 1--5.}\\label{tab:config-086}\\endgroup\n"
+    },
+    {
+      "number": 87,
+      "key": [
+        "radius_scaling",
+        "radius",
+        "r0.002820947918"
+      ],
+      "file": "radius_scaling/087-radius-r0.002820947918.tex",
+      "prefix": "\\clearpage\\hypertarget{config87}{}\n\\begingroup\\captionof{table}{2D radius scaling. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points and query centres are uniform. The fixed radius is $r=0.002820947918$ times the grid width, with a nominal output of 100 points for an interior query. Seeds 1--5.}\\label{tab:config-087}\\endgroup\n"
+    },
+    {
+      "number": 88,
+      "key": [
+        "radius_scaling",
+        "radius",
+        "r0.008920620581"
+      ],
+      "file": "radius_scaling/088-radius-r0.008920620581.tex",
+      "prefix": "\\clearpage\\hypertarget{config88}{}\n\\begingroup\\captionof{table}{2D radius scaling. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points and query centres are uniform. The fixed radius is $r=0.008920620581$ times the grid width, with a nominal output of 1\\,000 points for an interior query. Seeds 1--5.}\\label{tab:config-088}\\endgroup\n"
+    },
+    {
+      "number": 89,
+      "key": [
+        "radius_scaling",
+        "radius",
+        "r0.028209479177"
+      ],
+      "file": "radius_scaling/089-radius-r0.028209479177.tex",
+      "prefix": "\\clearpage\\hypertarget{config89}{}\n\\begingroup\\captionof{table}{2D radius scaling. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points and query centres are uniform. The fixed radius is $r=0.028209479177$ times the grid width, with a nominal output of 10\\,000 points for an interior query. Seeds 1--5.}\\label{tab:config-089}\\endgroup\n"
+    },
+    {
+      "number": 90,
+      "key": [
+        "radius_scaling",
+        "radius",
+        "r0.089206205808"
+      ],
+      "file": "radius_scaling/090-radius-r0.089206205808.tex",
+      "prefix": "\\clearpage\\hypertarget{config90}{}\n\\begingroup\\captionof{table}{2D radius scaling. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points and query centres are uniform. The fixed radius is $r=0.089206205808$ times the grid width, with a nominal output of 100\\,000 points for an interior query. Seeds 1--5.}\\label{tab:config-090}\\endgroup\n"
+    },
+    {
+      "number": 91,
+      "key": [
+        "radius_scaling",
+        "radius",
+        "r0.282094791774"
+      ],
+      "file": "radius_scaling/091-radius-r0.282094791774.tex",
+      "prefix": "\\clearpage\\hypertarget{config91}{}\n\\begingroup\\captionof{table}{2D radius scaling. $d=2$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points and query centres are uniform. The fixed radius is $r=0.282094791774$ times the grid width, with a nominal output of 1\\,000\\,000 points for an interior query. Seeds 1--5.}\\label{tab:config-091}\\endgroup\n"
+    },
+    {
+      "number": 92,
+      "key": [
+        "radius_scaling_3d",
+        "radius",
+        "r0.003907963209"
+      ],
+      "file": "radius_scaling_3d/092-radius-r0.003907963209.tex",
+      "prefix": "\\clearpage\\hypertarget{config92}{}\n\\pdfbookmark[1]{3D radius scaling}{camp92}\n\\begingroup\\captionof{table}{3D radius scaling. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points and query centres are uniform. The fixed radius is $r=0.003907963209$ times the grid width, with a nominal output of 1 points for an interior query. Seeds 1--5.}\\label{tab:config-092}\\endgroup\n"
+    },
+    {
+      "number": 93,
+      "key": [
+        "radius_scaling_3d",
+        "radius",
+        "r0.008419451505"
+      ],
+      "file": "radius_scaling_3d/093-radius-r0.008419451505.tex",
+      "prefix": "\\clearpage\\hypertarget{config93}{}\n\\begingroup\\captionof{table}{3D radius scaling. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points and query centres are uniform. The fixed radius is $r=0.008419451505$ times the grid width, with a nominal output of 10 points for an interior query. Seeds 1--5.}\\label{tab:config-093}\\endgroup\n"
+    },
+    {
+      "number": 94,
+      "key": [
+        "radius_scaling_3d",
+        "radius",
+        "r0.018139158393"
+      ],
+      "file": "radius_scaling_3d/094-radius-r0.018139158393.tex",
+      "prefix": "\\clearpage\\hypertarget{config94}{}\n\\begingroup\\captionof{table}{3D radius scaling. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points and query centres are uniform. The fixed radius is $r=0.018139158393$ times the grid width, with a nominal output of 100 points for an interior query. Seeds 1--5.}\\label{tab:config-094}\\endgroup\n"
+    },
+    {
+      "number": 95,
+      "key": [
+        "radius_scaling_3d",
+        "radius",
+        "r0.03907963209"
+      ],
+      "file": "radius_scaling_3d/095-radius-r0.03907963209.tex",
+      "prefix": "\\clearpage\\hypertarget{config95}{}\n\\begingroup\\captionof{table}{3D radius scaling. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points and query centres are uniform. The fixed radius is $r=0.03907963209$ times the grid width, with a nominal output of 1\\,000 points for an interior query. Seeds 1--5.}\\label{tab:config-095}\\endgroup\n"
+    },
+    {
+      "number": 96,
+      "key": [
+        "radius_scaling_3d",
+        "radius",
+        "r0.084194515048"
+      ],
+      "file": "radius_scaling_3d/096-radius-r0.084194515048.tex",
+      "prefix": "\\clearpage\\hypertarget{config96}{}\n\\begingroup\\captionof{table}{3D radius scaling. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points and query centres are uniform. The fixed radius is $r=0.084194515048$ times the grid width, with a nominal output of 10\\,000 points for an interior query. Seeds 1--5.}\\label{tab:config-096}\\endgroup\n"
+    },
+    {
+      "number": 97,
+      "key": [
+        "radius_scaling_3d",
+        "radius",
+        "r0.18139158393"
+      ],
+      "file": "radius_scaling_3d/097-radius-r0.18139158393.tex",
+      "prefix": "\\clearpage\\hypertarget{config97}{}\n\\begingroup\\captionof{table}{3D radius scaling. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points and query centres are uniform. The fixed radius is $r=0.18139158393$ times the grid width, with a nominal output of 100\\,000 points for an interior query. Seeds 1--5.}\\label{tab:config-097}\\endgroup\n"
+    },
+    {
+      "number": 98,
+      "key": [
+        "radius_scaling_3d",
+        "radius",
+        "r0.390796320898"
+      ],
+      "file": "radius_scaling_3d/098-radius-r0.390796320898.tex",
+      "prefix": "\\clearpage\\hypertarget{config98}{}\n\\begingroup\\captionof{table}{3D radius scaling. $d=3$, $n=4\\,000\\,000$ points, $m=1\\,000$ queries. The input points and query centres are uniform. The fixed radius is $r=0.390796320898$ times the grid width, with a nominal output of 1\\,000\\,000 points for an interior query. Seeds 1--5.}\\label{tab:config-098}\\endgroup\n"
+    },
+    {
+      "number": 99,
+      "key": [
+        "2D_ESA_geographical",
+        "atm_supermarket",
+        "r500"
+      ],
+      "file": "2D_ESA_geographical/099-atm_supermarket-r500.tex",
+      "prefix": "\\clearpage\\hypertarget{config99}{}\n\\pdfbookmark[1]{ESA geographic data (2D)}{camp99}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=12\\,448$ points, $m=33\\,921$ queries. The input points are ATMs and the query centres are supermarkets. The fixed query radius is $r=500$ metres. ESA case \\texttt{atm\\_supermarket\\_r500}.}\\label{tab:config-099}\\endgroup\n"
+    },
+    {
+      "number": 100,
+      "key": [
+        "2D_ESA_geographical",
+        "atm_supermarket",
+        "r1000"
+      ],
+      "file": "2D_ESA_geographical/100-atm_supermarket-r1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config100}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=12\\,448$ points, $m=33\\,921$ queries. The input points are ATMs and the query centres are supermarkets. The fixed query radius is $r=1\\,000$ metres. ESA case \\texttt{atm\\_supermarket\\_r1000}.}\\label{tab:config-100}\\endgroup\n"
+    },
+    {
+      "number": 101,
+      "key": [
+        "2D_ESA_geographical",
+        "atm_supermarket",
+        "r2000"
+      ],
+      "file": "2D_ESA_geographical/101-atm_supermarket-r2000.tex",
+      "prefix": "\\clearpage\\hypertarget{config101}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=12\\,448$ points, $m=33\\,921$ queries. The input points are ATMs and the query centres are supermarkets. The fixed query radius is $r=2\\,000$ metres. ESA case \\texttt{atm\\_supermarket\\_r2000}.}\\label{tab:config-101}\\endgroup\n"
+    },
+    {
+      "number": 102,
+      "key": [
+        "2D_ESA_geographical",
+        "atm_supermarket",
+        "r5000"
+      ],
+      "file": "2D_ESA_geographical/102-atm_supermarket-r5000.tex",
+      "prefix": "\\clearpage\\hypertarget{config102}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=12\\,448$ points, $m=33\\,921$ queries. The input points are ATMs and the query centres are supermarkets. The fixed query radius is $r=5\\,000$ metres. ESA case \\texttt{atm\\_supermarket\\_r5000}.}\\label{tab:config-102}\\endgroup\n"
+    },
+    {
+      "number": 103,
+      "key": [
+        "2D_ESA_geographical",
+        "bakery_university",
+        "r500"
+      ],
+      "file": "2D_ESA_geographical/103-bakery_university-r500.tex",
+      "prefix": "\\clearpage\\hypertarget{config103}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=33\\,722$ points, $m=1\\,799$ queries. The input points are bakeries and the query centres are universities. The fixed query radius is $r=500$ metres. ESA case \\texttt{bakery\\_university\\_r500}.}\\label{tab:config-103}\\endgroup\n"
+    },
+    {
+      "number": 104,
+      "key": [
+        "2D_ESA_geographical",
+        "bakery_university",
+        "r1000"
+      ],
+      "file": "2D_ESA_geographical/104-bakery_university-r1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config104}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=33\\,722$ points, $m=1\\,799$ queries. The input points are bakeries and the query centres are universities. The fixed query radius is $r=1\\,000$ metres. ESA case \\texttt{bakery\\_university\\_r1000}.}\\label{tab:config-104}\\endgroup\n"
+    },
+    {
+      "number": 105,
+      "key": [
+        "2D_ESA_geographical",
+        "bakery_university",
+        "r2000"
+      ],
+      "file": "2D_ESA_geographical/105-bakery_university-r2000.tex",
+      "prefix": "\\clearpage\\hypertarget{config105}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=33\\,722$ points, $m=1\\,799$ queries. The input points are bakeries and the query centres are universities. The fixed query radius is $r=2\\,000$ metres. ESA case \\texttt{bakery\\_university\\_r2000}.}\\label{tab:config-105}\\endgroup\n"
+    },
+    {
+      "number": 106,
+      "key": [
+        "2D_ESA_geographical",
+        "bakery_university",
+        "r5000"
+      ],
+      "file": "2D_ESA_geographical/106-bakery_university-r5000.tex",
+      "prefix": "\\clearpage\\hypertarget{config106}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=33\\,722$ points, $m=1\\,799$ queries. The input points are bakeries and the query centres are universities. The fixed query radius is $r=5\\,000$ metres. ESA case \\texttt{bakery\\_university\\_r5000}.}\\label{tab:config-106}\\endgroup\n"
+    },
+    {
+      "number": 107,
+      "key": [
+        "2D_ESA_geographical",
+        "busstop_trainstation",
+        "r500"
+      ],
+      "file": "2D_ESA_geographical/107-busstop_trainstation-r500.tex",
+      "prefix": "\\clearpage\\hypertarget{config107}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=760\\,926$ points, $m=9\\,136$ queries. The input points are bus stops and the query centres are train stations. The fixed query radius is $r=500$ metres. ESA case \\texttt{busstop\\_trainstation\\_r500}.}\\label{tab:config-107}\\endgroup\n"
+    },
+    {
+      "number": 108,
+      "key": [
+        "2D_ESA_geographical",
+        "busstop_trainstation",
+        "r1000"
+      ],
+      "file": "2D_ESA_geographical/108-busstop_trainstation-r1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config108}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=760\\,926$ points, $m=9\\,136$ queries. The input points are bus stops and the query centres are train stations. The fixed query radius is $r=1\\,000$ metres. ESA case \\texttt{busstop\\_trainstation\\_r1000}.}\\label{tab:config-108}\\endgroup\n"
+    },
+    {
+      "number": 109,
+      "key": [
+        "2D_ESA_geographical",
+        "busstop_trainstation",
+        "r2000"
+      ],
+      "file": "2D_ESA_geographical/109-busstop_trainstation-r2000.tex",
+      "prefix": "\\clearpage\\hypertarget{config109}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=760\\,926$ points, $m=9\\,136$ queries. The input points are bus stops and the query centres are train stations. The fixed query radius is $r=2\\,000$ metres. ESA case \\texttt{busstop\\_trainstation\\_r2000}.}\\label{tab:config-109}\\endgroup\n"
+    },
+    {
+      "number": 110,
+      "key": [
+        "2D_ESA_geographical",
+        "busstop_trainstation",
+        "r5000"
+      ],
+      "file": "2D_ESA_geographical/110-busstop_trainstation-r5000.tex",
+      "prefix": "\\clearpage\\hypertarget{config110}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=760\\,926$ points, $m=9\\,136$ queries. The input points are bus stops and the query centres are train stations. The fixed query radius is $r=5\\,000$ metres. ESA case \\texttt{busstop\\_trainstation\\_r5000}.}\\label{tab:config-110}\\endgroup\n"
+    },
+    {
+      "number": 111,
+      "key": [
+        "2D_ESA_geographical",
+        "hospital_university",
+        "r500"
+      ],
+      "file": "2D_ESA_geographical/111-hospital_university-r500.tex",
+      "prefix": "\\clearpage\\hypertarget{config111}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=2\\,395$ points, $m=1\\,799$ queries. The input points are hospitals and the query centres are universities. The fixed query radius is $r=500$ metres. ESA case \\texttt{hospital\\_university\\_r500}.}\\label{tab:config-111}\\endgroup\n"
+    },
+    {
+      "number": 112,
+      "key": [
+        "2D_ESA_geographical",
+        "hospital_university",
+        "r1000"
+      ],
+      "file": "2D_ESA_geographical/112-hospital_university-r1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config112}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=2\\,395$ points, $m=1\\,799$ queries. The input points are hospitals and the query centres are universities. The fixed query radius is $r=1\\,000$ metres. ESA case \\texttt{hospital\\_university\\_r1000}.}\\label{tab:config-112}\\endgroup\n"
+    },
+    {
+      "number": 113,
+      "key": [
+        "2D_ESA_geographical",
+        "hospital_university",
+        "r2000"
+      ],
+      "file": "2D_ESA_geographical/113-hospital_university-r2000.tex",
+      "prefix": "\\clearpage\\hypertarget{config113}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=2\\,395$ points, $m=1\\,799$ queries. The input points are hospitals and the query centres are universities. The fixed query radius is $r=2\\,000$ metres. ESA case \\texttt{hospital\\_university\\_r2000}.}\\label{tab:config-113}\\endgroup\n"
+    },
+    {
+      "number": 114,
+      "key": [
+        "2D_ESA_geographical",
+        "hospital_university",
+        "r5000"
+      ],
+      "file": "2D_ESA_geographical/114-hospital_university-r5000.tex",
+      "prefix": "\\clearpage\\hypertarget{config114}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=2\\,395$ points, $m=1\\,799$ queries. The input points are hospitals and the query centres are universities. The fixed query radius is $r=5\\,000$ metres. ESA case \\texttt{hospital\\_university\\_r5000}.}\\label{tab:config-114}\\endgroup\n"
+    },
+    {
+      "number": 115,
+      "key": [
+        "2D_ESA_geographical",
+        "parking_hospital",
+        "r500"
+      ],
+      "file": "2D_ESA_geographical/115-parking_hospital-r500.tex",
+      "prefix": "\\clearpage\\hypertarget{config115}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=769\\,957$ points, $m=2\\,395$ queries. The input points are parking facilities and the query centres are hospitals. The fixed query radius is $r=500$ metres. ESA case \\texttt{parking\\_hospital\\_r500}.}\\label{tab:config-115}\\endgroup\n"
+    },
+    {
+      "number": 116,
+      "key": [
+        "2D_ESA_geographical",
+        "parking_hospital",
+        "r1000"
+      ],
+      "file": "2D_ESA_geographical/116-parking_hospital-r1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config116}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=769\\,957$ points, $m=2\\,395$ queries. The input points are parking facilities and the query centres are hospitals. The fixed query radius is $r=1\\,000$ metres. ESA case \\texttt{parking\\_hospital\\_r1000}.}\\label{tab:config-116}\\endgroup\n"
+    },
+    {
+      "number": 117,
+      "key": [
+        "2D_ESA_geographical",
+        "parking_hospital",
+        "r2000"
+      ],
+      "file": "2D_ESA_geographical/117-parking_hospital-r2000.tex",
+      "prefix": "\\clearpage\\hypertarget{config117}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=769\\,957$ points, $m=2\\,395$ queries. The input points are parking facilities and the query centres are hospitals. The fixed query radius is $r=2\\,000$ metres. ESA case \\texttt{parking\\_hospital\\_r2000}.}\\label{tab:config-117}\\endgroup\n"
+    },
+    {
+      "number": 118,
+      "key": [
+        "2D_ESA_geographical",
+        "parking_hospital",
+        "r5000"
+      ],
+      "file": "2D_ESA_geographical/118-parking_hospital-r5000.tex",
+      "prefix": "\\clearpage\\hypertarget{config118}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=769\\,957$ points, $m=2\\,395$ queries. The input points are parking facilities and the query centres are hospitals. The fixed query radius is $r=5\\,000$ metres. ESA case \\texttt{parking\\_hospital\\_r5000}.}\\label{tab:config-118}\\endgroup\n"
+    },
+    {
+      "number": 119,
+      "key": [
+        "2D_ESA_geographical",
+        "pharmacy_hospital",
+        "r500"
+      ],
+      "file": "2D_ESA_geographical/119-pharmacy_hospital-r500.tex",
+      "prefix": "\\clearpage\\hypertarget{config119}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=17\\,285$ points, $m=2\\,395$ queries. The input points are pharmacies and the query centres are hospitals. The fixed query radius is $r=500$ metres. ESA case \\texttt{pharmacy\\_hospital\\_r500}.}\\label{tab:config-119}\\endgroup\n"
+    },
+    {
+      "number": 120,
+      "key": [
+        "2D_ESA_geographical",
+        "pharmacy_hospital",
+        "r1000"
+      ],
+      "file": "2D_ESA_geographical/120-pharmacy_hospital-r1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config120}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=17\\,285$ points, $m=2\\,395$ queries. The input points are pharmacies and the query centres are hospitals. The fixed query radius is $r=1\\,000$ metres. ESA case \\texttt{pharmacy\\_hospital\\_r1000}.}\\label{tab:config-120}\\endgroup\n"
+    },
+    {
+      "number": 121,
+      "key": [
+        "2D_ESA_geographical",
+        "pharmacy_hospital",
+        "r2000"
+      ],
+      "file": "2D_ESA_geographical/121-pharmacy_hospital-r2000.tex",
+      "prefix": "\\clearpage\\hypertarget{config121}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=17\\,285$ points, $m=2\\,395$ queries. The input points are pharmacies and the query centres are hospitals. The fixed query radius is $r=2\\,000$ metres. ESA case \\texttt{pharmacy\\_hospital\\_r2000}.}\\label{tab:config-121}\\endgroup\n"
+    },
+    {
+      "number": 122,
+      "key": [
+        "2D_ESA_geographical",
+        "pharmacy_hospital",
+        "r5000"
+      ],
+      "file": "2D_ESA_geographical/122-pharmacy_hospital-r5000.tex",
+      "prefix": "\\clearpage\\hypertarget{config122}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=17\\,285$ points, $m=2\\,395$ queries. The input points are pharmacies and the query centres are hospitals. The fixed query radius is $r=5\\,000$ metres. ESA case \\texttt{pharmacy\\_hospital\\_r5000}.}\\label{tab:config-122}\\endgroup\n"
+    },
+    {
+      "number": 123,
+      "key": [
+        "2D_ESA_geographical",
+        "restaurant_trainstation",
+        "r500"
+      ],
+      "file": "2D_ESA_geographical/123-restaurant_trainstation-r500.tex",
+      "prefix": "\\clearpage\\hypertarget{config123}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=103\\,049$ points, $m=9\\,136$ queries. The input points are restaurants and the query centres are train stations. The fixed query radius is $r=500$ metres. ESA case \\texttt{restaurant\\_trainstation\\_r500}.}\\label{tab:config-123}\\endgroup\n"
+    },
+    {
+      "number": 124,
+      "key": [
+        "2D_ESA_geographical",
+        "restaurant_trainstation",
+        "r1000"
+      ],
+      "file": "2D_ESA_geographical/124-restaurant_trainstation-r1000.tex",
+      "prefix": "\\clearpage\\hypertarget{config124}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=103\\,049$ points, $m=9\\,136$ queries. The input points are restaurants and the query centres are train stations. The fixed query radius is $r=1\\,000$ metres. ESA case \\texttt{restaurant\\_trainstation\\_r1000}.}\\label{tab:config-124}\\endgroup\n"
+    },
+    {
+      "number": 125,
+      "key": [
+        "2D_ESA_geographical",
+        "restaurant_trainstation",
+        "r2000"
+      ],
+      "file": "2D_ESA_geographical/125-restaurant_trainstation-r2000.tex",
+      "prefix": "\\clearpage\\hypertarget{config125}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=103\\,049$ points, $m=9\\,136$ queries. The input points are restaurants and the query centres are train stations. The fixed query radius is $r=2\\,000$ metres. ESA case \\texttt{restaurant\\_trainstation\\_r2000}.}\\label{tab:config-125}\\endgroup\n"
+    },
+    {
+      "number": 126,
+      "key": [
+        "2D_ESA_geographical",
+        "restaurant_trainstation",
+        "r5000"
+      ],
+      "file": "2D_ESA_geographical/126-restaurant_trainstation-r5000.tex",
+      "prefix": "\\clearpage\\hypertarget{config126}{}\n\\begingroup\\captionof{table}{ESA geographic data (2D). $d=2$, $n=103\\,049$ points, $m=9\\,136$ queries. The input points are restaurants and the query centres are train stations. The fixed query radius is $r=5\\,000$ metres. ESA case \\texttt{restaurant\\_trainstation\\_r5000}.}\\label{tab:config-126}\\endgroup\n"
+    },
+    {
+      "number": 127,
+      "key": [
+        "2D_ESA_uniform_points",
+        "uniform-d2-n10000",
+        "r0.022"
+      ],
+      "file": "2D_ESA_uniform_points/127-uniform-d2-n10000-r0.022.tex",
+      "prefix": "\\clearpage\\hypertarget{config127}{}\n\\pdfbookmark[1]{ESA uniform points (2D)}{camp127}\n\\begingroup\\captionof{table}{ESA uniform points (2D). $d=2$, $n=10\\,000$ points, $m=1\\,000$ queries. Uniform input with radius label $0.022$, using all source query points and the source radius for each query. ESA case \\texttt{dist\\_uniform\\_d2\\_n10000\\_r0.022}.}\\label{tab:config-127}\\endgroup\n"
+    },
+    {
+      "number": 128,
+      "key": [
+        "2D_ESA_uniform_points",
+        "uniform-d2-n31623",
+        "r0.012"
+      ],
+      "file": "2D_ESA_uniform_points/128-uniform-d2-n31623-r0.012.tex",
+      "prefix": "\\clearpage\\hypertarget{config128}{}\n\\begingroup\\captionof{table}{ESA uniform points (2D). $d=2$, $n=31\\,623$ points, $m=1\\,000$ queries. Uniform input with radius label $0.012$, using all source query points and the source radius for each query. ESA case \\texttt{dist\\_uniform\\_d2\\_n31623\\_r0.012}.}\\label{tab:config-128}\\endgroup\n"
+    },
+    {
+      "number": 129,
+      "key": [
+        "2D_ESA_uniform_points",
+        "uniform-d2-n100000",
+        "r0.007"
+      ],
+      "file": "2D_ESA_uniform_points/129-uniform-d2-n100000-r0.007.tex",
+      "prefix": "\\clearpage\\hypertarget{config129}{}\n\\begingroup\\captionof{table}{ESA uniform points (2D). $d=2$, $n=100\\,000$ points, $m=1\\,000$ queries. Uniform input with radius label $0.007$, using all source query points and the source radius for each query. ESA case \\texttt{dist\\_uniform\\_d2\\_n100000\\_r0.007}.}\\label{tab:config-129}\\endgroup\n"
+    },
+    {
+      "number": 130,
+      "key": [
+        "2D_ESA_uniform_points",
+        "uniform-d2-n316228",
+        "r0.004"
+      ],
+      "file": "2D_ESA_uniform_points/130-uniform-d2-n316228-r0.004.tex",
+      "prefix": "\\clearpage\\hypertarget{config130}{}\n\\begingroup\\captionof{table}{ESA uniform points (2D). $d=2$, $n=316\\,228$ points, $m=1\\,000$ queries. Uniform input with radius label $0.004$, using all source query points and the source radius for each query. ESA case \\texttt{dist\\_uniform\\_d2\\_n316228\\_r0.004}.}\\label{tab:config-130}\\endgroup\n"
+    },
+    {
+      "number": 131,
+      "key": [
+        "2D_ESA_uniform_points",
+        "uniform-d2-n1000000",
+        "r0.002"
+      ],
+      "file": "2D_ESA_uniform_points/131-uniform-d2-n1000000-r0.002.tex",
+      "prefix": "\\clearpage\\hypertarget{config131}{}\n\\begingroup\\captionof{table}{ESA uniform points (2D). $d=2$, $n=1\\,000\\,000$ points, $m=1\\,000$ queries. Uniform input with radius label $0.002$, using all source query points and the source radius for each query. ESA case \\texttt{dist\\_uniform\\_d2\\_n1000000\\_r0.002}.}\\label{tab:config-131}\\endgroup\n"
+    },
+    {
+      "number": 132,
+      "key": [
+        "2D_ESA_uniform_points",
+        "uniform-d2-n3162280",
+        "r0.001"
+      ],
+      "file": "2D_ESA_uniform_points/132-uniform-d2-n3162280-r0.001.tex",
+      "prefix": "\\clearpage\\hypertarget{config132}{}\n\\begingroup\\captionof{table}{ESA uniform points (2D). $d=2$, $n=3\\,162\\,280$ points, $m=1\\,000$ queries. Uniform input with radius label $0.001$, using all source query points and the source radius for each query. ESA case \\texttt{dist\\_uniform\\_d2\\_n3162280\\_r0.001}.}\\label{tab:config-132}\\endgroup\n"
+    },
+    {
+      "number": 133,
+      "key": [
+        "2D_ESA_uniform_points",
+        "uniform-d2-n10000000",
+        "r0.001"
+      ],
+      "file": "2D_ESA_uniform_points/133-uniform-d2-n10000000-r0.001.tex",
+      "prefix": "\\clearpage\\hypertarget{config133}{}\n\\begingroup\\captionof{table}{ESA uniform points (2D). $d=2$, $n=10\\,000\\,000$ points, $m=1\\,000$ queries. Uniform input with radius label $0.001$, using all source query points and the source radius for each query. ESA case \\texttt{dist\\_uniform\\_d2\\_n10000000\\_r0.001}.}\\label{tab:config-133}\\endgroup\n"
+    },
+    {
+      "number": 134,
+      "key": [
+        "2D_ESA_graph_embeddings",
+        "graph-n9988-0d756121",
+        "d2"
+      ],
+      "file": "2D_ESA_graph_embeddings/134-graph-n9988-0d756121-d2.tex",
+      "prefix": "\\clearpage\\hypertarget{config134}{}\n\\pdfbookmark[1]{ESA graph embeddings (2D)}{camp134}\n\\begingroup\\captionof{table}{ESA graph embeddings (2D). $d=2$, $n=9\\,988$ points, $m=9\\,988$ queries. Graph-generation parameters $n_{0}=10\\,000$, $\\mathrm{deg}=15$, $\\mathrm{ple}=2.5$, $d_{\\mathrm{latent}}=4$, $\\alpha=\\infty$ with $(\\mathrm{wseed},\\mathrm{pseed},\\mathrm{sseed},\\mathrm{pos\\_seed})=(13, 131, 1401, 42)$. Embedding export 5289 at iteration 410, using the source radius for each query. ESA case \\texttt{embedding\\_result\\_5289@410\\_dim-2}.}\\label{tab:config-134}\\endgroup\n"
+    },
+    {
+      "number": 135,
+      "key": [
+        "2D_ESA_graph_embeddings",
+        "graph-n9990-49b66011",
+        "d2"
+      ],
+      "file": "2D_ESA_graph_embeddings/135-graph-n9990-49b66011-d2.tex",
+      "prefix": "\\clearpage\\hypertarget{config135}{}\n\\begingroup\\captionof{table}{ESA graph embeddings (2D). $d=2$, $n=9\\,990$ points, $m=9\\,990$ queries. Graph-generation parameters $n_{0}=10\\,000$, $\\mathrm{deg}=15$, $\\mathrm{ple}=2.5$, $d_{\\mathrm{latent}}=4$, $\\alpha=\\infty$ with $(\\mathrm{wseed},\\mathrm{pseed},\\mathrm{sseed},\\mathrm{pos\\_seed})=(14, 132, 1402, 42)$. Embedding export 6575 at iteration 410, using the source radius for each query. ESA case \\texttt{embedding\\_result\\_6575@410\\_dim-2}.}\\label{tab:config-135}\\endgroup\n"
+    },
+    {
+      "number": 136,
+      "key": [
+        "2D_ESA_graph_embeddings",
+        "graph-n9994-14dd4dec",
+        "d2"
+      ],
+      "file": "2D_ESA_graph_embeddings/136-graph-n9994-14dd4dec-d2.tex",
+      "prefix": "\\clearpage\\hypertarget{config136}{}\n\\begingroup\\captionof{table}{ESA graph embeddings (2D). $d=2$, $n=9\\,994$ points, $m=9\\,994$ queries. Graph-generation parameters $n_{0}=10\\,000$, $\\mathrm{deg}=15$, $\\mathrm{ple}=2.5$, $d_{\\mathrm{latent}}=4$, $\\alpha=\\infty$ with $(\\mathrm{wseed},\\mathrm{pseed},\\mathrm{sseed},\\mathrm{pos\\_seed})=(12, 130, 1400, 42)$. Embedding export 4074 at iteration 410, using the source radius for each query. ESA case \\texttt{embedding\\_result\\_4074@410\\_dim-2}.}\\label{tab:config-136}\\endgroup\n"
+    },
+    {
+      "number": 137,
+      "key": [
+        "2D_ESA_graph_embeddings",
+        "graph-n31576-a9fa5398",
+        "d2"
+      ],
+      "file": "2D_ESA_graph_embeddings/137-graph-n31576-a9fa5398-d2.tex",
+      "prefix": "\\clearpage\\hypertarget{config137}{}\n\\begingroup\\captionof{table}{ESA graph embeddings (2D). $d=2$, $n=31\\,576$ points, $m=10\\,526$ queries. Graph-generation parameters $n_{0}=31\\,623$, $\\mathrm{deg}=15$, $\\mathrm{ple}=2.5$, $d_{\\mathrm{latent}}=4$, $\\alpha=\\infty$ with $(\\mathrm{wseed},\\mathrm{pseed},\\mathrm{sseed},\\mathrm{pos\\_seed})=(12, 130, 1400, 42)$. Embedding export 4146 at iteration 310, using the source radius for each query. ESA case \\texttt{embedding\\_result\\_4146@310\\_dim-2}.}\\label{tab:config-137}\\endgroup\n"
+    },
+    {
+      "number": 138,
+      "key": [
+        "2D_ESA_graph_embeddings",
+        "graph-n31577-6b523e72",
+        "d2"
+      ],
+      "file": "2D_ESA_graph_embeddings/138-graph-n31577-6b523e72-d2.tex",
+      "prefix": "\\clearpage\\hypertarget{config138}{}\n\\begingroup\\captionof{table}{ESA graph embeddings (2D). $d=2$, $n=31\\,577$ points, $m=10\\,526$ queries. Graph-generation parameters $n_{0}=31\\,623$, $\\mathrm{deg}=15$, $\\mathrm{ple}=2.5$, $d_{\\mathrm{latent}}=4$, $\\alpha=\\infty$ with $(\\mathrm{wseed},\\mathrm{pseed},\\mathrm{sseed},\\mathrm{pos\\_seed})=(13, 131, 1401, 42)$. Embedding export 5369 at iteration 310, using the source radius for each query. ESA case \\texttt{embedding\\_result\\_5369@310\\_dim-2}.}\\label{tab:config-138}\\endgroup\n"
+    },
+    {
+      "number": 139,
+      "key": [
+        "2D_ESA_graph_embeddings",
+        "graph-n31582-01122c16",
+        "d2"
+      ],
+      "file": "2D_ESA_graph_embeddings/139-graph-n31582-01122c16-d2.tex",
+      "prefix": "\\clearpage\\hypertarget{config139}{}\n\\begingroup\\captionof{table}{ESA graph embeddings (2D). $d=2$, $n=31\\,582$ points, $m=10\\,528$ queries. Graph-generation parameters $n_{0}=31\\,623$, $\\mathrm{deg}=15$, $\\mathrm{ple}=2.5$, $d_{\\mathrm{latent}}=4$, $\\alpha=\\infty$ with $(\\mathrm{wseed},\\mathrm{pseed},\\mathrm{sseed},\\mathrm{pos\\_seed})=(14, 132, 1402, 42)$. Embedding export 6194 at iteration 310, using the source radius for each query. ESA case \\texttt{embedding\\_result\\_6194@310\\_dim-2}.}\\label{tab:config-139}\\endgroup\n"
+    },
+    {
+      "number": 140,
+      "key": [
+        "2D_ESA_graph_embeddings",
+        "graph-n99862-36565d68",
+        "d2"
+      ],
+      "file": "2D_ESA_graph_embeddings/140-graph-n99862-36565d68-d2.tex",
+      "prefix": "\\clearpage\\hypertarget{config140}{}\n\\begingroup\\captionof{table}{ESA graph embeddings (2D). $d=2$, $n=99\\,862$ points, $m=11\\,096$ queries. Graph-generation parameters $n_{0}=100\\,000$, $\\mathrm{deg}=15$, $\\mathrm{ple}=2.5$, $d_{\\mathrm{latent}}=4$, $\\alpha=\\infty$ with $(\\mathrm{wseed},\\mathrm{pseed},\\mathrm{sseed},\\mathrm{pos\\_seed})=(13, 131, 1401, 42)$. Embedding export 5453 at iteration 310, using the source radius for each query. ESA case \\texttt{embedding\\_result\\_5453@310\\_dim-2}.}\\label{tab:config-140}\\endgroup\n"
+    },
+    {
+      "number": 141,
+      "key": [
+        "2D_ESA_graph_embeddings",
+        "graph-n99863-68cde607",
+        "d2"
+      ],
+      "file": "2D_ESA_graph_embeddings/141-graph-n99863-68cde607-d2.tex",
+      "prefix": "\\clearpage\\hypertarget{config141}{}\n\\begingroup\\captionof{table}{ESA graph embeddings (2D). $d=2$, $n=99\\,863$ points, $m=11\\,096$ queries. Graph-generation parameters $n_{0}=100\\,000$, $\\mathrm{deg}=15$, $\\mathrm{ple}=2.5$, $d_{\\mathrm{latent}}=4$, $\\alpha=\\infty$ with $(\\mathrm{wseed},\\mathrm{pseed},\\mathrm{sseed},\\mathrm{pos\\_seed})=(14, 132, 1402, 42)$. Embedding export 6649 at iteration 310, using the source radius for each query. ESA case \\texttt{embedding\\_result\\_6649@310\\_dim-2}.}\\label{tab:config-141}\\endgroup\n"
+    },
+    {
+      "number": 142,
+      "key": [
+        "2D_ESA_graph_embeddings",
+        "graph-n99901-ff4c12c8",
+        "d2"
+      ],
+      "file": "2D_ESA_graph_embeddings/142-graph-n99901-ff4c12c8-d2.tex",
+      "prefix": "\\clearpage\\hypertarget{config142}{}\n\\begingroup\\captionof{table}{ESA graph embeddings (2D). $d=2$, $n=99\\,901$ points, $m=11\\,101$ queries. Graph-generation parameters $n_{0}=100\\,000$, $\\mathrm{deg}=15$, $\\mathrm{ple}=2.5$, $d_{\\mathrm{latent}}=4$, $\\alpha=\\infty$ with $(\\mathrm{wseed},\\mathrm{pseed},\\mathrm{sseed},\\mathrm{pos\\_seed})=(12, 130, 1400, 42)$. Embedding export 4230 at iteration 310, using the source radius for each query. ESA case \\texttt{embedding\\_result\\_4230@310\\_dim-2}.}\\label{tab:config-142}\\endgroup\n"
+    },
+    {
+      "number": 143,
+      "key": [
+        "2D_ESA_graph_embeddings",
+        "graph-n315743-411d807f",
+        "d2"
+      ],
+      "file": "2D_ESA_graph_embeddings/143-graph-n315743-411d807f-d2.tex",
+      "prefix": "\\clearpage\\hypertarget{config143}{}\n\\begingroup\\captionof{table}{ESA graph embeddings (2D). $d=2$, $n=315\\,743$ points, $m=10\\,186$ queries. Graph-generation parameters $n_{0}=316\\,228$, $\\mathrm{deg}=15$, $\\mathrm{ple}=2.5$, $d_{\\mathrm{latent}}=4$, $\\alpha=\\infty$ with $(\\mathrm{wseed},\\mathrm{pseed},\\mathrm{sseed},\\mathrm{pos\\_seed})=(13, 131, 1401, 42)$. Embedding export 8722 at iteration 310, using the source radius for each query. ESA case \\texttt{embedding\\_result\\_8722@310\\_dim-2}.}\\label{tab:config-143}\\endgroup\n"
+    },
+    {
+      "number": 144,
+      "key": [
+        "2D_ESA_graph_embeddings",
+        "graph-n315751-d360925d",
+        "d2"
+      ],
+      "file": "2D_ESA_graph_embeddings/144-graph-n315751-d360925d-d2.tex",
+      "prefix": "\\clearpage\\hypertarget{config144}{}\n\\begingroup\\captionof{table}{ESA graph embeddings (2D). $d=2$, $n=315\\,751$ points, $m=10\\,186$ queries. Graph-generation parameters $n_{0}=316\\,228$, $\\mathrm{deg}=15$, $\\mathrm{ple}=2.5$, $d_{\\mathrm{latent}}=4$, $\\alpha=\\infty$ with $(\\mathrm{wseed},\\mathrm{pseed},\\mathrm{sseed},\\mathrm{pos\\_seed})=(14, 132, 1402, 42)$. Embedding export 8755 at iteration 310, using the source radius for each query. ESA case \\texttt{embedding\\_result\\_8755@310\\_dim-2}.}\\label{tab:config-144}\\endgroup\n"
+    },
+    {
+      "number": 145,
+      "key": [
+        "2D_ESA_graph_embeddings",
+        "graph-n315773-71647a54",
+        "d2"
+      ],
+      "file": "2D_ESA_graph_embeddings/145-graph-n315773-71647a54-d2.tex",
+      "prefix": "\\clearpage\\hypertarget{config145}{}\n\\begingroup\\captionof{table}{ESA graph embeddings (2D). $d=2$, $n=315\\,773$ points, $m=10\\,187$ queries. Graph-generation parameters $n_{0}=316\\,228$, $\\mathrm{deg}=15$, $\\mathrm{ple}=2.5$, $d_{\\mathrm{latent}}=4$, $\\alpha=\\infty$ with $(\\mathrm{wseed},\\mathrm{pseed},\\mathrm{sseed},\\mathrm{pos\\_seed})=(12, 130, 1400, 42)$. Embedding export 8716 at iteration 310, using the source radius for each query. ESA case \\texttt{embedding\\_result\\_8716@310\\_dim-2}.}\\label{tab:config-145}\\endgroup\n"
+    },
+    {
+      "number": 146,
+      "key": [
+        "2D_ESA_graph_embeddings",
+        "graph-n998364-19aca5ea",
+        "d2"
+      ],
+      "file": "2D_ESA_graph_embeddings/146-graph-n998364-19aca5ea-d2.tex",
+      "prefix": "\\clearpage\\hypertarget{config146}{}\n\\begingroup\\captionof{table}{ESA graph embeddings (2D). $d=2$, $n=998\\,364$ points, $m=10\\,085$ queries. Graph-generation parameters $n_{0}=1\\,000\\,000$, $\\mathrm{deg}=15$, $\\mathrm{ple}=2.5$, $d_{\\mathrm{latent}}=4$, $\\alpha=\\infty$ with $(\\mathrm{wseed},\\mathrm{pseed},\\mathrm{sseed},\\mathrm{pos\\_seed})=(14, 132, 1402, 42)$. Embedding export 8768 at iteration 210, using the source radius for each query. ESA case \\texttt{embedding\\_result\\_8768@210\\_dim-2}.}\\label{tab:config-146}\\endgroup\n"
+    },
+    {
+      "number": 147,
+      "key": [
+        "2D_ESA_graph_embeddings",
+        "graph-n998462-4e91a3af",
+        "d2"
+      ],
+      "file": "2D_ESA_graph_embeddings/147-graph-n998462-4e91a3af-d2.tex",
+      "prefix": "\\clearpage\\hypertarget{config147}{}\n\\begingroup\\captionof{table}{ESA graph embeddings (2D). $d=2$, $n=998\\,462$ points, $m=10\\,086$ queries. Graph-generation parameters $n_{0}=1\\,000\\,000$, $\\mathrm{deg}=15$, $\\mathrm{ple}=2.5$, $d_{\\mathrm{latent}}=4$, $\\alpha=\\infty$ with $(\\mathrm{wseed},\\mathrm{pseed},\\mathrm{sseed},\\mathrm{pos\\_seed})=(13, 131, 1401, 42)$. Embedding export 8731 at iteration 210, using the source radius for each query. ESA case \\texttt{embedding\\_result\\_8731@210\\_dim-2}.}\\label{tab:config-147}\\endgroup\n"
+    },
+    {
+      "number": 148,
+      "key": [
+        "2D_ESA_graph_embeddings",
+        "graph-n998525-e56ef6e5",
+        "d2"
+      ],
+      "file": "2D_ESA_graph_embeddings/148-graph-n998525-e56ef6e5-d2.tex",
+      "prefix": "\\clearpage\\hypertarget{config148}{}\n\\begingroup\\captionof{table}{ESA graph embeddings (2D). $d=2$, $n=998\\,525$ points, $m=10\\,087$ queries. Graph-generation parameters $n_{0}=1\\,000\\,000$, $\\mathrm{deg}=15$, $\\mathrm{ple}=2.5$, $d_{\\mathrm{latent}}=4$, $\\alpha=\\infty$ with $(\\mathrm{wseed},\\mathrm{pseed},\\mathrm{sseed},\\mathrm{pos\\_seed})=(12, 130, 1400, 42)$. Embedding export 8728 at iteration 210, using the source radius for each query. ESA case \\texttt{embedding\\_result\\_8728@210\\_dim-2}.}\\label{tab:config-148}\\endgroup\n"
+    }
+  ]
+}

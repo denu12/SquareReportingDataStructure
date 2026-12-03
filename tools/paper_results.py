@@ -146,11 +146,17 @@ def current_case_profiles(root, selection_contract):
     return result
 
 
-def load_selected(root, selection_contract='current_native'):
+def load_selected(root, selection_contract='current_native', *, include_unsupported_records=False, archived_observations=None):
+    """Select timing versions; reports may additionally display recorded unsupported outcomes.
+
+    Those optional rows do not change production scheduling or default rankings.
+    A supplied observation map is the same verified public-archive read shared by
+    current/historical report views, not a source of synthetic measurements.
+    """
     geometry = read(root / 'config/benchmark.json')['geometry']
     instances = [i for i in read(root / 'campaigns/instances.json') if not i.get('supplementary')]
     campaigns = {i['campaign'] for i in instances}
-    archive = observations(root, campaigns, geometry)
+    archive = observations(root, campaigns, geometry) if archived_observations is None else archived_observations
     grouped = defaultdict(lambda: defaultdict(list))
     for (c, case, a, source, repetition), value in archive.items():
         grouped[c, case, a][source].append(value)
@@ -180,7 +186,8 @@ def load_selected(root, selection_contract='current_native'):
     for i in instances:
         c, case = i['campaign'], i['case']
         for a in rosters[c]:
-            if not (support(a, i, i['dimension'] == 2) if support else i['dimension'] in square[a][1]):
+            dimension_supported = support(a, i, i['dimension'] == 2) if support else i['dimension'] in square[a][1]
+            if not dimension_supported and not include_unsupported_records:
                 continue
             key = c, case, a
             measured = a
@@ -221,6 +228,8 @@ def load_selected(root, selection_contract='current_native'):
                         parameters=i.get('parameters', {}), queries=i.get('queries'),
                         input_sha256=i.get('input_sha256'), alias_evidence=alias.get('evidence') if alias else None,
                         selection_contract=selection_contract,reporting_contract_status=contract_status,reporting_contract_evidence=contract_evidence)
+            if include_unsupported_records:
+                base['native_dimension_supported'] = dimension_supported
             if contract_status=='current_native_contract_gap':
                 base.update(status='current_native_contract_gap',historical_source_run=historical_source,
                             repetitions=0,available_sources=sorted(sources),native_contract_eligible=False)

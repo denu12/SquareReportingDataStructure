@@ -30,6 +30,10 @@ def counts(row):
 def timed(row):
     value=native(row).get('query_seconds')
     return row.get('status') in ('success','incorrect','answer_count_mismatch') and isinstance(value,(int,float)) and math.isfinite(value) and value>0
+def prefer_complete_history(records,historical,legacy=False):
+    if sum(timed(r) for r in records)<3 and len(historical)==3 and all(timed(r) for r in historical):
+        return historical,True
+    return records,legacy
 def ms(value):
     if value is None:return '--'
     amount=value*1000
@@ -100,6 +104,7 @@ def collect(root,geometry,cache_dir=None):
         if geometry=='disk' and pending.get(identity):
             rr=sorted(pending[identity],key=lambda r:r['repetition'])
         elif summary['status']=='current_native_contract_gap':rr=old.get(identity,[]);legacy=bool(rr)
+        rr,legacy=prefer_complete_history(rr,old.get(identity,[]),legacy)
         if not rr and identity not in profiles:continue
         family=SQUARE_ALIASES.get(a,a) if geometry=='square' else summary['family']
         unsupported=not summary.get('native_dimension_supported',True) or profiles.get(identity,{}).get('unsupported_dimension',False)
@@ -224,7 +229,7 @@ The Runs column counts final repetitions with numeric query timings. Its denomin
 \textbf{Flags.} C denotes a recorded integer-query/count mismatch or a batch-output count different from the retained exact-scan control. Matching counts do not prove equal output sets. F denotes a recorded failed or excluded correctness admission; timings are retained. T denotes a timeout or timeout-related skipped outcome; E an error; M a memory limit; D an unsupported dimension; U an unsupported input; S screening-related skipping; P missing repetitions in the selected version; N a missing instance record.
 
 \medskip
-\textbf{Protocol versions.} V marks historical-protocol values whose current-native adapter provenance is incomplete. They describe the earlier benchmark and appear in a separate group; they are not current-native head-to-head results. For an active native repair, its available repetitions are shown as partial results instead of filling the missing repetitions with older timings. Every input-instance median uses a single selected source version. Screening and repeated captures are not extra final repetitions.
+\textbf{Protocol versions.} V marks historical-protocol values. They describe the earlier benchmark and appear in a separate group; they are not current-native head-to-head results. When the current version lacks three numeric query timings and a complete historical result is available, we show that historical result. Partial results are shown only when no complete historical result is available. Every input-instance median uses a single selected source version. Screening and repeated captures are not extra final repetitions.
 
 \medskip
 The tables read the published indexed archives and declared current profiles. Exact source, input, program and native-output fingerprints remain in those archives. The active repair snapshot is:

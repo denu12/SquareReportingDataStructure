@@ -2,12 +2,22 @@ from collections import defaultdict
 from pathlib import Path
 import sys,unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
-from results_report import table_rows
+from results_report import table_rows,prefer_complete_history
 
 def outcome(rep,query,build,status='success'):
     return dict(repetition=rep,status=status,result=dict(query_seconds=query,build_seconds=build))
 
 class ReportMath(unittest.TestCase):
+    def test_complete_history_replaces_partial_current_without_mixing(self):
+        current=[outcome(0,100,200)]
+        history=[outcome(j,j+1,j+2) for j in range(3)]
+        selected,legacy=prefer_complete_history(current,history)
+        self.assertIs(selected,history);self.assertTrue(legacy)
+        complete=[outcome(j,100+j,200+j) for j in range(3)]
+        selected,legacy=prefer_complete_history(complete,history)
+        self.assertIs(selected,complete);self.assertFalse(legacy)
+        selected,legacy=prefer_complete_history(current,history[:2])
+        self.assertIs(selected,current);self.assertFalse(legacy)
     def fixture(self,rows,legacy=False):
         choices=defaultdict(dict);instances=[]
         for j,rr in enumerate(rows):

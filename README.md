@@ -8,7 +8,7 @@ every point in the square. The same runner supports closed cubes in 3D.
 ## Result tables
 
 [Read the complete results (PDF)](results.pdf) or use the [editable LaTeX source](results.tex).
-The report includes complete and partial final results. Historical-protocol values are marked V and kept separate from current-native comparisons. The compiler-only SPRK variant is excluded.
+The report uses complete historical results when current results are partial. Historical-protocol values are marked V and kept separate from current-native comparisons. Partial results are shown only when no complete historical result is available. The compiler-only SPRK variant is excluded.
 
 Regenerate from the published archives without launching experiments:
 

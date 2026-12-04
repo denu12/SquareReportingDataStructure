@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "name": "GeographyLarge",
+  "geometry": "square",
+  "disk_definition": "disk-definition.json",
+  "disk_definition_sha256": "7657a3f66c005f306709d837f97f69d69b11c4575149e3241ef90d2fd86cb4d7",
+  "conversion": "Unchanged equal-volume square/cube conversion from the recorded campaign controller",
+  "repetitions": 3,
+  "timeout_seconds": 180,
+  "suites": [
+    {
+      "id": "n1000000",
+      "path": "suites/n1000000/suite.json"
+    },
+    {
+      "id": "n2000000",
+      "path": "suites/n2000000/suite.json"
+    },
+    {
+      "id": "n3000000",
+      "path": "suites/n3000000/suite.json"
+    },
+    {
+      "id": "n4000000",
+      "path": "suites/n4000000/suite.json"
+    },
+    {
+      "id": "n5000000",
+      "path": "suites/n5000000/suite.json"
+    }
+  ]
+}

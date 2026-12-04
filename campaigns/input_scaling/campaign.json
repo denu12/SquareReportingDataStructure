@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "input_scaling",
+  "geometry": "square",
+  "disk_definition": "disk-definition.json",
+  "disk_definition_sha256": "f927eca5042c38ab84a23a1b77c50a013dd9d073a28b6e77a58d863d924fa4e0",
+  "conversion": "Unchanged equal-volume square/cube conversion from the recorded campaign controller",
+  "repetitions": 3,
+  "timeout_seconds": 180,
+  "suites": [
+    {
+      "id": "input-size",
+      "path": "suites/input-size/suite.json"
+    }
+  ]
+}

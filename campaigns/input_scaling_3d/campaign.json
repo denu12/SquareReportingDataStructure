@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "input_scaling_3d",
+  "geometry": "cube",
+  "disk_definition": "disk-definition.json",
+  "disk_definition_sha256": "454d1ff116a6e4a694f9c7763b34c1f11f86a603a91783b9bda6e7b400474584",
+  "conversion": "Unchanged equal-volume square/cube conversion from the recorded campaign controller",
+  "repetitions": 3,
+  "timeout_seconds": 180,
+  "suites": [
+    {
+      "id": "input-size",
+      "path": "suites/input-size/suite.json"
+    }
+  ]
+}

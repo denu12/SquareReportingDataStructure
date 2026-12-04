@@ -1,0 +1,27 @@
+{
+  "campaign": "static",
+  "case": "selectivity/uniform-n4000000-k100-uniform-s4",
+  "n": 4000000,
+  "queries": 1000,
+  "dimension": 2,
+  "operations": null,
+  "update_ratio": null,
+  "nominal_n": null,
+  "upstream_metadata": null,
+  "source_query_policy": null,
+  "suite": "uniform-uniform",
+  "parameter_configuration": "k100",
+  "input_instance": "seed-4",
+  "path": "campaigns/static/suites/uniform-uniform/parameter-configurations/k100/input-instances/seed-4",
+  "parameters": {
+    "d": 2,
+    "n": 4000000,
+    "m": 1000,
+    "point_distribution": "uniform",
+    "query_distribution": "uniform",
+    "target_answers": 100,
+    "radius_policy": "unchanged per-instance pilot calibration; see prepared manifest"
+  },
+  "supplementary": false,
+  "input_sha256": "250ba84d3b4a725fac05652c4be67f491e87d0dedf3b3f1e3220fcc3bd22088f"
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "Completed3D native reporting repairs only",
+  "final_runs": 267,
+  "pairs": 89,
+  "input_instances": 15,
+  "source_run": "native-reporting-repair-20261203-v1",
+  "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+  "by_algorithm": {
+    "esa_sklearn_kd": 45,
+    "esa_sklearn_ball": 45,
+    "esa_snn": 45,
+    "ann_fr": 42,
+    "esa_nanoflann": 45,
+    "cgal_kd": 45
+  },
+  "all_repetitions_present": true,
+  "all_native_payloads_and_version_input_hashes_verified": true,
+  "cpu": 1,
+  "workers": 1,
+  "capture_cpu": 0,
+  "capture_nice": 19,
+  "input_files_read": false,
+  "captured_unix": 1796284588.2141044,
+  "higher_dimensional_final_rows_in_capture": 0,
+  "queue_status_at_capture": {
+    "status": "running",
+    "source_run": "native-reporting-repair-20261203-v1",
+    "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+    "geometry": "disk",
+    "cpu": 1,
+    "workers": 1,
+    "started_unix": 1796283137.6472006,
+    "updated_unix": 1796284562.521682,
+    "total_pairs": 1543,
+    "total_jobs": 4629,
+    "completed": 399,
+    "counts": {
+      "success": 398,
+      "timeout": 1
+    },
+    "campaign": "ESA_graph_embeddings",
+    "case": "embedding_result_8900@510_dim-15",
+    "algorithm": "esa_snn",
+    "dimension": 15,
+    "repetition": 2
+  }
+}

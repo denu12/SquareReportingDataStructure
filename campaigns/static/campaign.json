@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "name": "static",
+  "geometry": "square",
+  "disk_definition": "disk-definition.json",
+  "disk_definition_sha256": "7aa9f99115bf5f2290b8d45da04b2d35aec91dbbf0a7e91f822f76ad0ad236bf",
+  "conversion": "Unchanged equal-volume square/cube conversion from the recorded campaign controller",
+  "repetitions": 3,
+  "timeout_seconds": 180,
+  "suites": [
+    {
+      "id": "normal-normal",
+      "path": "suites/normal-normal/suite.json"
+    },
+    {
+      "id": "normal-uniform",
+      "path": "suites/normal-uniform/suite.json"
+    },
+    {
+      "id": "skewed-skewed",
+      "path": "suites/skewed-skewed/suite.json"
+    },
+    {
+      "id": "skewed-uniform",
+      "path": "suites/skewed-uniform/suite.json"
+    },
+    {
+      "id": "uniform-uniform",
+      "path": "suites/uniform-uniform/suite.json"
+    }
+  ]
+}

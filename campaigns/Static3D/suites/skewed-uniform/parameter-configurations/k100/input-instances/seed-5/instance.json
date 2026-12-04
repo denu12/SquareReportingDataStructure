@@ -1,0 +1,27 @@
+{
+  "campaign": "Static3D",
+  "case": "selectivity/skew-n4000000-k100-uniform-s5",
+  "n": 4000000,
+  "queries": 1000,
+  "dimension": 3,
+  "operations": null,
+  "update_ratio": null,
+  "nominal_n": null,
+  "upstream_metadata": null,
+  "source_query_policy": null,
+  "suite": "skewed-uniform",
+  "parameter_configuration": "k100",
+  "input_instance": "seed-5",
+  "path": "campaigns/Static3D/suites/skewed-uniform/parameter-configurations/k100/input-instances/seed-5",
+  "parameters": {
+    "d": 3,
+    "n": 4000000,
+    "m": 1000,
+    "point_distribution": "skew",
+    "query_distribution": "uniform",
+    "target_answers": 100,
+    "radius_policy": "unchanged per-instance pilot calibration; see prepared manifest"
+  },
+  "supplementary": false,
+  "input_sha256": "a420ec16a9540c8512fa4c66d9207dad4daf6e85f38be30e032b641f790bbd46"
+}

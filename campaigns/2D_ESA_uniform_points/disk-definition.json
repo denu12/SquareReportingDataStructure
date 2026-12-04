@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "name": "2D_ESA_uniform_points",
+  "family": "uniform_points",
+  "upstream": {
+    "repository": "https://github.com/wembed-pdf/rembed",
+    "revision": "a81b216a2a63bde3d4447e4053b4ca31081fe286",
+    "zenodo_record": 21243483,
+    "files": {
+      "src/main.rs": "dea9e2157a5a1fe057214617ab6b06e4b9786ab62361f64ba799a6ee018a900d",
+      "src/benchmark/distribution_bench.rs": "c3502ac4debdd07362e5a15856b49a2602a532a464792af437a90d62c9602520",
+      "src/benchmark/runner.rs": "60d3a9a270ba7440bbb74035ecdb52593bfe58dfd3fae58970e726653a450056",
+      "data/download_scripts/download_clustering.py": "864543ae1886380fbd3cfdac114d0701829d5b1155d63d49af608d908b773408",
+      "data/download_scripts/nn_download_to_csv.py": "b850d07c90640f2afc20e5a3e292accae4bf3aaaadb68d5319b7e4782eed76e0",
+      "data/download_scripts/download_nn.sh": "a57536f8135a1adfbea8c89814502f86feb9a09d4a19aceacb396d063b6d709d"
+    }
+  },
+  "parent": null,
+  "selection": "native dimension == 2, no projection",
+  "input_format": "ESA2D01",
+  "algorithms": [
+    "Morton",
+    "MortonPlusCPP",
+    "boost_lin",
+    "boost_quad",
+    "boost_star",
+    "cgal_rt",
+    "cgal_kd",
+    "thst_quad",
+    "thst_rtree",
+    "pargeo",
+    "pam",
+    "pkd",
+    "naive",
+    "chan_sss",
+    "ann_fr",
+    "stann_fr",
+    "esa_sprk_RUST_EXACT",
+    "esa_sprk_RUST_EXACT_NOSIMD",
+    "esa_sprk_CHEATING_IDS_ONLY",
+    "esa_kiddo",
+    "esa_nabo",
+    "esa_neighbourhood",
+    "esa_vptree",
+    "esa_orthtree",
+    "esa_grid",
+    "esa_sklearn_kd",
+    "esa_sklearn_ball",
+    "esa_snn",
+    "esa_nanoflann",
+    "phtree",
+    "pgm_multidimensional",
+    "psi_kd",
+    "psi_orth",
+    "psi_spac_z",
+    "psi_spac_h",
+    "lsi_linear",
+    "lsi_quadratic",
+    "lsi_rstar",
+    "lsi_str",
+    "indexicon_rtree_point",
+    "indexicon_rtree_mbr",
+    "indexicon_kdtree_adaptive",
+    "indexicon_kdtree_round_robin",
+    "indexicon_kdtree_longest_axis",
+    "indexicon_quadtree_pr",
+    "indexicon_quadtree_pseudo_median",
+    "indexicon_quadtree_longest_axis",
+    "indexicon_mxcif_quadtree",
+    "postgres_zrange"
+  ],
+  "comparison_contract": {
+    "coordinates": "common uint32 grid",
+    "output": "explicit original integer coordinates",
+    "measurement": "bounded single-core jobs; separate build/query timing; three final repetitions",
+    "claim": "upstream workload matrix; not a floating-point/Criterion timing reproduction",
+    "exceptions": {
+      "esa_sprk_CHEATING_IDS_ONLY": "SPRK (original): expanded f64 ball and materialized point IDs; eligible for normalization, with its distinct contract disclosed."
+    }
+  },
+  "dimensions": [
+    2
+  ],
+  "cases": [
+    {
+      "id": "dist_uniform_d2_n10000000_r0.001",
+      "suite": "uniform_points",
+      "dimension": 2,
+      "files": {
+        "train": {
+          "path": "uniform_points/dist_uniform_d2_n10000000_r0.001_train.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n10000000_r0.001_train.csv",
+          "bytes": 212554094,
+          "crc32": 1414907621
+        },
+        "query": {
+          "path": "uniform_points/dist_uniform_d2_n10000000_r0.001_query_points.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n10000000_r0.001_query_points.csv",
+          "bytes": 21249,
+          "crc32": 1822000062
+        },
+        "radii": {
+          "path": "uniform_points/dist_uniform_d2_n10000000_r0.001_query_radii.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n10000000_r0.001_query_radii.csv",
+          "bytes": 21000,
+          "crc32": 3294683123
+        }
+      },
+      "queries_policy": "all_source_queries",
+      "radius_policy": "source_radius_per_query"
+    },
+    {
+      "id": "dist_uniform_d2_n1000000_r0.002",
+      "suite": "uniform_points",
+      "dimension": 2,
+      "files": {
+        "train": {
+          "path": "uniform_points/dist_uniform_d2_n1000000_r0.002_train.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n1000000_r0.002_train.csv",
+          "bytes": 21255167,
+          "crc32": 1647426299
+        },
+        "query": {
+          "path": "uniform_points/dist_uniform_d2_n1000000_r0.002_query_points.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n1000000_r0.002_query_points.csv",
+          "bytes": 21226,
+          "crc32": 3311249627
+        },
+        "radii": {
+          "path": "uniform_points/dist_uniform_d2_n1000000_r0.002_query_radii.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n1000000_r0.002_query_radii.csv",
+          "bytes": 22000,
+          "crc32": 1800968857
+        }
+      },
+      "queries_policy": "all_source_queries",
+      "radius_policy": "source_radius_per_query"
+    },
+    {
+      "id": "dist_uniform_d2_n100000_r0.007",
+      "suite": "uniform_points",
+      "dimension": 2,
+      "files": {
+        "train": {
+          "path": "uniform_points/dist_uniform_d2_n100000_r0.007_train.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n100000_r0.007_train.csv",
+          "bytes": 2125234,
+          "crc32": 2762012590
+        },
+        "query": {
+          "path": "uniform_points/dist_uniform_d2_n100000_r0.007_query_points.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n100000_r0.007_query_points.csv",
+          "bytes": 21219,
+          "crc32": 1533284753
+        },
+        "radii": {
+          "path": "uniform_points/dist_uniform_d2_n100000_r0.007_query_radii.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n100000_r0.007_query_radii.csv",
+          "bytes": 20000,
+          "crc32": 769154099
+        }
+      },
+      "queries_policy": "all_source_queries",
+      "radius_policy": "source_radius_per_query"
+    },
+    {
+      "id": "dist_uniform_d2_n10000_r0.022",
+      "suite": "uniform_points",
+      "dimension": 2,
+      "files": {
+        "train": {
+          "path": "uniform_points/dist_uniform_d2_n10000_r0.022_train.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n10000_r0.022_train.csv",
+          "bytes": 212518,
+          "crc32": 2769450414
+        },
+        "query": {
+          "path": "uniform_points/dist_uniform_d2_n10000_r0.022_query_points.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n10000_r0.022_query_points.csv",
+          "bytes": 21179,
+          "crc32": 2940520678
+        },
+        "radii": {
+          "path": "uniform_points/dist_uniform_d2_n10000_r0.022_query_radii.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n10000_r0.022_query_radii.csv",
+          "bytes": 21000,
+          "crc32": 2049594479
+        }
+      },
+      "queries_policy": "all_source_queries",
+      "radius_policy": "source_radius_per_query"
+    },
+    {
+      "id": "dist_uniform_d2_n3162280_r0.001",
+      "suite": "uniform_points",
+      "dimension": 2,
+      "files": {
+        "train": {
+          "path": "uniform_points/dist_uniform_d2_n3162280_r0.001_train.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n3162280_r0.001_train.csv",
+          "bytes": 67216470,
+          "crc32": 534953430
+        },
+        "query": {
+          "path": "uniform_points/dist_uniform_d2_n3162280_r0.001_query_points.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n3162280_r0.001_query_points.csv",
+          "bytes": 21272,
+          "crc32": 1765755352
+        },
+        "radii": {
+          "path": "uniform_points/dist_uniform_d2_n3162280_r0.001_query_radii.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n3162280_r0.001_query_radii.csv",
+          "bytes": 21000,
+          "crc32": 3948527672
+        }
+      },
+      "queries_policy": "all_source_queries",
+      "radius_policy": "source_radius_per_query"
+    },
+    {
+      "id": "dist_uniform_d2_n316228_r0.004",
+      "suite": "uniform_points",
+      "dimension": 2,
+      "files": {
+        "train": {
+          "path": "uniform_points/dist_uniform_d2_n316228_r0.004_train.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n316228_r0.004_train.csv",
+          "bytes": 6720868,
+          "crc32": 4020504766
+        },
+        "query": {
+          "path": "uniform_points/dist_uniform_d2_n316228_r0.004_query_points.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n316228_r0.004_query_points.csv",
+          "bytes": 21234,
+          "crc32": 1122280732
+        },
+        "radii": {
+          "path": "uniform_points/dist_uniform_d2_n316228_r0.004_query_radii.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n316228_r0.004_query_radii.csv",
+          "bytes": 21000,
+          "crc32": 767836849
+        }
+      },
+      "queries_policy": "all_source_queries",
+      "radius_policy": "source_radius_per_query"
+    },
+    {
+      "id": "dist_uniform_d2_n31623_r0.012",
+      "suite": "uniform_points",
+      "dimension": 2,
+      "files": {
+        "train": {
+          "path": "uniform_points/dist_uniform_d2_n31623_r0.012_train.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n31623_r0.012_train.csv",
+          "bytes": 672086,
+          "crc32": 3132339447
+        },
+        "query": {
+          "path": "uniform_points/dist_uniform_d2_n31623_r0.012_query_points.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n31623_r0.012_query_points.csv",
+          "bytes": 21193,
+          "crc32": 450303475
+        },
+        "radii": {
+          "path": "uniform_points/dist_uniform_d2_n31623_r0.012_query_radii.csv",
+          "archive": "distributions.zip",
+          "member": "distribution_data/dist_uniform_d2_n31623_r0.012_query_radii.csv",
+          "bytes": 21000,
+          "crc32": 3205975628
+        }
+      },
+      "queries_policy": "all_source_queries",
+      "radius_policy": "source_radius_per_query"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "policy_release": "2026-12-03",
+  "strict_regeneration_exit_code": 0,
+  "unchanged_raw_measurements": "Both repository Git diffs under measurements/ are empty; separately checked by coordinator and reviewer",
+  "disk_primary_instances": 819,
+  "square_primary_instances": 540,
+  "disk_selected_pairs": 35166,
+  "square_selected_pairs": 16065,
+  "disk_selected_final_observations": 104556,
+  "square_selected_final_observations": 48195,
+  "unresolved_source_choices": 0,
+  "all_six_updated_3d_families": {
+    "boost_lin": {
+      "instances": 210,
+      "successful_final_repetitions": 630,
+      "batch_counts_match": true
+    },
+    "boost_quad": {
+      "instances": 210,
+      "successful_final_repetitions": 630,
+      "batch_counts_match": true
+    },
+    "boost_star": {
+      "instances": 210,
+      "successful_final_repetitions": 630,
+      "batch_counts_match": true
+    },
+    "indexicon_octree": {
+      "instances": 210,
+      "successful_final_repetitions": 630,
+      "batch_counts_match": true
+    },
+    "indexicon_rtree_mbr": {
+      "instances": 210,
+      "successful_final_repetitions": 630,
+      "batch_counts_match": true
+    },
+    "indexicon_rtree_point": {
+      "instances": 210,
+      "successful_final_repetitions": 630,
+      "batch_counts_match": true
+    }
+  },
+  "claim_status_counts": {
+    "matches": 15,
+    "wording_discrepancy": 1,
+    "matches_rounded": 16,
+    "different": 1,
+    "lower_bound_only_not_a_verification_of_31_days": 1,
+    "coverage": 1
+  },
+  "figure_outputs": {
+    "experimental": 13,
+    "distribution_illustration": 1,
+    "explanatory_vectors_not_timing_outputs": 2
+  },
+  "source_identity": {
+    "generator_sha256": "ba5f2d8a144a0de939bdf7fdef4ac9b890c5784f541fe370637f80805732d0fb",
+    "policy_sha256": "3e9e509b36b1ea7c78e7db006760d8d82a7f509d6a7bcbd40dc5970f3e95b15a",
+    "catalog_sha256": "65b8db696819ccd3c583afd89d9823935c55d7952e152d47c55087b431a7233c",
+    "snapshot_index_sha256": {
+      "2026-11-03": "c8699dddba5ff59733d51b675508fe125992bb50617ee470724ebe7ca29f2a1d",
+      "2026-11-22": "0f8a712b181225deaeecee8cc6a8892f9b45f121913b6cf7eb1e000de6f33abd",
+      "2026-11-27": "763277f04878684b590bf5620823457c48fd5783ee8e2474115d9472a6cc0100",
+      "2026-11-29": "34717416e1b2e9133b76eb57d131b65d4fdbd2db2428c469641b895336be28f3",
+      "2026-11-30": "4c8df353e8dce31fa78bb382dec0667e644724ff30756abf71b6d671634d428d",
+      "2026-12-01": "c9e894774bd79ffe65e951b3ed9b88358887b2abeb5b13f6d7ffc9c50fe21d21",
+      "2026-12-01-final": "7329032b76969d855fc549fe86946f5ccabe017a0f2d1358780778851cba5c2b",
+      "2026-12-03": "0ecde95b1016399a2ffd7ce1a1b61c739546afe26f83eb30968c481c559c3994",
+      "2026-12-03-mbr-3d": "856676c7f43e4c83d755e69d90ef4b8f333e85080b161c1f6109f8b689c7e658"
+    }
+  },
+  "known_limits": [
+    "New baseline curation does not establish historical manuscript source choices",
+    "314 declared primary-baseline pairs have no selected final records; no older-data fallback",
+    "Paper within-instance median wording is inconsistent with archived batch means",
+    "31-day combined accounting is not proved by final-only wall-time sums",
+    "Count agreement for the selected families holds in2D/3D; original-SPRK f64 contract differs on71higherD instances through16D"
+  ]
+}

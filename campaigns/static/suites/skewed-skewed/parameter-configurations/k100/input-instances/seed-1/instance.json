@@ -1,0 +1,27 @@
+{
+  "campaign": "static",
+  "case": "selectivity/skew-n4000000-k100-matched-s1",
+  "n": 4000000,
+  "queries": 1000,
+  "dimension": 2,
+  "operations": null,
+  "update_ratio": null,
+  "nominal_n": null,
+  "upstream_metadata": null,
+  "source_query_policy": null,
+  "suite": "skewed-skewed",
+  "parameter_configuration": "k100",
+  "input_instance": "seed-1",
+  "path": "campaigns/static/suites/skewed-skewed/parameter-configurations/k100/input-instances/seed-1",
+  "parameters": {
+    "d": 2,
+    "n": 4000000,
+    "m": 1000,
+    "point_distribution": "skew",
+    "query_distribution": "skew",
+    "target_answers": 100,
+    "radius_policy": "unchanged per-instance pilot calibration; see prepared manifest"
+  },
+  "supplementary": false,
+  "input_sha256": "9f85a7a3f97c4d16611a4159c65cf856cd37bba5fb564cfbbd06dc3750e32f4c"
+}

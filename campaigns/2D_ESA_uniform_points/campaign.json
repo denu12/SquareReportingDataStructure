@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "name": "2D_ESA_uniform_points",
+  "geometry": "square",
+  "disk_definition": "disk-definition.json",
+  "disk_definition_sha256": "bcf1a13ebef551683a5f272d9dda08c37df537c34b1d1fd29c5902422cff1197",
+  "conversion": "Unchanged equal-volume square/cube conversion from the recorded campaign controller",
+  "repetitions": 3,
+  "timeout_seconds": 180,
+  "suites": [
+    {
+      "id": "uniform-d2-n10000",
+      "path": "suites/uniform-d2-n10000/suite.json"
+    },
+    {
+      "id": "uniform-d2-n100000",
+      "path": "suites/uniform-d2-n100000/suite.json"
+    },
+    {
+      "id": "uniform-d2-n1000000",
+      "path": "suites/uniform-d2-n1000000/suite.json"
+    },
+    {
+      "id": "uniform-d2-n10000000",
+      "path": "suites/uniform-d2-n10000000/suite.json"
+    },
+    {
+      "id": "uniform-d2-n316228",
+      "path": "suites/uniform-d2-n316228/suite.json"
+    },
+    {
+      "id": "uniform-d2-n3162280",
+      "path": "suites/uniform-d2-n3162280/suite.json"
+    },
+    {
+      "id": "uniform-d2-n31623",
+      "path": "suites/uniform-d2-n31623/suite.json"
+    }
+  ]
+}

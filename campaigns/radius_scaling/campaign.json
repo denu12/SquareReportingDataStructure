@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "radius_scaling",
+  "geometry": "square",
+  "disk_definition": "disk-definition.json",
+  "disk_definition_sha256": "333eb5286b87912f6723d9b1a3f5d47f6091ca38dd9922e142f1dea729166f0b",
+  "conversion": "Unchanged equal-volume square/cube conversion from the recorded campaign controller",
+  "repetitions": 3,
+  "timeout_seconds": 180,
+  "suites": [
+    {
+      "id": "radius",
+      "path": "suites/radius/suite.json"
+    }
+  ]
+}

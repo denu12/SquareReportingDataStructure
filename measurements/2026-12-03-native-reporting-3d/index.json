@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "snapshot_started_utc": "2026-12-03T07:56:28Z",
+  "bundles": [
+    {
+      "path": "current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
+      "sha256": "bc3e83fab5ded3e2c75e3356a0ce6028f84d801c9e966e3ee563c6b3c867dc6d",
+      "files": 268,
+      "source_bytes": 596581,
+      "compressed_bytes": 68827,
+      "unreadable": []
+    },
+    {
+      "path": "current/_metadata.jsonl.gz",
+      "sha256": "29632c3d3085ecb9ccd2ae916c09921a06ccece16f8e828f322fda443e66208a",
+      "files": 53,
+      "source_bytes": 4765501,
+      "compressed_bytes": 366348,
+      "unreadable": []
+    }
+  ],
+  "phases": [],
+  "scope": "Completed3D native reporting repairs only",
+  "overrides_reviewed_selection": true,
+  "notes": [
+    "Native output and its log describe one run, not two repetitions.",
+    "The higher-dimensional queue remains active; this snapshot selects completed3D measurements only."
+  ]
+}

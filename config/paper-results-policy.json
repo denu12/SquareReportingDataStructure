@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "policy_release": "2026-12-03",
+  "geometry": "square",
+  "policy": "Select the sole retained source for each declared square implementation/instance pair after published superseded-version pruning. Read indexed current, historical and disk-followup final observations; preserve geometry and source identity. Never choose by timing or fill a selected failure from an older source.",
+  "archived_baselines": [],
+  "replacement_queue_plans": [],
+  "measured_algorithm_aliases": {},
+  "timed_statuses": ["success", "incorrect", "answer_count_mismatch"],
+  "repetitions_required": 3,
+  "ties": "average rank for exactly equal numeric scores; no rounding before ranking",
+  "configuration_reduction": "median of three final repetitions per instance, then median of the five seed-instance query medians",
+  "construction_reduction": "arithmetic mean of the per-instance construction medians across the stated cohort",
+  "failure_policy": "No numeric score for timeout, unsupported, build error, missing repetition, unresolved source or nonpositive/nonfinite timing. Incorrect but timed results retain correctness flags.",
+  "output_size": "The native square result field m is total reported points, whereas queries is the batch query count. m/queries is mean output size; this m is not the manuscript number-of-queries symbol."
+}

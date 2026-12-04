@@ -1,0 +1,95 @@
+{
+  "description": "Static circle reporting as the point count increases",
+  "suites": {
+    "input_scaling": {
+      "sizes": [
+        100000,
+        500000,
+        2000000,
+        4000000,
+        6000000,
+        8000000,
+        10000000,
+        12000000,
+        14000000,
+        16000000,
+        18000000,
+        20000000
+      ],
+      "distributions": [
+        "uniform"
+      ],
+      "target_answers": [
+        1000
+      ],
+      "query_centers": [
+        "uniform",
+        "matched"
+      ]
+    }
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "queries": 1000,
+  "schema": 1,
+  "name": "input_scaling",
+  "execution_policy": "config/execution.json",
+  "query_design": "Independent uniform and distribution-matched centers; radius calibrated to nominal output size using 16 pilot queries.",
+  "title": "input_scaling",
+  "algorithms": [
+    "Morton",
+    "MortonPlusCPP",
+    "boost_lin",
+    "boost_quad",
+    "boost_star",
+    "cgal_rt",
+    "cgal_kd",
+    "thst_quad",
+    "thst_rtree",
+    "pargeo",
+    "pam",
+    "pkd",
+    "naive",
+    "chan_sss",
+    "ann_fr",
+    "stann_fr",
+    "esa_sprk_RUST_EXACT",
+    "esa_sprk_RUST_EXACT_NOSIMD",
+    "esa_sprk_CHEATING_IDS_ONLY",
+    "esa_kiddo",
+    "esa_nabo",
+    "esa_neighbourhood",
+    "esa_vptree",
+    "esa_orthtree",
+    "esa_grid",
+    "esa_sklearn_kd",
+    "esa_sklearn_ball",
+    "esa_snn",
+    "esa_nanoflann",
+    "phtree",
+    "pgm_multidimensional",
+    "psi_kd",
+    "psi_orth",
+    "psi_spac_z",
+    "psi_spac_h",
+    "lsi_linear",
+    "lsi_quadratic",
+    "lsi_rstar",
+    "lsi_str",
+    "indexicon_rtree_point",
+    "indexicon_rtree_mbr",
+    "indexicon_kdtree_adaptive",
+    "indexicon_kdtree_round_robin",
+    "indexicon_kdtree_longest_axis",
+    "indexicon_quadtree_pr",
+    "indexicon_quadtree_pseudo_median",
+    "indexicon_quadtree_longest_axis",
+    "indexicon_mxcif_quadtree",
+    "postgres_zrange"
+  ]
+}

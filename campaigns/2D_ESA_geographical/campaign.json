@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "name": "2D_ESA_geographical",
+  "geometry": "square",
+  "disk_definition": "disk-definition.json",
+  "disk_definition_sha256": "3600ec29c2a0e47992363e32524b8bd67b7197547904dfb8f74bb8946767dec5",
+  "conversion": "Unchanged equal-volume square/cube conversion from the recorded campaign controller",
+  "repetitions": 3,
+  "timeout_seconds": 180,
+  "suites": [
+    {
+      "id": "atm_supermarket",
+      "path": "suites/atm_supermarket/suite.json"
+    },
+    {
+      "id": "bakery_university",
+      "path": "suites/bakery_university/suite.json"
+    },
+    {
+      "id": "busstop_trainstation",
+      "path": "suites/busstop_trainstation/suite.json"
+    },
+    {
+      "id": "hospital_university",
+      "path": "suites/hospital_university/suite.json"
+    },
+    {
+      "id": "parking_hospital",
+      "path": "suites/parking_hospital/suite.json"
+    },
+    {
+      "id": "pharmacy_hospital",
+      "path": "suites/pharmacy_hospital/suite.json"
+    },
+    {
+      "id": "restaurant_trainstation",
+      "path": "suites/restaurant_trainstation/suite.json"
+    }
+  ]
+}

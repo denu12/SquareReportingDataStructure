@@ -1,5 +1,7 @@
 # Recorded measurements
 
+- [Final disk reporting repair](2026-12-04-native-reporting-final/README.md) — 4,605 successful runs and 24 brute-force timeouts.
+
 - [1 December 2026](2026-12-01/README.md): refreshed source snapshot; all 44,370 retained native final records unchanged.
 - [30 November 2026](2026-11-30/README.md): refreshed square/cube source logs with the existing superseded-version pruning preserved.
 

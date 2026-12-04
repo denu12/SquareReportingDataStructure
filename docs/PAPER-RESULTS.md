@@ -25,10 +25,7 @@ byte-identical PDF typography is not claimed.
 ## Source-version eligibility
 
 Combined analysis from the disk root defaults to `current_native`: measurements
-must match reviewed native-reporting adapter versions. The disk archive currently
-has 1,454 algorithm-instance pairs without complete eligible repetitions, so the
-combined default export remains partial and exits 2. These are explicit disk
-version gaps, not additional Square algorithm failures.
+must match reviewed native-reporting adapter versions. The final disk repair supplies all 1,454 previously missing higher-dimensional pairs. The combined analysis resolves every current-version selection.
 
 `--selection-contract historical` reproduces the older as-written archive
 selection in a separate empty directory with labeled outputs. Historical
